@@ -1,0 +1,5 @@
+# Sakuga VFX files are shipped verbatim from finktheartist/sakuga-vfx and must not
+# be rewritten (see .hermes/skills/sakuga-vfx/SKILL.md, "Wire it in"). Disable
+# end-of-line conversion so a checkout keeps the published bytes.
+public/sakuga-vfx/**        -text
+.hermes/skills/sakuga-vfx/** -text
