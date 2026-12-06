@@ -341,6 +341,22 @@ async function buildTitle(seed) {
     imdbVotes: omdb?.imdbVotes ?? null,
     tmdb: Number.isFinite(tmdbRating) ? tmdbRating : null,
     tmdbVotes: compactVotes(Number(details.vote_count)),
+    tmdbVoteCount: Number(details.vote_count ?? 0),
+    releaseDate: releaseDate ?? null,
+    popularity: Number(details.popularity ?? 0),
+    originalLanguage: details.original_language ?? "",
+    productionCompanies: (details.production_companies ?? [])
+      .map((company) => company.name)
+      .filter(Boolean),
+    writers: Array.from(
+      new Set(
+        (details.credits?.crew ?? [])
+          .filter((person) => ["Writer", "Screenplay", "Story", "Teleplay"].includes(person.job ?? ""))
+          .map((person) => person.name)
+          .filter(Boolean),
+      ),
+    ),
+    homepage: details.homepage ?? null,
     posterUrl: image(details.poster_path, "w500") ?? tvdb?.poster ?? null,
     backdropUrl: image(details.backdrop_path, "w1280") ?? tvdb?.backdrop ?? null,
     logoUrl: image(logoPath, "w500"),

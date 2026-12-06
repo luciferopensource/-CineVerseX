@@ -48,6 +48,25 @@ export function ratingLabel(value: number): string {
   return value > 0 ? value.toFixed(1) : "N/A";
 }
 
+export function languageLabel(code: string): string {
+  if (!code) return "N/A";
+  try {
+    return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+export function compactNumber(value: number | string | null | undefined): string {
+  const parsed =
+    typeof value === "string" ? Number(value.replace(/,/g, "").trim()) : Number(value ?? 0);
+  if (!Number.isFinite(parsed) || parsed <= 0) return "N/A";
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(parsed);
+}
+
 export function initials(name: string): string {
   return name
     .split(" ")

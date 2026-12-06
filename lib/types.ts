@@ -79,6 +79,13 @@ export interface Title {
   tmdbId?: number | null;
   tvdbId?: number | null;
   imdbId?: string | null;
+  releaseDate?: string | null;
+  popularity?: number;
+  tmdbVoteCount?: number;
+  originalLanguage?: string;
+  productionCompanies?: string[];
+  writers?: string[];
+  homepage?: string | null;
   metadataSource?: "tmdb" | "tvdb" | "fixture";
   metadataUpdatedAt?: string | null;
 }
@@ -108,6 +115,13 @@ export interface GeneratedTitleMetadata {
   posterUrl?: string | null;
   backdropUrl?: string | null;
   logoUrl?: string | null;
+  releaseDate?: string | null;
+  popularity?: number;
+  tmdbVoteCount?: number;
+  originalLanguage?: string;
+  productionCompanies?: string[];
+  writers?: string[];
+  homepage?: string | null;
   seasons?: Season[];
   metadataSource?: "tmdb" | "tvdb";
   metadataUpdatedAt?: string;
@@ -144,9 +158,12 @@ export interface Review {
   memberId: MemberId;
   titleId: string;
   rating: number;
+  title?: string;
   body: string;
   createdAt: string;
+  updatedAt?: string;
   likes: number;
+  likedBy?: MemberId[];
   spoiler?: boolean;
 }
 

@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { MessageSquare } from "lucide-react";
 import { groupRatings, reviewsForTitle } from "@/lib/selectors";
 import type { Title } from "@/lib/types";
+import type { TitleExperience } from "@/lib/server/title-experience";
 import { useDemo } from "@/components/demo-provider";
 import { SakugaTabs } from "@/components/sakuga/controls";
-import { EmptyState, SectionHeader } from "@/components/ui-kit";
+import { SectionHeader } from "@/components/ui-kit";
 import { EpisodeTracker } from "./episode-tracker";
+import { PhotoGallery } from "./photo-gallery";
 import { ReviewCard } from "./review-card";
-import { ReviewComposer } from "./review-composer";
+import { ReviewsExperience } from "./reviews-experience";
 import {
   BackLink,
   CastAndCrew,
@@ -18,39 +19,8 @@ import {
   TitleHero,
 } from "./title-sections";
 import { TitleSidebar } from "./title-sidebar";
-
-function ReviewsPanel({ title }: { title: Title }) {
-  const { state } = useDemo();
-  const reviews = reviewsForTitle(state, title.id);
-
-  return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="eyebrow">The group&apos;s reviews</p>
-          <p className="mt-1 text-[11px] text-faint">
-            {reviews.length ? `${reviews.length} review${reviews.length === 1 ? "" : "s"} on record` : "No reviews yet"}
-          </p>
-        </div>
-        <ReviewComposer title={title} />
-      </div>
-
-      {reviews.length ? (
-        <div className="space-y-3">
-          {reviews.map((review) => (
-            <ReviewCard key={review.id} review={review} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState
-          icon={<MessageSquare className="size-4" />}
-          title="Nobody has written about this one"
-          description="Be the first. A short review is enough — the group just wants the argument."
-        />
-      )}
-    </div>
-  );
-}
+import { TriviaFaq } from "./trivia-faq";
+import { VideosSection } from "./videos-section";
 
 function StoryPanel({ title }: { title: Title }) {
   const { state } = useDemo();
@@ -88,10 +58,71 @@ function StoryPanel({ title }: { title: Title }) {
   );
 }
 
-export function MovieDetailView({ title }: { title: Title }) {
+const MOVIE_TABS = [
+  { value: "overview", label: "Overview" },
+  { value: "cast", label: "Cast & Crew" },
+  { value: "reviews", label: "Reviews" },
+  { value: "videos", label: "Videos" },
+  { value: "photos", label: "Photos" },
+  { value: "trivia", label: "Trivia & FAQ" },
+];
+
+const SERIES_TABS = [
+  { value: "overview", label: "Overview" },
+  { value: "episodes", label: "Episodes" },
+  { value: "cast", label: "Cast & Crew" },
+  { value: "reviews", label: "Reviews" },
+  { value: "videos", label: "Videos" },
+  { value: "photos", label: "Photos" },
+  { value: "trivia", label: "Trivia & FAQ" },
+];
+
+function DetailTabs({
+  title,
+  experience,
+  series = false,
+}: {
+  title: Title;
+  experience: TitleExperience;
+  series?: boolean;
+}) {
+  const [tab, setTab] = useState(0);
+  const items = series ? SERIES_TABS : MOVIE_TABS;
+  const offset = series ? 1 : 0;
+
+  return (
+    <div className="min-w-0">
+      <SakugaTabs
+        label="Title sections"
+        selected={tab}
+        onSelect={(index) => setTab(index)}
+        items={items}
+      />
+      <p className="mt-1 text-[9px] text-faint sm:hidden">Swipe the tabs to reach every section →</p>
+      <div className="mt-5">
+        {tab === 0 && <StoryPanel title={title} />}
+        {series && tab === 1 && <EpisodeTracker title={title} />}
+        {tab === 1 + offset && <CastAndCrew title={title} credits={experience.credits} />}
+        {tab === 2 + offset && (
+          <ReviewsExperience title={title} publicReviews={experience.publicReviews} />
+        )}
+        {tab === 3 + offset && <VideosSection videos={experience.videos} />}
+        {tab === 4 + offset && <PhotoGallery gallery={experience.gallery} />}
+        {tab === 5 + offset && <TriviaFaq slug={title.id} />}
+      </div>
+    </div>
+  );
+}
+
+export function MovieDetailView({
+  title,
+  experience,
+}: {
+  title: Title;
+  experience: TitleExperience;
+}) {
   const { state } = useDemo();
   const group = groupRatings(state, title.id);
-  const [tab, setTab] = useState(0);
 
   return (
     <div>
@@ -103,23 +134,7 @@ export function MovieDetailView({ title }: { title: Title }) {
       <TitleHero title={title} group={group} />
 
       <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_310px]">
-        <div className="min-w-0">
-          <SakugaTabs
-            label="Title sections"
-            selected={tab}
-            onSelect={(index) => setTab(index)}
-            items={[
-              { value: "overview", label: "Overview" },
-              { value: "cast", label: "Cast & crew" },
-              { value: "reviews", label: "Reviews" },
-            ]}
-          />
-          <div className="mt-6">
-            {tab === 0 && <StoryPanel title={title} />}
-            {tab === 1 && <CastAndCrew title={title} />}
-            {tab === 2 && <ReviewsPanel title={title} />}
-          </div>
-        </div>
+        <DetailTabs title={title} experience={experience} />
         <TitleSidebar title={title} className="order-first lg:order-none" />
       </div>
 
@@ -128,10 +143,15 @@ export function MovieDetailView({ title }: { title: Title }) {
   );
 }
 
-export function SeriesDetailView({ title }: { title: Title }) {
+export function SeriesDetailView({
+  title,
+  experience,
+}: {
+  title: Title;
+  experience: TitleExperience;
+}) {
   const { state } = useDemo();
   const group = groupRatings(state, title.id);
-  const [tab, setTab] = useState(0);
   const episodeCount = title.seasons?.reduce((sum, season) => sum + season.episodes.length, 0) ?? 0;
 
   return (
@@ -146,25 +166,7 @@ export function SeriesDetailView({ title }: { title: Title }) {
       <TitleHero title={title} group={group} />
 
       <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_310px]">
-        <div className="min-w-0">
-          <SakugaTabs
-            label="Title sections"
-            selected={tab}
-            onSelect={(index) => setTab(index)}
-            items={[
-              { value: "overview", label: "Overview" },
-              { value: "episodes", label: "Episodes" },
-              { value: "cast", label: "Cast & crew" },
-              { value: "reviews", label: "Reviews" },
-            ]}
-          />
-          <div className="mt-6">
-            {tab === 0 && <StoryPanel title={title} />}
-            {tab === 1 && <EpisodeTracker title={title} />}
-            {tab === 2 && <CastAndCrew title={title} />}
-            {tab === 3 && <ReviewsPanel title={title} />}
-          </div>
-        </div>
+        <DetailTabs title={title} experience={experience} series />
         <TitleSidebar title={title} className="order-first lg:order-none" />
       </div>
 

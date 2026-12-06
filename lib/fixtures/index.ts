@@ -57,6 +57,13 @@ function enrich(base: Title): Title {
     tmdbId: record.tmdbId ?? null,
     tvdbId: record.tvdbId ?? null,
     imdbId: record.imdbId ?? null,
+    releaseDate: record.releaseDate ?? null,
+    popularity: record.popularity ?? 0,
+    tmdbVoteCount: record.tmdbVoteCount ?? 0,
+    originalLanguage: record.originalLanguage ?? base.originalLanguage,
+    productionCompanies: record.productionCompanies ?? base.productionCompanies,
+    writers: record.writers ?? base.writers,
+    homepage: record.homepage ?? null,
     metadataSource: record.metadataSource ?? "tmdb",
     metadataUpdatedAt: record.metadataUpdatedAt ?? generated.generatedAt,
   };

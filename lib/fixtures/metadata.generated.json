@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:41:35.797Z",
+  "generatedAt": "2026-12-06T22:48:00.741Z",
   "providers": [
     "tmdb",
     "tvdb",
@@ -39,13 +39,25 @@
       "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
       "imdb": 8.4,
       "imdbVotes": "797,737",
-      "tmdb": 8.1,
+      "tmdb": 8.145,
       "tmdbVotes": "9.2K",
+      "tmdbVoteCount": 9157,
+      "releaseDate": "2024-02-27",
+      "popularity": 70.4126,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Legendary Pictures"
+      ],
+      "writers": [
+        "Denis Villeneuve",
+        "Jon Spaihts"
+      ],
+      "homepage": "https://www.warnerbros.com/movies/dune-part-two",
       "posterUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
-      "logoUrl": "https://image.tmdb.org/t/p/w500/gOWf4IYBP2m1Q7dhbQJkwxH714x.png",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/hWLa38bScpzdocm0ZTyywDbwV45.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:37.536Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:07.264Z"
     },
     "oppenheimer": {
       "tmdbId": 872585,
@@ -83,11 +95,26 @@
       "imdbVotes": "1,103,487",
       "tmdb": 8.022,
       "tmdbVotes": "13.1K",
+      "tmdbVoteCount": 13067,
+      "releaseDate": "2023-07-19",
+      "popularity": 45.2385,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Syncopy",
+        "Universal Pictures",
+        "Atlas Entertainment",
+        "Breakheart Films",
+        "Peters Creek Entertainment"
+      ],
+      "writers": [
+        "Christopher Nolan"
+      ],
+      "homepage": "https://www.universalpictures.com/movies/oppenheimer",
       "posterUrl": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/b07VisHvZb0WzUpA8VB77wfMXwg.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:38.629Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:09.522Z"
     },
     "everything-everywhere": {
       "tmdbId": 545611,
@@ -123,13 +150,29 @@
       "overview": "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what's important to her by connecting with the lives she could have led in other universes.",
       "imdb": 7.7,
       "imdbVotes": "663,149",
-      "tmdb": 7.711,
+      "tmdb": 7.71,
       "tmdbVotes": "8.8K",
+      "tmdbVoteCount": 8772,
+      "releaseDate": "2022-03-24",
+      "popularity": 21.3864,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "IAC Films",
+        "AGBO",
+        "Ley Line Entertainment",
+        "Year of the Rat",
+        "A24"
+      ],
+      "writers": [
+        "Daniel Kwan",
+        "Daniel Scheinert"
+      ],
+      "homepage": "https://a24films.com/films/everything-everywhere-all-at-once",
       "posterUrl": "https://image.tmdb.org/t/p/w500/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/6rpxXCCaVtj5u4dWANfdRoVgDQV.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:39.659Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:13.516Z"
     },
     "parasite": {
       "tmdbId": 496243,
@@ -167,11 +210,23 @@
       "imdbVotes": "1,200,817",
       "tmdb": 8.489,
       "tmdbVotes": "21.9K",
+      "tmdbVoteCount": 21872,
+      "releaseDate": "2019-05-30",
+      "popularity": 39.2018,
+      "originalLanguage": "ko",
+      "productionCompanies": [
+        "Barunson E&A"
+      ],
+      "writers": [
+        "Bong Joon Ho",
+        "Han Jin-won"
+      ],
+      "homepage": "https://www.parasite-movie.com/",
       "posterUrl": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/eEGZWCv0OYbMLCaNsDl1cgrvnWR.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:40.688Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:16.814Z"
     },
     "past-lives": {
       "tmdbId": 666277,
@@ -208,11 +263,25 @@
       "imdbVotes": "178,799",
       "tmdb": 7.7,
       "tmdbVotes": "2.6K",
+      "tmdbVoteCount": 2599,
+      "releaseDate": "2023-06-02",
+      "popularity": 12.6811,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "A24",
+        "Killer Films",
+        "2AM",
+        "CJ ENM"
+      ],
+      "writers": [
+        "Celine Song"
+      ],
+      "homepage": "https://a24films.com/films/past-lives",
       "posterUrl": "https://image.tmdb.org/t/p/w500/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/7HR38hMBl23lf38MAN63y4pKsHz.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/jzdqCuDygikoTJfYdRRTJp0xYsd.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:41.739Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:19.504Z"
     },
     "portrait-of-a-lady-on-fire": {
       "tmdbId": 531428,
@@ -245,13 +314,26 @@
       "overview": "On an isolated island in Brittany at the end of the eighteenth century, a female painter is obliged to paint a wedding portrait of a young woman.",
       "imdb": 8,
       "imdbVotes": "130,653",
-      "tmdb": 8.1,
+      "tmdb": 8.086,
       "tmdbVotes": "3.1K",
+      "tmdbVoteCount": 3134,
+      "releaseDate": "2019-09-06",
+      "popularity": 12.8914,
+      "originalLanguage": "fr",
+      "productionCompanies": [
+        "Lilies Films",
+        "ARTE France Cinéma",
+        "Hold Up Films"
+      ],
+      "writers": [
+        "Céline Sciamma"
+      ],
+      "homepage": "https://mk2films.com/en/film/portrait-of-a-lady-on-fire/",
       "posterUrl": "https://image.tmdb.org/t/p/w500/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/ivJ5UzT6IzucLVfbZwCCwiJJoBz.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/kUihTGOvwehtZParyC1VEd8BZcg.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:42.747Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:22.624Z"
     },
     "whiplash": {
       "tmdbId": 244786,
@@ -289,11 +371,24 @@
       "imdbVotes": "1,185,509",
       "tmdb": 8.375,
       "tmdbVotes": "17.5K",
+      "tmdbVoteCount": 17537,
+      "releaseDate": "2014-10-10",
+      "popularity": 31.1263,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Bold Films",
+        "Blumhouse Productions",
+        "Right of Way Films"
+      ],
+      "writers": [
+        "Damien Chazelle"
+      ],
+      "homepage": "https://www.sonyclassics.com//film//whiplash#",
       "posterUrl": "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/kTmh3W4iWQnNUcnYNgxgOVhpzCe.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:43.838Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:25.414Z"
     },
     "blade-runner-2049": {
       "tmdbId": 335984,
@@ -330,11 +425,28 @@
       "imdbVotes": "769,711",
       "tmdb": 7.617,
       "tmdbVotes": "16.2K",
+      "tmdbVoteCount": 16171,
+      "releaseDate": "2017-10-04",
+      "popularity": 37.6836,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Alcon Entertainment",
+        "Columbia Pictures",
+        "Scott Free Productions",
+        "Bud Yorkin Productions",
+        "Torridon Films",
+        "16:14 Entertainment"
+      ],
+      "writers": [
+        "Hampton Fancher",
+        "Michael Green"
+      ],
+      "homepage": "http://bladerunnermovie.com/",
       "posterUrl": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/83T41U55nZ2ss4KYpOS7LwWyYlc.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:44.913Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:29.075Z"
     },
     "spirited-away": {
       "tmdbId": 129,
@@ -373,11 +485,28 @@
       "imdbVotes": "988,028",
       "tmdb": 8.537,
       "tmdbVotes": "19.4K",
+      "tmdbVoteCount": 19356,
+      "releaseDate": "2001-07-20",
+      "popularity": 44.3761,
+      "originalLanguage": "ja",
+      "productionCompanies": [
+        "Studio Ghibli",
+        "Tokuma Shoten",
+        "Nippon Television Network Corporation",
+        "Mitsubishi",
+        "dentsu",
+        "TFC",
+        "The Walt Disney Company (Japan)"
+      ],
+      "writers": [
+        "Hayao Miyazaki"
+      ],
+      "homepage": "https://gkids.com/films/spirited-away",
       "posterUrl": "https://image.tmdb.org/t/p/w500/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/hkUi1Z15Ymj9GNamWQkzUhehLuy.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:45.941Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:31.373Z"
     },
     "drive-my-car": {
       "tmdbId": 758866,
@@ -413,11 +542,31 @@
       "imdbVotes": "78,279",
       "tmdb": 7.437,
       "tmdbVotes": "1.6K",
+      "tmdbVoteCount": 1618,
+      "releaseDate": "2021-08-18",
+      "popularity": 8.8573,
+      "originalLanguage": "ja",
+      "productionCompanies": [
+        "Bitters End",
+        "C&I entertainment",
+        "Culture Entertainment",
+        "nekojarashi",
+        "Quaras",
+        "Bungeishunju",
+        "Nippan Group Holdings",
+        "The Asahi Shimbun",
+        "L'espace Vision"
+      ],
+      "writers": [
+        "Ryusuke Hamaguchi",
+        "Takamasa Oe"
+      ],
+      "homepage": "https://lineup.the-match-factory.digital/cannes/drive-my-car",
       "posterUrl": "https://image.tmdb.org/t/p/w500/znXps7wPyYq8UDCfeyO2vfEIeRS.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/r6aqhlmJmu8Dv5E7QYEruaEXKYm.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/w2BpigtOFD3Vy3oVGc6ZufFMWiR.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:46.974Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:34.117Z"
     },
     "aftersun": {
       "tmdbId": 965150,
@@ -451,13 +600,29 @@
       "overview": "Sophie reflects on the shared joy and private melancholy of a holiday she took with her father twenty years earlier. Memories fill the gaps between camcorder footages as she tries to reconcile the father she knew with the troubled man she didn't.",
       "imdb": 7.6,
       "imdbVotes": "133,967",
-      "tmdb": 7.654,
+      "tmdb": 7.655,
       "tmdbVotes": "2.1K",
+      "tmdbVoteCount": 2083,
+      "releaseDate": "2022-10-21",
+      "popularity": 9.3482,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "PASTEL",
+        "BBC Film",
+        "Tango Entertainment",
+        "Unified Theory",
+        "Screen Scotland",
+        "BFI"
+      ],
+      "writers": [
+        "Charlotte Wells"
+      ],
+      "homepage": "https://a24films.com/films/aftersun",
       "posterUrl": "https://image.tmdb.org/t/p/w500/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/4jdduww9j5RyzO4ITRcuBFhqNN1.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/hZCqSZbRUSUyWIXglKtwuoM0AiV.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:47.991Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:36.627Z"
     },
     "roma": {
       "tmdbId": 426426,
@@ -491,13 +656,26 @@
       "overview": "In 1970s Mexico City, two domestic workers help a mother of four while her husband is away for an extended period of time.",
       "imdb": 7.6,
       "imdbVotes": "179,999",
-      "tmdb": 7.614,
+      "tmdb": 7.613,
       "tmdbVotes": "4.2K",
+      "tmdbVoteCount": 4244,
+      "releaseDate": "2018-11-21",
+      "popularity": 8.1263,
+      "originalLanguage": "es",
+      "productionCompanies": [
+        "Participant",
+        "Esperanto Filmoj",
+        "Pimienta Films"
+      ],
+      "writers": [
+        "Alfonso Cuarón"
+      ],
+      "homepage": "https://www.netflix.com/title/80240715",
       "posterUrl": "https://image.tmdb.org/t/p/w500/dtIIyQyALk57ko5bjac7hi01YQ.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/zl9uqCl5iUSb50sTk2BPzw6bJnU.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/8yNNzZwRvHrpznMmR5eUafoW5fb.png",
       "metadataSource": "tmdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:48.998Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:41.144Z"
     },
     "severance": {
       "tmdbId": 95396,
@@ -537,6 +715,19 @@
       "imdbVotes": "410,618",
       "tmdb": 8.385,
       "tmdbVotes": "3.2K",
+      "tmdbVoteCount": 3191,
+      "releaseDate": "2022-02-17",
+      "popularity": 51.5027,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Endeavor Content",
+        "Red Hour",
+        "Fifth Season",
+        "Animals & People",
+        "Westward"
+      ],
+      "writers": [],
+      "homepage": "https://tv.apple.com/show/umc.cmc.1srk2goyh2q2zdxcx605w8vtx",
       "posterUrl": "https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/yyS1tALk7t3YdTNMOvR5gsnXINA.png",
@@ -671,7 +862,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:50.843Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:45.093Z"
     },
     "the-bear": {
       "tmdbId": 136315,
@@ -707,8 +898,17 @@
       "overview": "Carmy, a young fine-dining chef, comes home to Chicago to run his family sandwich shop. As he fights to transform the shop and himself, he works alongside a rough-around-the-edges crew that ultimately reveal themselves as his chosen family.",
       "imdb": 8.5,
       "imdbVotes": "327,658",
-      "tmdb": 8.15,
+      "tmdb": 8.148,
       "tmdbVotes": "2.1K",
+      "tmdbVoteCount": 2085,
+      "releaseDate": "2022-06-23",
+      "popularity": 419.218,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "FX Productions"
+      ],
+      "writers": [],
+      "homepage": "https://www.fxnetworks.com/shows/the-bear",
       "posterUrl": "https://image.tmdb.org/t/p/w500/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/8ZTz2Wj0lE5WoSOqRG8GarhhnY4.png",
@@ -1026,7 +1226,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:52.347Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:47.427Z"
     },
     "shogun": {
       "tmdbId": 126308,
@@ -1063,6 +1263,17 @@
       "imdbVotes": "253,648",
       "tmdb": 8.424,
       "tmdbVotes": "2K",
+      "tmdbVoteCount": 2018,
+      "releaseDate": "2024-02-27",
+      "popularity": 29.0993,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "FX Productions",
+        "Michael De Luca Productions",
+        "Gate 34"
+      ],
+      "writers": [],
+      "homepage": "https://www.fxnetworks.com/shows/shogun/viewers-guide",
       "posterUrl": "https://image.tmdb.org/t/p/w500/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/bwSmgmd90hCWwqOKQYTEraeOZhJ.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/zjKGNDF2Kr6RQvONfiM0t2tm92T.png",
@@ -1136,7 +1347,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:53.834Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:49.671Z"
     },
     "arcane": {
       "tmdbId": 94605,
@@ -1170,6 +1381,16 @@
       "imdbVotes": "458,667",
       "tmdb": 8.747,
       "tmdbVotes": "6.4K",
+      "tmdbVoteCount": 6372,
+      "releaseDate": "2021-11-06",
+      "popularity": 49.2988,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Fortiche Production",
+        "Riot Games"
+      ],
+      "writers": [],
+      "homepage": "https://arcane.com",
       "posterUrl": "https://image.tmdb.org/t/p/w500/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/jXLNOzeEA8AoJy92dJTUUZXTMxK.png",
@@ -1298,7 +1519,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:55.317Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:52.195Z"
     },
     "dark": {
       "tmdbId": 70523,
@@ -1332,6 +1553,15 @@
       "imdbVotes": "564,441",
       "tmdb": 8.428,
       "tmdbVotes": "8K",
+      "tmdbVoteCount": 8047,
+      "releaseDate": "2017-12-01",
+      "popularity": 44.8156,
+      "originalLanguage": "de",
+      "productionCompanies": [
+        "Wiedemann & Berg Television"
+      ],
+      "writers": [],
+      "homepage": "https://www.netflix.com/title/80100172",
       "posterUrl": "https://image.tmdb.org/t/p/w500/wiiyc3m6HKaQhFBYeuM7ySCNQsG.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/3jDXL4Xvj3AzDOF6UH1xeyHW8MH.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/bV2DiPOCGj3VYtxTK3qS2N6PePI.png",
@@ -1515,7 +1745,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:56.814Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:53.878Z"
     },
     "fleabag": {
       "tmdbId": 67070,
@@ -1546,8 +1776,17 @@
       "overview": "A portrait into the mind of a dry-witted, sexual, angry, porn-watching, grief-riddled woman, trying to make sense of the world. As she hurls herself headlong at modern living, Fleabag is thrown roughly up against the walls of contemporary London, with all its frenetic energy, late nights, and bright lights.",
       "imdb": 8.7,
       "imdbVotes": "254,393",
-      "tmdb": 8.276,
+      "tmdb": 8.277,
       "tmdbVotes": "2K",
+      "tmdbVoteCount": 2032,
+      "releaseDate": "2016-07-21",
+      "popularity": 18.2586,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Two Brothers Pictures"
+      ],
+      "writers": [],
+      "homepage": "https://www.bbc.co.uk/programmes/p070npjv",
       "posterUrl": "https://image.tmdb.org/t/p/w500/vFn0nLPcIggPH5LTWWaJ2hcsGlc.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/hXdQ4MWsEOX6qg6VydKrLb3YJ4g.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/5Tq9X4JF4U5wM75TrewcEAnIz7q.png",
@@ -1640,7 +1879,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:58.311Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:56.262Z"
     },
     "chernobyl": {
       "tmdbId": 87108,
@@ -1679,6 +1918,20 @@
       "imdbVotes": "1,069,369",
       "tmdb": 8.733,
       "tmdbVotes": "8.6K",
+      "tmdbVoteCount": 8635,
+      "releaseDate": "2019-05-06",
+      "popularity": 34.3236,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "SISTER",
+        "The Mighty Mint",
+        "Word Games",
+        "HBO"
+      ],
+      "writers": [
+        "Svetlana Alexievich"
+      ],
+      "homepage": "https://www.hbo.com/chernobyl",
       "posterUrl": "https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/900tHlUYUkp7Ol04XFSoAaEIXcT.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/aqK5Oop8piDnrszRsrwxWXLDYbT.png",
@@ -1722,7 +1975,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:41:59.819Z"
+      "metadataUpdatedAt": "2026-12-06T22:48:58.696Z"
     },
     "blue-eye-samurai": {
       "tmdbId": 225180,
@@ -1759,7 +2012,18 @@
       "imdb": 8.7,
       "imdbVotes": "107,801",
       "tmdb": 8.497,
-      "tmdbVotes": "905",
+      "tmdbVotes": "906",
+      "tmdbVoteCount": 906,
+      "releaseDate": "2023-11-03",
+      "popularity": 23.417,
+      "originalLanguage": "en",
+      "productionCompanies": [
+        "Blue Spirit",
+        "3 Arts Entertainment",
+        "J.A. Green Construction Corp."
+      ],
+      "writers": [],
+      "homepage": "https://www.netflix.com/title/81144203",
       "posterUrl": "https://image.tmdb.org/t/p/w500/fXm3JT4WLQVnwukdvghtAblc1wc.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/oCMZpwLBcb3dnRuzEKWNWrw1tHz.jpg",
       "logoUrl": "https://image.tmdb.org/t/p/w500/ycKSP5NSqetPD9Npb37n1GxQquX.png",
@@ -1834,7 +2098,7 @@
         }
       ],
       "metadataSource": "tvdb",
-      "metadataUpdatedAt": "2026-12-06T12:42:01.299Z"
+      "metadataUpdatedAt": "2026-12-06T22:49:00.921Z"
     }
   }
 }

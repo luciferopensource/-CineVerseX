@@ -25,9 +25,18 @@ private-group backend without changing the UI components.
   `lib/server/metadata.ts`. No request is made from the browser and no key is
   exposed.
 - The verified metadata endpoints are `GET /api/metadata/status`,
-  `GET /api/metadata/search` and `GET /api/metadata/title/:kind/:id`. TMDB
-  search/detail, TVDB series search and episodes, and OMDb ratings all return
-  live data.
+  `GET /api/metadata/search`, `GET /api/metadata/title/:kind/:id` and
+  `GET /api/metadata/reviews?kind=movie|series&id=:tmdbId&page=:page`.
+  TMDB search/detail/credits/videos/images/reviews, TVDB series search and
+  episodes, and OMDb ratings all return live data.
+- Title detail pages load cast and crew (movie credits or TV aggregate
+  credits), TMDB public reviews, videos and image galleries. Person pages at
+  `/people/[id]` load TMDB biography and combined credits.
+- Friends' reviews and TMDB public reviews are rendered as independent lists,
+  with independent counts and source labels. Public reviews are paginated;
+  friends' reviews remain in the local demo store.
+- Every provider request is server-side and individually cached. A credits,
+  video, gallery or reviews failure degrades only that section.
 
 ## What is not real yet
 
@@ -37,6 +46,14 @@ private-group backend without changing the UI components.
 - Avatar upload to object storage.
 - Web Push subscriptions and scheduled notifications.
 - Realtime activity updates.
+- IMDb public user reviews, IMDb Meter rank and popularity movement. OMDb
+  supplies the IMDb rating and vote count only; IMDb review data is separately
+  licensed and is neither scraped nor fabricated.
+- TVDB people/character credits are not merged into the cast list. TMDB is the
+  primary credits source; TVDB supplies series artwork and episode records.
+  Season-level guest credits are not displayed because the aggregate provider
+  payload does not label them reliably.
+- Member trivia notes are browser-local and explicitly labelled unverified.
 
 ## Metadata sync and caching
 
@@ -48,10 +65,11 @@ The script resolves each seeded title against a fixed TMDB id, fetches TMDB
 details/images, TVDB series and episode records for series, and OMDb ratings by
 IMDb id. It writes the public metadata file and never writes credentials.
 Server routes keep an in-memory TTL cache (5 minutes for search, 30 minutes for
-details, 6 hours for OMDb) and return `503` when a provider is not configured,
-`404` for an unknown title and `502` for an upstream failure. The seeded shelf
-continues to render from the committed file if a provider is unavailable; live
-search shows an inline error.
+details, credits, videos, images and reviews, and 6 hours for OMDb) and return
+`503` when a provider is not configured, `404` for an unknown title, `400` for
+an invalid id and `502` for an upstream failure. The seeded shelf continues to
+render from the committed file if a provider is unavailable; live search shows
+an inline error and detail sections degrade independently.
 
 ## Cloudflare Free-first architecture
 

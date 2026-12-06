@@ -82,6 +82,13 @@ export async function getLiveTitle(kind: MetadataKind, tmdbId: number): Promise<
     tmdbId,
     tvdbId: detail.tvdbId,
     imdbId: detail.imdbId,
+    releaseDate: detail.releaseDate,
+    popularity: detail.popularity,
+    tmdbVoteCount: detail.voteCount,
+    originalLanguage: detail.originalLanguage,
+    productionCompanies: detail.productionCompanies,
+    writers: detail.writers,
+    homepage: detail.homepage,
     metadataSource: kind === "series" && tvdb ? "tvdb" : "tmdb",
     metadataUpdatedAt: new Date().toISOString(),
   };

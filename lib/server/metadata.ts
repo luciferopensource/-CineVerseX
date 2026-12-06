@@ -12,6 +12,16 @@
  */
 
 import type { Season } from "@/lib/types";
+import type {
+  ProviderCredits,
+  ProviderGalleryImage,
+  ProviderGallery,
+  ProviderPersonCredit,
+  ProviderPersonDetail,
+  ProviderPublicReview,
+  ProviderPublicReviewsPage,
+  ProviderVideo,
+} from "./providers";
 
 if (typeof window !== "undefined") {
   throw new Error("lib/server/metadata.ts must only be imported from server code.");
@@ -73,6 +83,14 @@ export interface TmdbTitleDetail extends TmdbSearchResult {
   imdbId: string | null;
   tvdbId: number | null;
   logoUrl: string | null;
+  releaseDate: string | null;
+  popularity: number;
+  voteCount: number;
+  originalLanguage: string;
+  productionCompanies: string[];
+  productionCountries: string[];
+  writers: string[];
+  homepage: string | null;
   status: string | null;
   tagline: string;
   numberOfSeasons: number | null;
@@ -258,13 +276,37 @@ interface TmdbDetailResponse {
   number_of_episodes?: number;
   status?: string;
   tagline?: string;
-  spoken_languages?: { english_name?: string; name?: string }[];
+  popularity?: number;
+  original_language?: string;
+  homepage?: string | null;
+  production_companies?: { name?: string }[];
   production_countries?: { name?: string }[];
   origin_country?: string[];
+  spoken_languages?: { english_name?: string; name?: string }[];
 }
 
 interface TmdbImagesResponse {
-  logos?: { file_path?: string | null; iso_639_1?: string | null; vote_average?: number }[];
+  logos?: {
+    file_path?: string | null;
+    iso_639_1?: string | null;
+    vote_average?: number;
+    width?: number;
+    height?: number;
+  }[];
+  posters?: {
+    file_path?: string | null;
+    iso_639_1?: string | null;
+    vote_average?: number;
+    width?: number;
+    height?: number;
+  }[];
+  backdrops?: {
+    file_path?: string | null;
+    iso_639_1?: string | null;
+    vote_average?: number;
+    width?: number;
+    height?: number;
+  }[];
 }
 
 function pickLogoPath(images: TmdbImagesResponse): string | null {
@@ -407,6 +449,26 @@ export async function getTmdbTitle(tmdbId: number, kind: MetadataKind): Promise<
     imdbId: data.external_ids?.imdb_id ?? data.imdb_id ?? null,
     tvdbId: data.external_ids?.tvdb_id ? Number(data.external_ids.tvdb_id) : null,
     logoUrl: tmdbImage(pickLogoPath(images), "w500"),
+    releaseDate: data.release_date ?? data.first_air_date ?? null,
+    popularity: data.popularity ?? 0,
+    voteCount: data.vote_count ?? 0,
+    originalLanguage: data.original_language ?? "",
+    productionCompanies: (data.production_companies ?? [])
+      .map((company) => company.name)
+      .filter((name): name is string => Boolean(name)),
+    productionCountries: (data.production_countries ?? [])
+      .map((country) => country.name)
+      .filter((name): name is string => Boolean(name)),
+    writers: Array.from(
+      new Set(
+        (data.credits?.crew ?? [])
+          .filter((person) =>
+            ["Writer", "Screenplay", "Story", "Teleplay"].includes(person.job ?? ""),
+          )
+          .map((person) => person.name),
+      ),
+    ),
+    homepage: data.homepage ?? null,
     status: data.status ?? null,
     tagline: data.tagline ?? "",
     numberOfSeasons: data.number_of_seasons ?? null,
@@ -657,5 +719,332 @@ export async function getTvdbSeries(
         ...season,
         episodes: season.episodes.sort((a, b) => a.number - b.number),
       })),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Title-detail extras: credits, videos, images, reviews, people       */
+/* ------------------------------------------------------------------ */
+
+function profileImage(path: string | null | undefined): string | null {
+  if (!path) return null;
+  if (path.startsWith("/http")) return path.slice(1);
+  if (path.startsWith("http")) return path;
+  return `${TMDB_IMAGE_BASE}/w185${path}`;
+}
+
+function plainReviewText(value: string): string {
+  return value
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/[ \t]+/g, " ")
+    .trim();
+}
+
+interface TmdbMovieCreditsResponse {
+  cast?: {
+    id: number;
+    name: string;
+    character?: string;
+    order?: number;
+    profile_path?: string | null;
+    known_for_department?: string;
+  }[];
+  crew?: {
+    id: number;
+    name: string;
+    job?: string;
+    department?: string;
+    profile_path?: string | null;
+  }[];
+}
+
+interface TmdbAggregateCreditsResponse {
+  cast?: {
+    id: number;
+    name: string;
+    roles?: { character?: string; episode_count?: number }[];
+    order?: number;
+    profile_path?: string | null;
+    known_for_department?: string;
+    total_episode_count?: number;
+  }[];
+  crew?: {
+    id: number;
+    name: string;
+    jobs?: { job?: string; episode_count?: number }[];
+    department?: string;
+    profile_path?: string | null;
+    total_episode_count?: number;
+  }[];
+}
+
+export async function getTmdbCredits(
+  tmdbId: number,
+  kind: MetadataKind,
+): Promise<ProviderCredits> {
+  if (kind === "movie") {
+    const { url, headers } = tmdbUrl(`/movie/${tmdbId}/credits`, {});
+    const data = await cachedJson<TmdbMovieCreditsResponse>("tmdb", url, { headers }, DETAIL_TTL_MS);
+
+    return {
+      cast: (data.cast ?? []).map((person, index) => ({
+        id: person.id,
+        name: person.name,
+        character: person.character ?? null,
+        department: person.known_for_department ?? null,
+        order: Number(person.order ?? index),
+        profileUrl: profileImage(person.profile_path),
+        episodeCount: null,
+      })),
+      crew: (data.crew ?? [])
+        .filter((person) => person.job && person.name)
+        .map((person) => ({
+          id: person.id,
+          name: person.name,
+          job: person.job as string,
+          department: person.department ?? "Crew",
+          profileUrl: profileImage(person.profile_path),
+          episodeCount: null,
+        })),
+    };
+  }
+
+  const { url, headers } = tmdbUrl(`/tv/${tmdbId}/aggregate_credits`, {});
+  const data = await cachedJson<TmdbAggregateCreditsResponse>("tmdb", url, { headers }, DETAIL_TTL_MS);
+
+  return {
+    cast: (data.cast ?? []).map((person, index) => {
+      const characters = Array.from(
+        new Set((person.roles ?? []).map((role) => role.character).filter(Boolean)),
+      );
+      const episodeCount =
+        person.total_episode_count ??
+        Math.max(0, ...(person.roles ?? []).map((role) => Number(role.episode_count ?? 0)));
+      return {
+        id: person.id,
+        name: person.name,
+        character: characters.join(", ") || null,
+        department: person.known_for_department ?? null,
+        order: Number(person.order ?? index),
+        profileUrl: profileImage(person.profile_path),
+        episodeCount: episodeCount || null,
+      };
+    }),
+    crew: (data.crew ?? []).flatMap((person) =>
+      (person.jobs ?? [{ job: "Crew" }]).map((job) => ({
+        id: person.id,
+        name: person.name,
+        job: job.job ?? "Crew",
+        department: person.department ?? "Crew",
+        profileUrl: profileImage(person.profile_path),
+        episodeCount: Number(job.episode_count ?? person.total_episode_count ?? 0) || null,
+      })),
+    ),
+  };
+}
+
+interface TmdbVideosResponse {
+  results?: {
+    id?: string;
+    key?: string;
+    name?: string;
+    site?: string;
+    type?: string;
+    official?: boolean;
+    published_at?: string;
+  }[];
+}
+
+export async function getTmdbVideos(
+  tmdbId: number,
+  kind: MetadataKind,
+): Promise<ProviderVideo[]> {
+  const { url, headers } = tmdbUrl(
+    kind === "movie" ? `/movie/${tmdbId}/videos` : `/tv/${tmdbId}/videos`,
+    { language: "en-GB" },
+  );
+  const data = await cachedJson<TmdbVideosResponse>("tmdb", url, { headers }, DETAIL_TTL_MS);
+
+  return (data.results ?? [])
+    .filter((video) => video.key && video.name)
+    .map((video) => ({
+      id: video.id ?? `${video.site}-${video.key}`,
+      key: video.key as string,
+      name: video.name as string,
+      site: video.site ?? "Unknown",
+      type: video.type ?? "Video",
+      official: Boolean(video.official),
+      publishedAt: video.published_at ?? null,
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.official) - Number(a.official) ||
+        Number(b.type === "Trailer") - Number(a.type === "Trailer"),
+    )
+    .slice(0, 20);
+}
+
+export async function getTmdbGallery(
+  tmdbId: number,
+  kind: MetadataKind,
+): Promise<ProviderGallery> {
+  const { url, headers } = tmdbUrl(
+    kind === "movie" ? `/movie/${tmdbId}/images` : `/tv/${tmdbId}/images`,
+    { include_image_language: "en,null" },
+  );
+  const data = await cachedJson<TmdbImagesResponse>("tmdb", url, { headers }, DETAIL_TTL_MS);
+
+  const toImages = (
+    type: ProviderGalleryImage["type"],
+    rows: NonNullable<TmdbImagesResponse["posters"]>,
+    size: "w500" | "w1280",
+    limit: number,
+  ): ProviderGalleryImage[] =>
+    rows
+      .filter((row) => row.file_path)
+      .sort((a, b) => (b.vote_average ?? 0) - (a.vote_average ?? 0))
+      .slice(0, limit)
+      .map((row) => ({
+        id: `${type}-${row.file_path}`,
+        type,
+        url: `${TMDB_IMAGE_BASE}/${size}${row.file_path}`,
+        width: row.width ?? 0,
+        height: row.height ?? 0,
+        language: row.iso_639_1 ?? null,
+        voteAverage: row.vote_average ?? 0,
+      }));
+
+  const posters = data.posters ?? [];
+  const backdrops = data.backdrops ?? [];
+  const logos = data.logos ?? [];
+
+  return {
+    counts: { posters: posters.length, backdrops: backdrops.length, logos: logos.length },
+    images: [
+      ...toImages("poster", posters, "w500", 20),
+      ...toImages("backdrop", backdrops, "w1280", 16),
+      ...toImages("logo", logos, "w500", 8),
+    ],
+  };
+}
+
+interface TmdbReviewsResponse {
+  page?: number;
+  total_pages?: number;
+  total_results?: number;
+  results?: {
+    id?: string;
+    author?: string;
+    content?: string;
+    created_at?: string;
+    url?: string;
+    author_details?: { avatar_path?: string | null; rating?: number | null };
+  }[];
+}
+
+export async function getTmdbReviews(
+  tmdbId: number,
+  kind: MetadataKind,
+  page = 1,
+): Promise<ProviderPublicReviewsPage> {
+  const { url, headers } = tmdbUrl(
+    kind === "movie" ? `/movie/${tmdbId}/reviews` : `/tv/${tmdbId}/reviews`,
+    { page: String(page), language: "en-GB" },
+  );
+  const data = await cachedJson<TmdbReviewsResponse>("tmdb", url, { headers }, DETAIL_TTL_MS);
+
+  const results: ProviderPublicReview[] = (data.results ?? []).map((review) => ({
+    id: review.id ?? `${review.author ?? "review"}-${review.created_at ?? ""}`,
+    author: review.author?.trim() || "TMDB member",
+    avatarUrl: profileImage(review.author_details?.avatar_path ?? null),
+    rating: typeof review.author_details?.rating === "number" ? review.author_details.rating : null,
+    content: plainReviewText(review.content ?? ""),
+    createdAt: review.created_at ?? null,
+    url: review.url ?? null,
+    source: "TMDB Community Review",
+  }));
+
+  return {
+    page: Number(data.page ?? page),
+    totalPages: Math.max(1, Number(data.total_pages ?? 1)),
+    totalResults: Number(data.total_results ?? results.length),
+    results,
+  };
+}
+
+interface TmdbPersonResponse {
+  id: number;
+  name?: string;
+  biography?: string;
+  birthday?: string | null;
+  deathday?: string | null;
+  place_of_birth?: string | null;
+  known_for_department?: string;
+  profile_path?: string | null;
+  homepage?: string | null;
+  external_ids?: { imdb_id?: string | null };
+  combined_credits?: {
+    cast?: {
+      id: number;
+      media_type?: string;
+      title?: string;
+      name?: string;
+      character?: string;
+      release_date?: string;
+      first_air_date?: string;
+      poster_path?: string | null;
+      popularity?: number;
+    }[];
+  };
+}
+
+export async function getTmdbPerson(personId: number): Promise<ProviderPersonDetail> {
+  const { url, headers } = tmdbUrl(`/person/${personId}`, {
+    append_to_response: "combined_credits,external_ids",
+    language: "en-GB",
+  });
+  const data = await cachedJson<TmdbPersonResponse>("tmdb", url, { headers }, DETAIL_TTL_MS);
+
+  const seen = new Set<string>();
+  const credits: ProviderPersonCredit[] = [];
+  for (const credit of data.combined_credits?.cast ?? []) {
+    if (credit.media_type !== "movie" && credit.media_type !== "tv") continue;
+    const kind: MetadataKind = credit.media_type === "movie" ? "movie" : "series";
+    const key = `${kind}-${credit.id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const date = credit.release_date ?? credit.first_air_date;
+    credits.push({
+      id: credit.id,
+      kind,
+      title: credit.title ?? credit.name ?? "Untitled",
+      character: credit.character ?? null,
+      year: date && date.length >= 4 ? date.slice(0, 4) : null,
+      posterUrl: tmdbImage(credit.poster_path, "w500"),
+      popularity: credit.popularity ?? 0,
+    });
+  }
+  credits.sort((a, b) => b.popularity - a.popularity);
+
+  return {
+    id: data.id,
+    name: data.name ?? "Unknown person",
+    biography: plainReviewText(data.biography ?? ""),
+    birthday: data.birthday ?? null,
+    deathday: data.deathday ?? null,
+    placeOfBirth: data.place_of_birth ?? null,
+    knownForDepartment: data.known_for_department ?? "Acting",
+    profileUrl: data.profile_path
+      ? `${TMDB_IMAGE_BASE}/w500${data.profile_path}`
+      : null,
+    homepage: data.homepage ?? null,
+    imdbId: data.external_ids?.imdb_id ?? null,
+    credits: credits.slice(0, 30),
   };
 }

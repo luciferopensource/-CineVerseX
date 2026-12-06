@@ -21,6 +21,7 @@ export function ReviewComposer({ title }: { title: Title }) {
   const personal = memberTitleState(state, currentMemberId, title.id);
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(personal.rating);
+  const [headline, setHeadline] = useState("");
   const [body, setBody] = useState("");
   const [spoiler, setSpoiler] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,9 +42,10 @@ export function ReviewComposer({ title }: { title: Title }) {
       return;
     }
     setError(null);
-    addReview({ titleId: title.id, rating, body });
+    addReview({ titleId: title.id, rating, body, title: headline, spoiler });
     button.current?.done();
     toast("Review published to the group.");
+    setHeadline("");
     setBody("");
     setSpoiler(false);
     setOpen(false);
@@ -75,11 +77,19 @@ export function ReviewComposer({ title }: { title: Title }) {
         />
       </div>
 
+      <input
+        value={headline}
+        onChange={(event) => setHeadline(event.target.value)}
+        placeholder="Review headline (optional)"
+        className="field mt-4"
+        aria-label="Review headline"
+        maxLength={90}
+      />
       <textarea
         value={body}
         onChange={(event) => setBody(event.target.value)}
         placeholder="What worked, what did not, and which scene you will still be thinking about next week…"
-        className="field mt-4 min-h-[118px] resize-y"
+        className="field mt-2 min-h-[118px] resize-y"
         aria-label="Review text"
         maxLength={1200}
       />

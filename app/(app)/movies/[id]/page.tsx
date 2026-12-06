@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findTitle } from "@/lib/fixtures";
 import { getLiveTitle } from "@/lib/server/live-title";
+import { getTitleExperience } from "@/lib/server/title-experience";
 import type { Title } from "@/lib/types";
 import { MovieDetailView } from "@/components/titles/detail-views";
 
@@ -36,5 +37,6 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const title = await resolveMovie(id);
   if (!title) notFound();
-  return <MovieDetailView title={title} />;
+  const experience = await getTitleExperience(title);
+  return <MovieDetailView title={title} experience={experience} />;
 }

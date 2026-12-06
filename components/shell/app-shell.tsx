@@ -34,6 +34,23 @@ export function AppShell({ children }: { children: ReactNode }) {
               Private preview · changes stay in this browser · metadata from TMDB, TVDB and OMDb
             </span>
           </div>
+          <div className="mt-3 flex flex-col gap-1 border-t border-line/70 pt-3 text-[9px] leading-relaxed text-faint/60">
+            <span>
+              This product uses the TMDB API but is not endorsed or certified by TMDB. TVDB and
+              OMDb data are used under their respective terms.
+            </span>
+            <span className="flex flex-wrap gap-x-3 gap-y-1">
+              <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer" className="hover:text-faint">
+                TMDB
+              </a>
+              <a href="https://thetvdb.com/" target="_blank" rel="noreferrer" className="hover:text-faint">
+                TheTVDB
+              </a>
+              <a href="https://www.omdbapi.com/" target="_blank" rel="noreferrer" className="hover:text-faint">
+                OMDb
+              </a>
+            </span>
+          </div>
         </footer>
       </div>
     </div>

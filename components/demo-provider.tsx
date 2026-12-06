@@ -31,7 +31,19 @@ interface DemoContextValue {
   toggleFavourite: (titleId: string) => void;
   toggleEpisode: (titleId: string, season: number, episode: number) => void;
   setSeasonWatched: (titleId: string, season: number, watched: boolean) => void;
-  addReview: (input: { titleId: string; rating: number; body: string }) => void;
+  addReview: (input: {
+    titleId: string;
+    rating: number;
+    body: string;
+    title?: string;
+    spoiler?: boolean;
+  }) => void;
+  updateReview: (
+    reviewId: string,
+    input: { rating?: number; body?: string; title?: string; spoiler?: boolean },
+  ) => void;
+  deleteReview: (reviewId: string) => void;
+  toggleReviewLike: (reviewId: string) => void;
   votePoll: (pollId: string, optionId: string) => void;
   createPoll: (input: { question: string; titleIds: string[]; closesAt: string }) => void;
   createCollection: (input: { name: string; description: string; titleIds: string[] }) => void;
@@ -312,7 +324,13 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addReview = useCallback(
-    (input: { titleId: string; rating: number; body: string }) => {
+    (input: {
+      titleId: string;
+      rating: number;
+      body: string;
+      title?: string;
+      spoiler?: boolean;
+    }) => {
       setState((prev) => {
         const title = resolveTitle(prev, input.titleId);
         if (!title) return prev;
@@ -321,9 +339,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           memberId: currentMemberIdSeed,
           titleId: input.titleId,
           rating: input.rating,
+          title: input.title?.trim() || undefined,
           body: input.body.trim(),
           createdAt: new Date().toISOString(),
           likes: 0,
+          likedBy: [],
+          spoiler: Boolean(input.spoiler),
         };
         const next = {
           ...prev,
@@ -338,6 +359,60 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     },
     [],
   );
+
+  const updateReview = useCallback(
+    (
+      reviewId: string,
+      input: { rating?: number; body?: string; title?: string; spoiler?: boolean },
+    ) => {
+      setState((prev) => ({
+        ...prev,
+        reviews: prev.reviews.map((review) => {
+          if (review.id !== reviewId) return review;
+          if (review.memberId !== currentMemberIdSeed) return review;
+          return {
+            ...review,
+            rating:
+              typeof input.rating === "number"
+                ? Math.max(1, Math.min(5, Math.round(input.rating)))
+                : review.rating,
+            body: input.body !== undefined ? input.body.trim() : review.body,
+            title: input.title !== undefined ? input.title.trim() || undefined : review.title,
+            spoiler: input.spoiler !== undefined ? input.spoiler : review.spoiler,
+            updatedAt: new Date().toISOString(),
+          };
+        }),
+      }));
+    },
+    [],
+  );
+
+  const deleteReview = useCallback((reviewId: string) => {
+    setState((prev) => ({
+      ...prev,
+      reviews: prev.reviews.filter(
+        (review) => review.id !== reviewId || review.memberId !== currentMemberIdSeed,
+      ),
+    }));
+  }, []);
+
+  const toggleReviewLike = useCallback((reviewId: string) => {
+    setState((prev) => ({
+      ...prev,
+      reviews: prev.reviews.map((review) => {
+        if (review.id !== reviewId) return review;
+        const likedBy = review.likedBy ?? [];
+        const liked = likedBy.includes(currentMemberIdSeed);
+        return {
+          ...review,
+          likedBy: liked
+            ? likedBy.filter((member) => member !== currentMemberIdSeed)
+            : [...likedBy, currentMemberIdSeed],
+          likes: Math.max(0, review.likes + (liked ? -1 : 1)),
+        };
+      }),
+    }));
+  }, []);
 
   const votePoll = useCallback((pollId: string, optionId: string) => {
     setState((prev) => {
@@ -509,6 +584,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       toggleEpisode,
       setSeasonWatched,
       addReview,
+      updateReview,
+      deleteReview,
+      toggleReviewLike,
       votePoll,
       createPoll,
       createCollection,
@@ -532,6 +610,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       toggleEpisode,
       setSeasonWatched,
       addReview,
+      updateReview,
+      deleteReview,
+      toggleReviewLike,
       votePoll,
       createPoll,
       createCollection,

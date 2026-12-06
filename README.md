@@ -38,7 +38,7 @@ accepts the pre-filled invitation code `CINE-2026-FRIEND`.
 | --- | --- |
 | Auth | `/login`, `/register` |
 | Watch | `/dashboard`, `/discover` |
-| Library | `/movies`, `/series`, `/movies/[id]`, `/series/[id]`, `/watchlist`, `/watched`, `/collections` |
+| Library | `/movies`, `/series`, `/movies/[id]`, `/series/[id]`, `/people/[id]`, `/watchlist`, `/watched`, `/collections` |
 | Group | `/reviews`, `/recommendations`, `/polls`, `/friends`, `/stats` |
 | Account | `/profile`, `/profile/[id]`, `/notifications`, `/settings`, `/admin` |
 
@@ -106,6 +106,37 @@ The verified server endpoints are:
 - `GET /api/metadata/search?q=severance&kind=series` — TMDB TV search
 - `GET /api/metadata/search?q=severance&provider=tvdb` — TVDB series search
 - `GET /api/metadata/title/movie/438631` — TMDB detail plus OMDb/IMDb ratings
+- `GET /api/metadata/reviews?kind=movie&id=244786&page=1` — paginated TMDB
+  community reviews for the public review tab
+
+## Title detail experience
+
+Movie and series detail pages are built from live provider data with a
+`TitleExperience` server payload:
+
+- **Header ratings** keep IMDb (OMDb), TMDB and CineVerseX separate. Vote
+  counts are provider votes, never written-review totals. TMDB popularity is
+  labelled as TMDB popularity; no IMDb rank is invented.
+- **Cast & Crew** uses TMDB movie credits or TV aggregate credits, with
+  profile photographs, character names, billing order, episode counts and a
+  full group-by-department crew view. Cast and crew names link to
+  `/people/[id]`, which loads TMDB biography, dates, place of birth, external
+  IDs and combined credits.
+- **Reviews** are two independent sources. Friends' reviews come from the
+  private demo store with owner-only edit/delete, spoiler hiding and helpful
+  reactions. Public reviews come from TMDB and are labelled
+  `TMDB Community Review`, with pagination, source links and an empty state.
+  IMDb public reviews are not scraped or fabricated.
+- **Videos** loads TMDB trailers, teasers, clips and featurettes. YouTube
+  embeds open in a dialog with an explicit "open on YouTube" fallback.
+- **Photos** shows real TMDB posters, backdrops and logos with type filters,
+  actual provider counts and a keyboard-accessible lightbox.
+- **Trivia & FAQ** contains no invented facts. It explains the data policy and
+  lets members add clearly labelled, browser-local unverified notes.
+- Provider payloads are fetched server-side and cached in memory; a failed
+  credits, video, image or review request does not take down the detail page.
+- TMDB's required attribution notice is in the global footer; TVDB and OMDb are
+  credited there as well.
 
 The seeded shelf is synced from these providers; Discover also has a live TMDB
 search panel. A live result opens a server-rendered preview with TMDB/TVDB

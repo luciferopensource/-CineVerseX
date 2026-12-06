@@ -1,17 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, Clapperboard, Film, Tv } from "lucide-react";
-import { formatDate, plural } from "@/lib/format";
+import { compactNumber, formatDate, languageLabel, plural } from "@/lib/format";
 import { memberById, titles } from "@/lib/fixtures";
+import type { ProviderCredits } from "@/lib/server/providers";
+import { CastCrewPanel } from "./cast-crew";
 import type { Title } from "@/lib/types";
 import { MediaGrid } from "@/components/media-grid";
 import { MotifMark, PosterArt } from "@/components/poster-art";
 import {
   GenreChips,
-  MemberAvatar,
-  RatingTriplet,
   SectionHeader,
 } from "@/components/ui-kit";
+import { TitleScoreboard } from "./title-scoreboard";
+import { imdbTitleUrl, tmdbTitleUrl, tvdbTitleUrl } from "./title-scoreboard";
 
 export function BackLink({ kind }: { kind: "movie" | "series" }) {
   return (
@@ -101,14 +103,8 @@ export function TitleHero({
             “{title.tagline}”
           </p>
 
-          <div className="mt-5 max-w-[430px]">
-            <RatingTriplet
-              variant="full"
-              imdb={title.imdb}
-              tmdb={title.tmdb}
-              cvx={group.avg}
-              count={group.count}
-            />
+          <div className="mt-5">
+            <TitleScoreboard title={title} group={group} />
           </div>
 
           <div className="mt-4">
@@ -133,78 +129,33 @@ export function TitleHero({
   );
 }
 
-export function CastAndCrew({ title }: { title: Title }) {
-  return (
-    <div className="space-y-7">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-line bg-panel p-4">
-          <p className="eyebrow">{title.kind === "movie" ? "Director" : "Created by"}</p>
-          <p className="mt-2 text-[13px] font-medium">
-            {title.kind === "movie" ? title.director : title.creators?.join(", ")}
-          </p>
-        </div>
-        <div className="rounded-xl border border-line bg-panel p-4">
-          <p className="eyebrow">Original language</p>
-          <p className="mt-2 text-[13px] font-medium">{title.language}</p>
-        </div>
-      </div>
-
-      <div>
-        <p className="eyebrow mb-3">Cast</p>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {title.cast.map((person, index) => (
-            <div
-              key={person}
-              className="flex items-center gap-3 rounded-lg border border-line bg-panel px-3 py-2.5"
-            >
-              <span className="tabular w-5 text-[10px] text-faint">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span
-                className="grid size-7 shrink-0 place-items-center rounded-full text-[9px] font-semibold"
-                style={{
-                  backgroundColor: title.artwork.bg,
-                  color: title.artwork.fg,
-                  boxShadow: `inset 0 0 0 1px ${title.artwork.accent}55`,
-                }}
-              >
-                {person
-                  .split(" ")
-                  .map((part) => part[0])
-                  .join("")
-                  .slice(0, 2)}
-              </span>
-              <span className="truncate text-[11.5px]">{person}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="rounded-xl border border-line bg-panel p-4">
-        <p className="eyebrow mb-3">Added to the library</p>
-        <div className="flex items-center gap-2.5">
-          <MemberAvatar member={memberById[title.addedBy]} size="sm" />
-          <div>
-            <p className="text-[11.5px] font-medium">{memberById[title.addedBy].name}</p>
-            <p className="text-[9.5px] text-faint">{formatDate(title.addedAt)}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+export function CastAndCrew({
+  title,
+  credits,
+}: {
+  title: Title;
+  credits?: ProviderCredits | null;
+}) {
+  return <CastCrewPanel title={title} credits={credits ?? null} />;
 }
 
 export function TitleDetails({ title }: { title: Title }) {
   const episodeCount = title.seasons?.reduce((sum, season) => sum + season.episodes.length, 0) ?? 0;
   const rows: [string, string][] = [
     ["Original title", title.originalTitle ?? title.title],
-    ["Release", title.endYear ? `${title.year}–${title.endYear}` : `${title.year}`],
+    ["Release", title.releaseDate ? formatDate(title.releaseDate) : `${title.year}`],
     ["Certification", title.certification || "NR"],
-    ["Language", title.language],
+    ["Original language", languageLabel(title.originalLanguage || title.language)],
     ["Country", title.country],
+    ["Production companies", title.productionCompanies?.join(", ") || "N/A"],
     title.kind === "movie" ? ["Runtime", `${title.runtime ?? "—"} min`] : ["Episodes", `${episodeCount}`],
-    ["IMDb votes", title.imdbVotes || "N/A"],
-    ["TMDB votes", title.tmdbVotes || "N/A"],
+    title.kind === "movie"
+      ? ["Director", title.director ?? "N/A"]
+      : ["Created by", title.creators?.join(", ") || "N/A"],
+    ["Writers", title.writers?.join(", ") || "N/A"],
+    ["IMDb votes", title.imdbVotes ? compactNumber(title.imdbVotes) : "N/A"],
+    ["TMDB votes", compactNumber(title.tmdbVoteCount ?? title.tmdbVotes)],
+    ["TMDB popularity", title.popularity ? title.popularity.toFixed(1) : "N/A"],
     ["TMDB id", title.tmdbId ? `#${title.tmdbId}` : "N/A"],
     ["TVDB id", title.tvdbId ? `#${title.tvdbId}` : "N/A"],
     ["IMDb id", title.imdbId ?? "N/A"],
@@ -220,6 +171,27 @@ export function TitleDetails({ title }: { title: Title }) {
           <dd className="text-right text-[11.5px] text-muted">{value}</dd>
         </div>
       ))}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-4 py-3">
+        {[
+          ["IMDb", imdbTitleUrl(title.imdbId)],
+          ["TMDB", tmdbTitleUrl(title)],
+          ["TheTVDB", tvdbTitleUrl(title.tvdbId)],
+          ["Official site", title.homepage],
+        ].map(([label, href]) =>
+          href ? (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[9.5px] font-medium text-faint transition-colors hover:text-accent"
+            >
+              {label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : null,
+        )}
+      </div>
       <div className="px-4 py-2.5">
         <p className="text-[9.5px] leading-relaxed text-faint">
           Metadata, artwork and ratings are synced from TMDB, TVDB and OMDb. Group scores come
