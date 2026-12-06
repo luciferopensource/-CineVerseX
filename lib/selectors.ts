@@ -10,6 +10,10 @@ import type {
 
 const emptyState: MemberTitleState = { status: "none", rating: 0 };
 
+function libraryTitles(state: DemoState): Title[] {
+  return [...titles, ...Object.values(state.importedTitles ?? {})];
+}
+
 export function memberTitleState(
   state: DemoState,
   memberId: MemberId,
@@ -81,7 +85,7 @@ export function memberStats(state: DemoState, memberId: MemberId) {
   let rated = 0;
   let ratingSum = 0;
 
-  for (const title of titles) {
+  for (const title of libraryTitles(state)) {
     const record = memberTitleState(state, memberId, title.id);
     if (record.rating > 0) {
       rated += 1;
@@ -127,13 +131,13 @@ export function groupStats(state: DemoState) {
     episodes: perMember.reduce((sum, m) => sum + m.episodes, 0),
     minutes: perMember.reduce((sum, m) => sum + m.minutes, 0),
     reviews: state.reviews.length,
-    titles: titles.length,
+    titles: libraryTitles(state).length,
   };
 }
 
 export function genreAffinity(state: DemoState, memberId: MemberId): { genre: string; count: number }[] {
   const counts = new Map<string, number>();
-  for (const title of titles) {
+  for (const title of libraryTitles(state)) {
     const record = memberTitleState(state, memberId, title.id);
     if (record.status !== "watched" && record.status !== "watching") continue;
     for (const genre of title.genres) counts.set(genre, (counts.get(genre) ?? 0) + 1);
@@ -152,7 +156,7 @@ export function ratingDistribution(state: DemoState, memberId?: MemberId) {
     }
     return buckets;
   }
-  for (const title of titles) {
+  for (const title of libraryTitles(state)) {
     const rating = Math.round(groupRatings(state, title.id).avg);
     if (rating >= 1 && rating <= 5) buckets[rating - 1].count += 1;
   }
@@ -162,7 +166,7 @@ export function ratingDistribution(state: DemoState, memberId?: MemberId) {
 export function monthlyWatches(state: DemoState, memberId: MemberId) {
   const months = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const counts = months.map((month) => ({ month, count: 0 }));
-  for (const title of titles) {
+  for (const title of libraryTitles(state)) {
     const record = memberTitleState(state, memberId, title.id);
     if (!record.watchedAt) continue;
     const date = new Date(`${record.watchedAt}T12:00:00+05:30`);
@@ -178,7 +182,7 @@ export function monthlyWatches(state: DemoState, memberId: MemberId) {
 export function tasteMatch(state: DemoState, a: MemberId, b: MemberId): number {
   let shared = 0;
   let totalDiff = 0;
-  for (const title of titles) {
+  for (const title of libraryTitles(state)) {
     const ra = memberTitleState(state, a, title.id).rating;
     const rb = memberTitleState(state, b, title.id).rating;
     if (ra > 0 && rb > 0) {
@@ -191,7 +195,7 @@ export function tasteMatch(state: DemoState, a: MemberId, b: MemberId): number {
 }
 
 export function continueWatching(state: DemoState, memberId: MemberId) {
-  return titles
+  return libraryTitles(state)
     .filter((title) => {
       const record = memberTitleState(state, memberId, title.id);
       return title.kind === "series" && record.status === "watching";
@@ -204,7 +208,7 @@ export function continueWatching(state: DemoState, memberId: MemberId) {
 }
 
 export function groupTopRated(state: DemoState, limit = 5) {
-  return titles
+  return libraryTitles(state)
     .map((title) => ({ title, ...groupRatings(state, title.id) }))
     .filter((entry) => entry.count >= 2)
     .sort((a, b) => b.avg - a.avg)

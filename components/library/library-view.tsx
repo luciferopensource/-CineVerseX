@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ListFilter, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { moviesOnly, seriesOnly, titles } from "@/lib/fixtures";
+import { moviesOnly, seriesOnly } from "@/lib/fixtures";
 import type { MediaKind, Title } from "@/lib/types";
+import { useDemo } from "@/components/demo-provider";
 import { FilterPanel } from "@/components/library/filter-panel";
 import { MediaGrid } from "@/components/media-grid";
 import { MediaRow } from "@/components/media-row";
@@ -22,7 +23,12 @@ const sorts: { value: SortKey; label: string }[] = [
 ];
 
 export function LibraryView({ kind }: { kind: MediaKind }) {
-  const base = kind === "movie" ? moviesOnly : seriesOnly;
+  const { state } = useDemo();
+  const base = useMemo(() => {
+    const seeded = kind === "movie" ? moviesOnly : seriesOnly;
+    const imported = Object.values(state.importedTitles ?? {}).filter((title) => title.kind === kind);
+    return [...seeded, ...imported];
+  }, [kind, state.importedTitles]);
   const genres = useMemo(
     () => Array.from(new Set(base.flatMap((title) => title.genres))).sort(),
     [base],
@@ -64,7 +70,7 @@ export function LibraryView({ kind }: { kind: MediaKind }) {
   }, [base, query, minImdb, selectedGenres, sort]);
 
   const hasFilters = Boolean(query || selectedGenres.length || minImdb > 0);
-  const total = titles.filter((title) => title.kind === kind).length;
+  const total = base.length;
 
   function toggleGenre(genre: string) {
     setSelectedGenres((prev) =>

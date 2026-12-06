@@ -141,12 +141,18 @@ export function RatingTriplet({
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-1">
-                <span className="tabular text-[19px] font-medium leading-none">
-                  {ratingLabel(row.value)}
-                </span>
-                <span className="text-[9px] text-faint">
-                  /{row.key === "cvx" ? "5" : "10"}
-                </span>
+                {row.value > 0 ? (
+                  <>
+                    <span className="tabular text-[19px] font-medium leading-none">
+                      {ratingLabel(row.value)}
+                    </span>
+                    <span className="text-[9px] text-faint">
+                      /{row.key === "cvx" ? "5" : "10"}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-[13px] font-medium text-faint">N/A</span>
+                )}
               </div>
               {row.key === "cvx" && count ? (
                 <p className="mt-1 text-[9px] uppercase tracking-[0.1em] text-faint">

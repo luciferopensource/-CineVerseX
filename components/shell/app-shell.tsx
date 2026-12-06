@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               CineVerseX — One Library. Three Friends. Endless Stories.
             </span>
             <span className="text-faint/70">
-              Private preview · changes stay in this browser · TMDB and OMDb sync pending
+              Private preview · changes stay in this browser · metadata from TMDB, TVDB and OMDb
             </span>
           </div>
         </footer>

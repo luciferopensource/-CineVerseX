@@ -1,0 +1,1840 @@
+{
+  "generatedAt": "2026-12-06T12:41:35.797Z",
+  "providers": [
+    "tmdb",
+    "tvdb",
+    "omdb"
+  ],
+  "titles": {
+    "dune-part-two": {
+      "tmdbId": 693134,
+      "tvdbId": null,
+      "imdbId": "tt15239678",
+      "title": "Dune: Part Two",
+      "originalTitle": "Dune: Part Two",
+      "year": 2024,
+      "runtime": 167,
+      "certification": "PG-13",
+      "genres": [
+        "Science Fiction",
+        "Adventure"
+      ],
+      "language": "English",
+      "country": "United States",
+      "director": "Denis Villeneuve",
+      "creators": [],
+      "cast": [
+        "Timothée Chalamet",
+        "Zendaya",
+        "Rebecca Ferguson",
+        "Javier Bardem",
+        "Josh Brolin",
+        "Austin Butler",
+        "Florence Pugh",
+        "Dave Bautista",
+        "Christopher Walken",
+        "Léa Seydoux"
+      ],
+      "tagline": "Long live the fighters.",
+      "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+      "imdb": 8.4,
+      "imdbVotes": "797,737",
+      "tmdb": 8.1,
+      "tmdbVotes": "9.2K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/gOWf4IYBP2m1Q7dhbQJkwxH714x.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:37.536Z"
+    },
+    "oppenheimer": {
+      "tmdbId": 872585,
+      "tvdbId": null,
+      "imdbId": "tt15398776",
+      "title": "Oppenheimer",
+      "originalTitle": "Oppenheimer",
+      "year": 2023,
+      "runtime": 181,
+      "certification": "R",
+      "genres": [
+        "Drama",
+        "History",
+        "War"
+      ],
+      "language": "Dutch; Flemish",
+      "country": "United Kingdom, United States",
+      "director": "Christopher Nolan",
+      "creators": [],
+      "cast": [
+        "Cillian Murphy",
+        "Emily Blunt",
+        "Matt Damon",
+        "Robert Downey Jr.",
+        "Florence Pugh",
+        "Josh Hartnett",
+        "Casey Affleck",
+        "Rami Malek",
+        "Kenneth Branagh",
+        "Benny Safdie"
+      ],
+      "tagline": "The world forever changes.",
+      "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+      "imdb": 8.2,
+      "imdbVotes": "1,103,487",
+      "tmdb": 8.022,
+      "tmdbVotes": "13.1K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/b07VisHvZb0WzUpA8VB77wfMXwg.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:38.629Z"
+    },
+    "everything-everywhere": {
+      "tmdbId": 545611,
+      "tvdbId": null,
+      "imdbId": "tt6710474",
+      "title": "Everything Everywhere All at Once",
+      "originalTitle": "Everything Everywhere All at Once",
+      "year": 2022,
+      "runtime": 140,
+      "certification": "R",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction"
+      ],
+      "language": "Cantonese",
+      "country": "United States",
+      "director": "Daniel Scheinert",
+      "creators": [],
+      "cast": [
+        "Michelle Yeoh",
+        "Stephanie Hsu",
+        "Ke Huy Quan",
+        "James Hong",
+        "Jamie Lee Curtis",
+        "Tallie Medel",
+        "Jenny Slate",
+        "Harry Shum Jr.",
+        "Biff Wiff",
+        "Sunita Mani"
+      ],
+      "tagline": "The universe is so much bigger than you realize.",
+      "overview": "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what's important to her by connecting with the lives she could have led in other universes.",
+      "imdb": 7.7,
+      "imdbVotes": "663,149",
+      "tmdb": 7.711,
+      "tmdbVotes": "8.8K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/6rpxXCCaVtj5u4dWANfdRoVgDQV.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:39.659Z"
+    },
+    "parasite": {
+      "tmdbId": 496243,
+      "tvdbId": null,
+      "imdbId": "tt6751668",
+      "title": "Parasite",
+      "originalTitle": "기생충",
+      "year": 2019,
+      "runtime": 133,
+      "certification": "R",
+      "genres": [
+        "Comedy",
+        "Thriller",
+        "Drama"
+      ],
+      "language": "English",
+      "country": "South Korea",
+      "director": "Bong Joon Ho",
+      "creators": [],
+      "cast": [
+        "Song Kang-ho",
+        "Lee Sun-kyun",
+        "Cho Yeo-jeong",
+        "Choi Woo-shik",
+        "Park So-dam",
+        "Lee Jung-eun",
+        "Jang Hye-jin",
+        "Park Myung-hoon",
+        "Jung Zi-so",
+        "Jung Hyeon-jun"
+      ],
+      "tagline": "Act like you own the place.",
+      "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
+      "imdb": 8.5,
+      "imdbVotes": "1,200,817",
+      "tmdb": 8.489,
+      "tmdbVotes": "21.9K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/eEGZWCv0OYbMLCaNsDl1cgrvnWR.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:40.688Z"
+    },
+    "past-lives": {
+      "tmdbId": 666277,
+      "tvdbId": null,
+      "imdbId": "tt13238346",
+      "title": "Past Lives",
+      "originalTitle": "Past Lives",
+      "year": 2023,
+      "runtime": 106,
+      "certification": "PG-13",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "language": "English",
+      "country": "United States, South Korea",
+      "director": "Celine Song",
+      "creators": [],
+      "cast": [
+        "Greta Lee",
+        "Teo Yoo",
+        "John Magaro",
+        "Moon Seung-ah",
+        "Leem Seung-min",
+        "Yoon Ji-hye",
+        "Choi Won-young",
+        "An Min-young",
+        "Seo Yeon-woo",
+        "Chang Ki-ha"
+      ],
+      "tagline": "A heartrending modern romance that confronts notions of destiny, love, and the choices that make a life.",
+      "overview": "After decades apart, childhood friends Nora and Hae Sung are reunited in New York for one fateful weekend as they confront notions of destiny, love, and the choices that make a life.",
+      "imdb": 7.8,
+      "imdbVotes": "178,799",
+      "tmdb": 7.7,
+      "tmdbVotes": "2.6K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/7HR38hMBl23lf38MAN63y4pKsHz.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/jzdqCuDygikoTJfYdRRTJp0xYsd.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:41.739Z"
+    },
+    "portrait-of-a-lady-on-fire": {
+      "tmdbId": 531428,
+      "tvdbId": null,
+      "imdbId": "tt8613070",
+      "title": "Portrait of a Lady on Fire",
+      "originalTitle": "Portrait de la jeune fille en feu",
+      "year": 2019,
+      "runtime": 121,
+      "certification": "R",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "language": "Italian",
+      "country": "France",
+      "director": "Céline Sciamma",
+      "creators": [],
+      "cast": [
+        "Noémie Merlant",
+        "Adèle Haenel",
+        "Luàna Bajrami",
+        "Valeria Golino",
+        "Christel Baras",
+        "Armande Boulanger",
+        "Guy Delamarche",
+        "Clément Bouyssou"
+      ],
+      "tagline": "Don't regret. Remember.",
+      "overview": "On an isolated island in Brittany at the end of the eighteenth century, a female painter is obliged to paint a wedding portrait of a young woman.",
+      "imdb": 8,
+      "imdbVotes": "130,653",
+      "tmdb": 8.1,
+      "tmdbVotes": "3.1K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ivJ5UzT6IzucLVfbZwCCwiJJoBz.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/kUihTGOvwehtZParyC1VEd8BZcg.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:42.747Z"
+    },
+    "whiplash": {
+      "tmdbId": 244786,
+      "tvdbId": null,
+      "imdbId": "tt2582802",
+      "title": "Whiplash",
+      "originalTitle": "Whiplash",
+      "year": 2014,
+      "runtime": 107,
+      "certification": "R",
+      "genres": [
+        "Drama",
+        "Music",
+        "Thriller"
+      ],
+      "language": "English",
+      "country": "United States",
+      "director": "Damien Chazelle",
+      "creators": [],
+      "cast": [
+        "Miles Teller",
+        "J.K. Simmons",
+        "Paul Reiser",
+        "Melissa Benoist",
+        "Austin Stowell",
+        "Nate Lang",
+        "Chris Mulkey",
+        "Damon Gupton",
+        "Suanne Spoke",
+        "Max Kasch"
+      ],
+      "tagline": "Do your best, he said…",
+      "overview": "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity.",
+      "imdb": 8.5,
+      "imdbVotes": "1,185,509",
+      "tmdb": 8.375,
+      "tmdbVotes": "17.5K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/kTmh3W4iWQnNUcnYNgxgOVhpzCe.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:43.838Z"
+    },
+    "blade-runner-2049": {
+      "tmdbId": 335984,
+      "tvdbId": null,
+      "imdbId": "tt1856101",
+      "title": "Blade Runner 2049",
+      "originalTitle": "Blade Runner 2049",
+      "year": 2017,
+      "runtime": 164,
+      "certification": "R",
+      "genres": [
+        "Science Fiction",
+        "Drama"
+      ],
+      "language": "English",
+      "country": "Canada, United Kingdom, United States",
+      "director": "Denis Villeneuve",
+      "creators": [],
+      "cast": [
+        "Ryan Gosling",
+        "Harrison Ford",
+        "Ana de Armas",
+        "Dave Bautista",
+        "Robin Wright",
+        "Sylvia Hoeks",
+        "Mackenzie Davis",
+        "Jared Leto",
+        "Carla Juri",
+        "Hiam Abbass"
+      ],
+      "tagline": "The key to the future is finally unearthed.",
+      "overview": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what's left of society into chaos. K's discovery leads him on a quest to find Rick Deckard, a former LAPD blade runner who has been missing for 30 years.",
+      "imdb": 8,
+      "imdbVotes": "769,711",
+      "tmdb": 7.617,
+      "tmdbVotes": "16.2K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/83T41U55nZ2ss4KYpOS7LwWyYlc.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:44.913Z"
+    },
+    "spirited-away": {
+      "tmdbId": 129,
+      "tvdbId": null,
+      "imdbId": "tt0245429",
+      "title": "Spirited Away",
+      "originalTitle": "千と千尋の神隠し",
+      "year": 2001,
+      "runtime": 125,
+      "certification": "PG",
+      "genres": [
+        "Animation",
+        "Family",
+        "Fantasy",
+        "Adventure"
+      ],
+      "language": "Japanese",
+      "country": "Japan",
+      "director": "Hayao Miyazaki",
+      "creators": [],
+      "cast": [
+        "Rumi Hiiragi",
+        "Miyu Irino",
+        "Mari Natsuki",
+        "Takashi Naito",
+        "Yasuko Sawaguchi",
+        "Tatsuya Gashuin",
+        "Ryunosuke Kamiki",
+        "Yumi Tamai",
+        "Yo Oizumi",
+        "Koba Hayashi"
+      ],
+      "tagline": "Prepare to be spirited away.",
+      "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
+      "imdb": 8.6,
+      "imdbVotes": "988,028",
+      "tmdb": 8.537,
+      "tmdbVotes": "19.4K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/hkUi1Z15Ymj9GNamWQkzUhehLuy.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:45.941Z"
+    },
+    "drive-my-car": {
+      "tmdbId": 758866,
+      "tvdbId": null,
+      "imdbId": "tt14039582",
+      "title": "Drive My Car",
+      "originalTitle": "ドライブ・マイ・カー",
+      "year": 2021,
+      "runtime": 179,
+      "certification": "NR",
+      "genres": [
+        "Drama"
+      ],
+      "language": "Chinese",
+      "country": "Japan",
+      "director": "Ryusuke Hamaguchi",
+      "creators": [],
+      "cast": [
+        "Hidetoshi Nishijima",
+        "Toko Miura",
+        "Masaki Okada",
+        "Reika Kirishima",
+        "Park Yu-rim",
+        "Jin Dae-yeon",
+        "Sonia Yuan",
+        "Ahn Hwi-tae",
+        "Perry Dizon",
+        "Satoko Abe"
+      ],
+      "tagline": "Go on living.",
+      "overview": "Yusuke Kafuku, a stage actor and director, still unable, after two years, to cope with the loss of his beloved wife, accepts to direct Uncle Vanya at a theater festival in Hiroshima. There he meets Misaki, an introverted young woman, appointed to drive his car. In between rides, secrets from the past and heartfelt confessions will be unveiled.",
+      "imdb": 7.5,
+      "imdbVotes": "78,279",
+      "tmdb": 7.437,
+      "tmdbVotes": "1.6K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/znXps7wPyYq8UDCfeyO2vfEIeRS.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/r6aqhlmJmu8Dv5E7QYEruaEXKYm.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/w2BpigtOFD3Vy3oVGc6ZufFMWiR.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:46.974Z"
+    },
+    "aftersun": {
+      "tmdbId": 965150,
+      "tvdbId": null,
+      "imdbId": "tt19770238",
+      "title": "Aftersun",
+      "originalTitle": "Aftersun",
+      "year": 2022,
+      "runtime": 101,
+      "certification": "R",
+      "genres": [
+        "Drama"
+      ],
+      "language": "Turkish",
+      "country": "United Kingdom, United States",
+      "director": "Charlotte Wells",
+      "creators": [],
+      "cast": [
+        "Paul Mescal",
+        "Frankie Corio",
+        "Brooklyn Toulson",
+        "Celia Rowlson-Hall",
+        "Sally Messham",
+        "Ayşe Parlak",
+        "Sophia Lamanova",
+        "Spike Fearn",
+        "Harry Perdios",
+        "Frank Corio"
+      ],
+      "tagline": "Memory burns.",
+      "overview": "Sophie reflects on the shared joy and private melancholy of a holiday she took with her father twenty years earlier. Memories fill the gaps between camcorder footages as she tries to reconcile the father she knew with the troubled man she didn't.",
+      "imdb": 7.6,
+      "imdbVotes": "133,967",
+      "tmdb": 7.654,
+      "tmdbVotes": "2.1K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/4jdduww9j5RyzO4ITRcuBFhqNN1.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/hZCqSZbRUSUyWIXglKtwuoM0AiV.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:47.991Z"
+    },
+    "roma": {
+      "tmdbId": 426426,
+      "tvdbId": null,
+      "imdbId": "tt6155172",
+      "title": "Roma",
+      "originalTitle": "Roma",
+      "year": 2018,
+      "runtime": 135,
+      "certification": "R",
+      "genres": [
+        "Drama"
+      ],
+      "language": "Spanish",
+      "country": "United Kingdom, United States, Mexico",
+      "director": "Alfonso Cuarón",
+      "creators": [],
+      "cast": [
+        "Yalitza Aparicio",
+        "Marina de Tavira",
+        "Diego Cortina Autrey",
+        "Carlos Peralta",
+        "Marco Graf",
+        "Daniela Demesa",
+        "Nancy García García",
+        "Verónica García",
+        "Fernando Grediaga",
+        "Jorge Antonio Guerrero"
+      ],
+      "tagline": "There are periods in history that scar societies and moments in life that transform us as individuals.",
+      "overview": "In 1970s Mexico City, two domestic workers help a mother of four while her husband is away for an extended period of time.",
+      "imdb": 7.6,
+      "imdbVotes": "179,999",
+      "tmdb": 7.614,
+      "tmdbVotes": "4.2K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dtIIyQyALk57ko5bjac7hi01YQ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/zl9uqCl5iUSb50sTk2BPzw6bJnU.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/8yNNzZwRvHrpznMmR5eUafoW5fb.png",
+      "metadataSource": "tmdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:48.998Z"
+    },
+    "severance": {
+      "tmdbId": 95396,
+      "tvdbId": 371980,
+      "imdbId": "tt11280740",
+      "title": "Severance",
+      "originalTitle": "Severance",
+      "year": 2022,
+      "runtime": 49,
+      "certification": "TV-MA",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Sci-Fi & Fantasy"
+      ],
+      "language": "English",
+      "country": "United States",
+      "director": null,
+      "creators": [
+        "Dan Erickson"
+      ],
+      "cast": [
+        "Adam Scott",
+        "Britt Lower",
+        "Tramell Tillman",
+        "Zach Cherry",
+        "Patricia Arquette",
+        "Jen Tullock",
+        "Dichen Lachman",
+        "Sarah Bock",
+        "John Turturro",
+        "Christopher Walken"
+      ],
+      "tagline": "There's more to work than life.",
+      "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
+      "imdb": 8.6,
+      "imdbVotes": "410,618",
+      "tmdb": 8.385,
+      "tmdbVotes": "3.2K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/yyS1tALk7t3YdTNMOvR5gsnXINA.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2022,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/1971742/backgrounds/640194a576f32.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Good News About Hell",
+              "runtime": 57,
+              "airDate": "2022-02-18"
+            },
+            {
+              "number": 2,
+              "title": "Half Loop",
+              "runtime": 53,
+              "airDate": "2022-02-18"
+            },
+            {
+              "number": 3,
+              "title": "In Perpetuity",
+              "runtime": 57,
+              "airDate": "2022-02-25"
+            },
+            {
+              "number": 4,
+              "title": "The You You Are",
+              "runtime": 47,
+              "airDate": "2022-03-04"
+            },
+            {
+              "number": 5,
+              "title": "The Grim Barbarity of Optics and Design",
+              "runtime": 44,
+              "airDate": "2022-03-11"
+            },
+            {
+              "number": 6,
+              "title": "Hide and Seek",
+              "runtime": 40,
+              "airDate": "2022-03-18"
+            },
+            {
+              "number": 7,
+              "title": "Defiant Jazz",
+              "runtime": 50,
+              "airDate": "2022-03-25"
+            },
+            {
+              "number": 8,
+              "title": "What’s for Dinner?",
+              "runtime": 47,
+              "airDate": "2022-04-01"
+            },
+            {
+              "number": 9,
+              "title": "The We We Are",
+              "runtime": 40,
+              "airDate": "2022-04-08"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "year": 2025,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/2136511/posters/67d38676755a5.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Hello, Ms. Cobel",
+              "runtime": 49,
+              "airDate": "2025-01-16"
+            },
+            {
+              "number": 2,
+              "title": "Goodbye, Mrs. Selvig",
+              "runtime": 46,
+              "airDate": "2025-01-23"
+            },
+            {
+              "number": 3,
+              "title": "Who Is Alive?",
+              "runtime": 54,
+              "airDate": "2025-01-30"
+            },
+            {
+              "number": 4,
+              "title": "Woe’s Hollow",
+              "runtime": 51,
+              "airDate": "2025-02-06"
+            },
+            {
+              "number": 5,
+              "title": "Trojan’s Horse",
+              "runtime": 47,
+              "airDate": "2025-02-13"
+            },
+            {
+              "number": 6,
+              "title": "Attila",
+              "runtime": 48,
+              "airDate": "2025-02-20"
+            },
+            {
+              "number": 7,
+              "title": "Chikhai Bardo",
+              "runtime": 50,
+              "airDate": "2025-02-27"
+            },
+            {
+              "number": 8,
+              "title": "Sweet Vitriol",
+              "runtime": 37,
+              "airDate": "2025-03-06"
+            },
+            {
+              "number": 9,
+              "title": "The After Hours",
+              "runtime": 45,
+              "airDate": "2025-03-13"
+            },
+            {
+              "number": 10,
+              "title": "Cold Harbor",
+              "runtime": 76,
+              "airDate": "2025-03-20"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:50.843Z"
+    },
+    "the-bear": {
+      "tmdbId": 136315,
+      "tvdbId": 403294,
+      "imdbId": "tt14452776",
+      "title": "The Bear",
+      "originalTitle": "The Bear",
+      "year": 2022,
+      "endYear": 2026,
+      "runtime": 35,
+      "certification": "TV-MA",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "language": "English",
+      "country": "United States",
+      "director": null,
+      "creators": [
+        "Christopher Storer"
+      ],
+      "cast": [
+        "Jeremy Allen White",
+        "Ebon Moss-Bachrach",
+        "Ayo Edebiri",
+        "Lionel Boyce",
+        "Abby Elliott",
+        "Matty Matheson",
+        "Liza Colón-Zayas",
+        "Edwin Lee Gibson"
+      ],
+      "tagline": "Back for seconds.",
+      "overview": "Carmy, a young fine-dining chef, comes home to Chicago to run his family sandwich shop. As he fights to transform the shop and himself, he works alongside a rough-around-the-edges crew that ultimately reveal themselves as his chosen family.",
+      "imdb": 8.5,
+      "imdbVotes": "327,658",
+      "tmdb": 8.15,
+      "tmdbVotes": "2.1K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/8ZTz2Wj0lE5WoSOqRG8GarhhnY4.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2022,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/1928517/posters/64961e24b6534.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "System",
+              "runtime": 28,
+              "airDate": "2022-06-23"
+            },
+            {
+              "number": 2,
+              "title": "Hands",
+              "runtime": 31,
+              "airDate": "2022-06-23"
+            },
+            {
+              "number": 3,
+              "title": "Brigade",
+              "runtime": 29,
+              "airDate": "2022-06-23"
+            },
+            {
+              "number": 4,
+              "title": "Dogs",
+              "runtime": 30,
+              "airDate": "2022-06-23"
+            },
+            {
+              "number": 5,
+              "title": "Sheridan",
+              "runtime": 25,
+              "airDate": "2022-06-23"
+            },
+            {
+              "number": 6,
+              "title": "Ceres",
+              "runtime": 31,
+              "airDate": "2022-06-23"
+            },
+            {
+              "number": 7,
+              "title": "Review",
+              "runtime": 20,
+              "airDate": "2022-06-23"
+            },
+            {
+              "number": 8,
+              "title": "Braciole",
+              "runtime": 48,
+              "airDate": "2022-06-23"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "year": 2023,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/2061455/posters/64961e7f5bd57.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Beef",
+              "runtime": 29,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 2,
+              "title": "Pasta",
+              "runtime": 30,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 3,
+              "title": "Sundae",
+              "runtime": 26,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 4,
+              "title": "Honeydew",
+              "runtime": 29,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 5,
+              "title": "Pop",
+              "runtime": 33,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 6,
+              "title": "Fishes",
+              "runtime": 66,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 7,
+              "title": "Forks",
+              "runtime": 35,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 8,
+              "title": "Bolognese",
+              "runtime": 32,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 9,
+              "title": "Omelette",
+              "runtime": 39,
+              "airDate": "2023-06-22"
+            },
+            {
+              "number": 10,
+              "title": "The Bear",
+              "runtime": 40,
+              "airDate": "2023-06-22"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "year": 2024,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/2127094/posters/682d0083267ff.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Tomorrow",
+              "runtime": 37,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 2,
+              "title": "Next",
+              "runtime": 27,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 3,
+              "title": "Doors",
+              "runtime": 30,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 4,
+              "title": "Violet",
+              "runtime": 33,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 5,
+              "title": "Children",
+              "runtime": 34,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 6,
+              "title": "Napkins",
+              "runtime": 33,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 7,
+              "title": "Legacy",
+              "runtime": 29,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 8,
+              "title": "Ice Chips",
+              "runtime": 40,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 9,
+              "title": "Apologies",
+              "runtime": 43,
+              "airDate": "2024-06-26"
+            },
+            {
+              "number": 10,
+              "title": "Forever",
+              "runtime": 43,
+              "airDate": "2024-06-26"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "year": 2025,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/2186806/posters/682cff4de862f.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Groundhogs",
+              "runtime": 32,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 2,
+              "title": "Soubise",
+              "runtime": 31,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 3,
+              "title": "Scallop",
+              "runtime": 38,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 4,
+              "title": "Worms",
+              "runtime": 32,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 5,
+              "title": "Replicants",
+              "runtime": 33,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 6,
+              "title": "Sophie",
+              "runtime": 29,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 7,
+              "title": "Bears",
+              "runtime": 70,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 8,
+              "title": "Green",
+              "runtime": 37,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 9,
+              "title": "Tonnato",
+              "runtime": 39,
+              "airDate": "2025-06-25"
+            },
+            {
+              "number": 10,
+              "title": "Goodbye",
+              "runtime": 34,
+              "airDate": "2025-06-25"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "year": 2026,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/2249303/posters/6a3722e12a065.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Soda",
+              "runtime": 24,
+              "airDate": "2026-06-25"
+            },
+            {
+              "number": 2,
+              "title": "Lamb",
+              "runtime": 27,
+              "airDate": "2026-06-25"
+            },
+            {
+              "number": 3,
+              "title": "Mint",
+              "runtime": 25,
+              "airDate": "2026-06-25"
+            },
+            {
+              "number": 4,
+              "title": "Ribs",
+              "runtime": 41,
+              "airDate": "2026-06-25"
+            },
+            {
+              "number": 5,
+              "title": "Raspberries",
+              "runtime": 30,
+              "airDate": "2026-06-25"
+            },
+            {
+              "number": 6,
+              "title": "Focaccia",
+              "runtime": 30,
+              "airDate": "2026-06-25"
+            },
+            {
+              "number": 7,
+              "title": "Caramel",
+              "runtime": 54,
+              "airDate": "2026-06-25"
+            },
+            {
+              "number": 8,
+              "title": "The Original Beef of Chicagoland",
+              "runtime": 64,
+              "airDate": "2026-06-25"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:52.347Z"
+    },
+    "shogun": {
+      "tmdbId": 126308,
+      "tvdbId": 392573,
+      "imdbId": "tt2788316",
+      "title": "Shōgun",
+      "originalTitle": "Shōgun",
+      "year": 2024,
+      "runtime": 59,
+      "certification": "TV-MA",
+      "genres": [
+        "Drama",
+        "War & Politics"
+      ],
+      "language": "English",
+      "country": "United States",
+      "director": null,
+      "creators": [
+        "Rachel Kondo",
+        "Justin Marks"
+      ],
+      "cast": [
+        "Hiroyuki Sanada",
+        "Cosmo Jarvis",
+        "Anna Sawai",
+        "Tadanobu Asano",
+        "Takehiro Hira",
+        "Tommy Bastow",
+        "Fumi Nikaido"
+      ],
+      "tagline": "An epic saga of war, passion, and power set in Feudal Japan.",
+      "overview": "In Japan in the year 1600, at the dawn of a century-defining civil war, Lord Yoshii Toranaga is fighting for his life as his enemies on the Council of Regents unite against him, when a mysterious European ship is found marooned in a nearby fishing village.",
+      "imdb": 8.6,
+      "imdbVotes": "253,648",
+      "tmdb": 8.424,
+      "tmdbVotes": "2K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/bwSmgmd90hCWwqOKQYTEraeOZhJ.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/zjKGNDF2Kr6RQvONfiM0t2tm92T.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2024,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/1915787/posters/662ddff4f21ed.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "按針",
+              "runtime": 70,
+              "airDate": "2024-02-27"
+            },
+            {
+              "number": 2,
+              "title": "二人の主君に仕えて",
+              "runtime": 58,
+              "airDate": "2024-02-27"
+            },
+            {
+              "number": 3,
+              "title": "明日は明日",
+              "runtime": 53,
+              "airDate": "2024-03-05"
+            },
+            {
+              "number": 4,
+              "title": "八重垣",
+              "runtime": 57,
+              "airDate": "2024-03-12"
+            },
+            {
+              "number": 5,
+              "title": "父の怒り",
+              "runtime": 56,
+              "airDate": "2024-03-19"
+            },
+            {
+              "number": 6,
+              "title": "うたかたの女たち",
+              "runtime": 56,
+              "airDate": "2024-03-26"
+            },
+            {
+              "number": 7,
+              "title": "線香一本の時",
+              "runtime": 55,
+              "airDate": "2024-04-02"
+            },
+            {
+              "number": 8,
+              "title": "奈落の底",
+              "runtime": 59,
+              "airDate": "2024-04-09"
+            },
+            {
+              "number": 9,
+              "title": "紅天",
+              "runtime": 60,
+              "airDate": "2024-04-16"
+            },
+            {
+              "number": 10,
+              "title": "夢の中の夢",
+              "runtime": 62,
+              "airDate": "2024-04-23"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:53.834Z"
+    },
+    "arcane": {
+      "tmdbId": 94605,
+      "tvdbId": 371028,
+      "imdbId": "tt11126994",
+      "title": "Arcane",
+      "originalTitle": "Arcane",
+      "year": 2021,
+      "endYear": 2024,
+      "runtime": 41,
+      "certification": "TV-14",
+      "genres": [
+        "Animation",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "language": "English",
+      "country": "France, United States",
+      "director": null,
+      "creators": [
+        "Christian Linke",
+        "Alex Yee"
+      ],
+      "cast": [
+        "Hailee Steinfeld",
+        "Ella Purnell"
+      ],
+      "tagline": "The hunt is on.",
+      "overview": "Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.",
+      "imdb": 9,
+      "imdbVotes": "458,667",
+      "tmdb": 8.747,
+      "tmdbVotes": "6.4K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/jXLNOzeEA8AoJy92dJTUUZXTMxK.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2021,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/830385/posters/67314cd8e273e.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Welcome to the Playground",
+              "runtime": 43,
+              "airDate": "2021-11-06"
+            },
+            {
+              "number": 2,
+              "title": "Some Mysteries Are Better Left Unsolved",
+              "runtime": 40,
+              "airDate": "2021-11-06"
+            },
+            {
+              "number": 3,
+              "title": "The Base Violence Necessary for Change",
+              "runtime": 44,
+              "airDate": "2021-11-06"
+            },
+            {
+              "number": 4,
+              "title": "Happy Progress Day!",
+              "runtime": 40,
+              "airDate": "2021-11-13"
+            },
+            {
+              "number": 5,
+              "title": "Everybody Wants to Be My Enemy",
+              "runtime": 40,
+              "airDate": "2021-11-13"
+            },
+            {
+              "number": 6,
+              "title": "When These Walls Come Tumbling Down",
+              "runtime": 42,
+              "airDate": "2021-11-13"
+            },
+            {
+              "number": 7,
+              "title": "The Boy Savior",
+              "runtime": 40,
+              "airDate": "2021-11-20"
+            },
+            {
+              "number": 8,
+              "title": "Oil and Water",
+              "runtime": 40,
+              "airDate": "2021-11-20"
+            },
+            {
+              "number": 9,
+              "title": "The Monster You Created",
+              "runtime": 41,
+              "airDate": "2021-11-20"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "year": 2024,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/2033977/backgrounds/67b30568c7a24.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Heavy Is the Crown",
+              "runtime": 40,
+              "airDate": "2024-11-09"
+            },
+            {
+              "number": 2,
+              "title": "Watch It All Burn",
+              "runtime": 39,
+              "airDate": "2024-11-09"
+            },
+            {
+              "number": 3,
+              "title": "Finally Got the Name Right",
+              "runtime": 40,
+              "airDate": "2024-11-09"
+            },
+            {
+              "number": 4,
+              "title": "Paint the Town Blue",
+              "runtime": 39,
+              "airDate": "2024-11-16"
+            },
+            {
+              "number": 5,
+              "title": "Blisters and Bedrock",
+              "runtime": 42,
+              "airDate": "2024-11-16"
+            },
+            {
+              "number": 6,
+              "title": "The Message Hidden Within the Pattern",
+              "runtime": 39,
+              "airDate": "2024-11-16"
+            },
+            {
+              "number": 7,
+              "title": "Pretend Like It's the First Time",
+              "runtime": 41,
+              "airDate": "2024-11-23"
+            },
+            {
+              "number": 8,
+              "title": "Killing Is a Cycle",
+              "runtime": 40,
+              "airDate": "2024-11-23"
+            },
+            {
+              "number": 9,
+              "title": "The Dirt Under Your Nails",
+              "runtime": 50,
+              "airDate": "2024-11-23"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:55.317Z"
+    },
+    "dark": {
+      "tmdbId": 70523,
+      "tvdbId": 334824,
+      "imdbId": "tt5753856",
+      "title": "Dark",
+      "originalTitle": "Dark",
+      "year": 2017,
+      "endYear": 2020,
+      "runtime": 56,
+      "certification": "TV-MA",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Sci-Fi & Fantasy",
+        "Mystery"
+      ],
+      "language": "German",
+      "country": "Germany",
+      "director": null,
+      "creators": [
+        "Baran bo Odar",
+        "Jantje Friese"
+      ],
+      "cast": [
+        "Louis Hofmann"
+      ],
+      "tagline": "Everything is connected.",
+      "overview": "A missing child sets four families on a frantic hunt for answers as they unearth a mind-bending mystery that spans three generations.",
+      "imdb": 8.7,
+      "imdbVotes": "564,441",
+      "tmdb": 8.428,
+      "tmdbVotes": "8K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/wiiyc3m6HKaQhFBYeuM7ySCNQsG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3jDXL4Xvj3AzDOF6UH1xeyHW8MH.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/bV2DiPOCGj3VYtxTK3qS2N6PePI.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2017,
+          "posterUrl": "https://artworks.thetvdb.com/banners/series/334824/seasons/730976/posters/5ef7b5948b75f.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Geheimnisse",
+              "runtime": 51,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 2,
+              "title": "Lügen",
+              "runtime": 44,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 3,
+              "title": "Gestern und Heute",
+              "runtime": 45,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 4,
+              "title": "Doppelleben",
+              "runtime": 47,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 5,
+              "title": "Wahrheiten",
+              "runtime": 45,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 6,
+              "title": "Sic mundus creatus est",
+              "runtime": 51,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 7,
+              "title": "Kreuzwege",
+              "runtime": 51,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 8,
+              "title": "Was man sät, das wird man ernten",
+              "runtime": 50,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 9,
+              "title": "Alles ist jetzt",
+              "runtime": 55,
+              "airDate": "2017-12-01"
+            },
+            {
+              "number": 10,
+              "title": "Alpha und Omega",
+              "runtime": 57,
+              "airDate": "2017-12-01"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "year": 2019,
+          "posterUrl": "https://artworks.thetvdb.com/banners/series/334824/seasons/808053/posters/5ef7b5b5ead2f.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Anfänge und Enden",
+              "runtime": 53,
+              "airDate": "2019-06-21"
+            },
+            {
+              "number": 2,
+              "title": "Dunkle Materie",
+              "runtime": 54,
+              "airDate": "2019-06-21"
+            },
+            {
+              "number": 3,
+              "title": "Gespenster",
+              "runtime": 56,
+              "airDate": "2019-06-21"
+            },
+            {
+              "number": 4,
+              "title": "Die Reisenden",
+              "runtime": 60,
+              "airDate": "2019-06-21"
+            },
+            {
+              "number": 5,
+              "title": "Vom Suchen und Finden",
+              "runtime": 56,
+              "airDate": "2019-06-21"
+            },
+            {
+              "number": 6,
+              "title": "Ein unendlicher Kreis",
+              "runtime": 54,
+              "airDate": "2019-06-21"
+            },
+            {
+              "number": 7,
+              "title": "Der weiße Teufel",
+              "runtime": 58,
+              "airDate": "2019-06-21"
+            },
+            {
+              "number": 8,
+              "title": "Enden und Anfänge",
+              "runtime": 57,
+              "airDate": "2019-06-21"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "year": 2020,
+          "posterUrl": "https://artworks.thetvdb.com/banners/series/334824/seasons/1823109/posters/5ef7ab409a050.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Deja-vu",
+              "runtime": 62,
+              "airDate": "2020-06-27"
+            },
+            {
+              "number": 2,
+              "title": "Die Überlebenden",
+              "runtime": 59,
+              "airDate": "2020-06-27"
+            },
+            {
+              "number": 3,
+              "title": "Adam und Eva",
+              "runtime": 56,
+              "airDate": "2020-06-27"
+            },
+            {
+              "number": 4,
+              "title": "Der Ursprung",
+              "runtime": 64,
+              "airDate": "2020-06-27"
+            },
+            {
+              "number": 5,
+              "title": "Leben und Tod",
+              "runtime": 64,
+              "airDate": "2020-06-27"
+            },
+            {
+              "number": 6,
+              "title": "Licht und Schatten",
+              "runtime": 58,
+              "airDate": "2020-06-27"
+            },
+            {
+              "number": 7,
+              "title": "Zwischen der Zeit",
+              "runtime": 69,
+              "airDate": "2020-06-27"
+            },
+            {
+              "number": 8,
+              "title": "Das Paradies",
+              "runtime": 73,
+              "airDate": "2020-06-27"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:56.814Z"
+    },
+    "fleabag": {
+      "tmdbId": 67070,
+      "tvdbId": 314614,
+      "imdbId": "tt5687612",
+      "title": "Fleabag",
+      "originalTitle": "Fleabag",
+      "year": 2016,
+      "endYear": 2019,
+      "runtime": 25,
+      "certification": "TV-MA",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "language": "English",
+      "country": "United Kingdom",
+      "director": null,
+      "creators": [
+        "Phoebe Waller-Bridge"
+      ],
+      "cast": [
+        "Phoebe Waller-Bridge",
+        "Sian Clifford",
+        "Andrew Scott"
+      ],
+      "tagline": "Hilarious and hurtful.",
+      "overview": "A portrait into the mind of a dry-witted, sexual, angry, porn-watching, grief-riddled woman, trying to make sense of the world. As she hurls herself headlong at modern living, Fleabag is thrown roughly up against the walls of contemporary London, with all its frenetic energy, late nights, and bright lights.",
+      "imdb": 8.7,
+      "imdbVotes": "254,393",
+      "tmdb": 8.276,
+      "tmdbVotes": "2K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vFn0nLPcIggPH5LTWWaJ2hcsGlc.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/hXdQ4MWsEOX6qg6VydKrLb3YJ4g.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/5Tq9X4JF4U5wM75TrewcEAnIz7q.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2016,
+          "posterUrl": "https://artworks.thetvdb.com/banners/seasons/5c952e1b3cd67.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Episode 1",
+              "runtime": 25,
+              "airDate": "2016-07-21"
+            },
+            {
+              "number": 2,
+              "title": "Episode 2",
+              "runtime": 25,
+              "airDate": "2016-07-28"
+            },
+            {
+              "number": 3,
+              "title": "Episode 3",
+              "runtime": 25,
+              "airDate": "2016-08-04"
+            },
+            {
+              "number": 4,
+              "title": "Episode 4",
+              "runtime": 25,
+              "airDate": "2016-08-11"
+            },
+            {
+              "number": 5,
+              "title": "Episode 5",
+              "runtime": 25,
+              "airDate": "2016-08-18"
+            },
+            {
+              "number": 6,
+              "title": "Episode 6",
+              "runtime": 25,
+              "airDate": "2016-08-25"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "year": 2019,
+          "posterUrl": "https://artworks.thetvdb.com/banners/seasons/5c90fb3cb8366.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Episode 1",
+              "runtime": 25,
+              "airDate": "2019-03-04"
+            },
+            {
+              "number": 2,
+              "title": "Episode 2",
+              "runtime": 25,
+              "airDate": "2019-03-11"
+            },
+            {
+              "number": 3,
+              "title": "Episode 3",
+              "runtime": 25,
+              "airDate": "2019-03-18"
+            },
+            {
+              "number": 4,
+              "title": "Episode 4",
+              "runtime": 25,
+              "airDate": "2019-03-25"
+            },
+            {
+              "number": 5,
+              "title": "Episode 5",
+              "runtime": 25,
+              "airDate": "2019-04-01"
+            },
+            {
+              "number": 6,
+              "title": "Episode 6",
+              "runtime": 25,
+              "airDate": "2019-04-08"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:58.311Z"
+    },
+    "chernobyl": {
+      "tmdbId": 87108,
+      "tvdbId": 360893,
+      "imdbId": "tt7366338",
+      "title": "Chernobyl",
+      "originalTitle": "Chernobyl",
+      "year": 2019,
+      "endYear": 2019,
+      "runtime": 65,
+      "certification": "TV-MA",
+      "genres": [
+        "Drama"
+      ],
+      "language": "English",
+      "country": "United Kingdom, United States",
+      "director": null,
+      "creators": [
+        "Craig Mazin"
+      ],
+      "cast": [
+        "Jared Harris",
+        "Stellan Skarsgård",
+        "Emily Watson",
+        "Paul Ritter",
+        "Jessie Buckley",
+        "Adam Nagaitis",
+        "Sam Troughton",
+        "Robert Emms",
+        "Con O'Neill",
+        "Adrian Rawlins"
+      ],
+      "tagline": "What is the cost of lies?",
+      "overview": "The true story of one of the worst man-made catastrophes in history: the catastrophic nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed to save Europe from unimaginable disaster.",
+      "imdb": 9.3,
+      "imdbVotes": "1,069,369",
+      "tmdb": 8.733,
+      "tmdbVotes": "8.6K",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/900tHlUYUkp7Ol04XFSoAaEIXcT.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/aqK5Oop8piDnrszRsrwxWXLDYbT.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2019,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/801960/posters/694d0f265d874.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "1:23:45",
+              "runtime": 59,
+              "airDate": "2019-05-06"
+            },
+            {
+              "number": 2,
+              "title": "Please Remain Calm",
+              "runtime": 65,
+              "airDate": "2019-05-13"
+            },
+            {
+              "number": 3,
+              "title": "Open Wide, O Earth",
+              "runtime": 62,
+              "airDate": "2019-05-20"
+            },
+            {
+              "number": 4,
+              "title": "The Happiness of All Mankind",
+              "runtime": 65,
+              "airDate": "2019-05-27"
+            },
+            {
+              "number": 5,
+              "title": "Vichnaya Pamyat",
+              "runtime": 72,
+              "airDate": "2019-06-03"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:41:59.819Z"
+    },
+    "blue-eye-samurai": {
+      "tmdbId": 225180,
+      "tvdbId": 434151,
+      "imdbId": "tt13309742",
+      "title": "BLUE EYE SAMURAI",
+      "originalTitle": "BLUE EYE SAMURAI",
+      "year": 2023,
+      "runtime": 47,
+      "certification": "TV-MA",
+      "genres": [
+        "Action & Adventure",
+        "Animation"
+      ],
+      "language": "English",
+      "country": "France, United States",
+      "director": null,
+      "creators": [
+        "Amber Noizumi",
+        "Michael Green"
+      ],
+      "cast": [
+        "Maya Erskine",
+        "George Takei",
+        "Masi Oka",
+        "Cary-Hiroyuki Tagawa",
+        "Brenda Song",
+        "Darren Barnet",
+        "Randall Park",
+        "Kenneth Branagh"
+      ],
+      "tagline": "Purpose is a weapon.",
+      "overview": "Driven by a dream of revenge against those who made her an outcast in Edo-period Japan, a young warrior cuts a bloody path toward her destiny.",
+      "imdb": 8.7,
+      "imdbVotes": "107,801",
+      "tmdb": 8.497,
+      "tmdbVotes": "905",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fXm3JT4WLQVnwukdvghtAblc1wc.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/oCMZpwLBcb3dnRuzEKWNWrw1tHz.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/w500/ycKSP5NSqetPD9Npb37n1GxQquX.png",
+      "seasons": [
+        {
+          "number": 1,
+          "year": 2023,
+          "posterUrl": "https://artworks.thetvdb.com/banners/v4/season/2060485/posters/657510ed14069.jpg",
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Hammerscale",
+              "runtime": 62,
+              "airDate": "2023-11-03"
+            },
+            {
+              "number": 2,
+              "title": "An Unexpected Element",
+              "runtime": 48,
+              "airDate": "2023-11-03"
+            },
+            {
+              "number": 3,
+              "title": "A Fixed Number of Paths",
+              "runtime": 45,
+              "airDate": "2023-11-03"
+            },
+            {
+              "number": 4,
+              "title": "Peculiarities",
+              "runtime": 47,
+              "airDate": "2023-11-03"
+            },
+            {
+              "number": 5,
+              "title": "The Tale of the Ronin and the Bride",
+              "runtime": 46,
+              "airDate": "2023-11-03"
+            },
+            {
+              "number": 6,
+              "title": "All Evil Dreams and Angry Words",
+              "runtime": 35,
+              "airDate": "2023-11-03"
+            },
+            {
+              "number": 7,
+              "title": "Nothing Broken",
+              "runtime": 45,
+              "airDate": "2023-11-03"
+            },
+            {
+              "number": 8,
+              "title": "The Great Fire of 1657",
+              "runtime": 49,
+              "airDate": "2023-11-03"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "year": 2027,
+          "posterUrl": null,
+          "episodes": [
+            {
+              "number": 1,
+              "title": "TBA",
+              "runtime": 0,
+              "airDate": "2027-01-19"
+            }
+          ]
+        }
+      ],
+      "metadataSource": "tvdb",
+      "metadataUpdatedAt": "2026-12-06T12:42:01.299Z"
+    }
+  }
+}

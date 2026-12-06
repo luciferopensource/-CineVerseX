@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { CalendarDays, Clock } from "lucide-react";
 import { formatDate } from "@/lib/format";
@@ -10,7 +11,7 @@ import { SakugaCheckbox, SakugaTabs } from "@/components/sakuga/controls";
 import { Meter } from "@/components/ui-kit";
 
 export function EpisodeTracker({ title }: { title: Title }) {
-  const { state, currentMemberId, toggleEpisode, setSeasonWatched } = useDemo();
+  const { state, currentMemberId, importTitle, toggleEpisode, setSeasonWatched } = useDemo();
   const toast = useToast();
   const [selected, setSelected] = useState(0);
   const seasons = title.seasons ?? [];
@@ -33,11 +34,24 @@ export function EpisodeTracker({ title }: { title: Title }) {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">Season tracking</p>
-          <h3 className="mt-1.5 text-[17px] font-medium tracking-[-0.02em]">
-            Season {season.number} <span className="text-faint">· {season.year}</span>
-          </h3>
+        <div className="flex items-start gap-3">
+          {season.posterUrl ? (
+            <div className="relative hidden h-[76px] w-[51px] shrink-0 overflow-hidden rounded-md border border-line-strong sm:block">
+              <Image
+                src={season.posterUrl}
+                alt={`Season ${season.number} artwork`}
+                fill
+                sizes="51px"
+                className="object-cover"
+              />
+            </div>
+          ) : null}
+          <div>
+            <p className="eyebrow">Season tracking</p>
+            <h3 className="mt-1.5 text-[17px] font-medium tracking-[-0.02em]">
+              Season {season.number} <span className="text-faint">· {season.year}</span>
+            </h3>
+          </div>
         </div>
         <div className="flex items-center gap-3">
           <span className="tabular text-[10.5px] text-faint">
@@ -46,6 +60,7 @@ export function EpisodeTracker({ title }: { title: Title }) {
           <button
             type="button"
             onClick={() => {
+              importTitle(title);
               setSeasonWatched(title.id, season.number, !allWatched);
               toast(
                 allWatched
@@ -102,7 +117,10 @@ export function EpisodeTracker({ title }: { title: Title }) {
               </div>
               <SakugaCheckbox
                 checked={seen.has(key)}
-                onChange={() => toggleEpisode(title.id, season.number, episode.number)}
+                onChange={() => {
+                  importTitle(title);
+                  toggleEpisode(title.id, season.number, episode.number);
+                }}
                 className="sk-check--sm shrink-0"
               >
                 Watched

@@ -46,13 +46,18 @@ accepts the pre-filled invitation code `CINE-2026-FRIEND`.
 
 ## Demo data and persistence
 
-- Every fixture is in `lib/fixtures` and labelled as sample data.
+- The 20 seeded titles are enriched from TMDB, TVDB and OMDb by
+  `scripts/sync-metadata.mjs`. The committed
+  `lib/fixtures/metadata.generated.json` holds public artwork URLs, real
+  ratings and TVDB episode data; no key is in that file.
 - Mutations (watch status, ratings, episode ticks, reviews, votes,
   recommendations, collections, notifications, settings) live in
   `components/demo-provider.tsx` and persist to `localStorage` under
   `cineversex:demo-state:v4`.
+- Live TMDB results can be opened from Discover, then imported into that local
+  demo state by adding them to the watchlist.
 - Settings → Data can export the whole demo state as a real JSON file or reset it.
-- Nothing is sent to a server. TMDB and OMDb keys are read only by
+- Nothing user-specific is sent to a server. Provider keys are read only by
   `lib/server/metadata.ts`, which refuses to load in the browser.
 
 ## Metadata providers
@@ -66,7 +71,10 @@ OMDB_API_KEY=...
 ```
 
 `TMDB_ACCESS_TOKEN` is also accepted instead of `TMDB_API_KEY` if you have a v4
-read token. The verified server endpoints are:
+read token. Metadata and artwork come from TMDB, TVDB and OMDb; this product
+uses the TMDB API but is not endorsed or certified by TMDB.
+
+The verified server endpoints are:
 
 - `GET /api/metadata/status` — which providers have credentials (never the keys)
 - `GET /api/metadata/search?q=dune&kind=movie` — TMDB movie search
@@ -74,8 +82,10 @@ read token. The verified server endpoints are:
 - `GET /api/metadata/search?q=severance&provider=tvdb` — TVDB series search
 - `GET /api/metadata/title/movie/438631` — TMDB detail plus OMDb/IMDb ratings
 
-The UI still renders the labelled fixture catalogue; these endpoints are the
-server contract for switching it to live metadata. No key reaches the browser.
+The seeded shelf is synced from these providers; Discover also has a live TMDB
+search panel. A live result opens a server-rendered preview with TMDB/TVDB
+metadata and can be imported into the local watchlist. No key reaches the
+browser.
 
 ## Sakuga VFX integration
 
@@ -100,15 +110,18 @@ progress, global toasts and help tooltips.
 
 ## Backend status
 
-Pending: accounts/sessions, D1 persistence, TMDB + OMDb sync, R2 avatars, Web
-Push and realtime activity. The UI is written against
-`lib/services/types.ts`; the demo provider is the only implementation today.
+Pending: accounts/sessions, D1 persistence, shared cross-user state, R2 avatars,
+Web Push and realtime activity. Provider metadata and artwork are real; the
+seeded catalogue is synced by `scripts/sync-metadata.mjs` and live titles are
+stored only in the local demo state until the Cloudflare backend lands. The UI
+is written against `lib/services/types.ts`; the demo provider is the only
+implementation today.
 
 ## Design notes
 
 - Cinema-dark palette with a paper-and-ink Sakuga control layer.
-- Generated typographic poster art so the demo has no external image dependency;
-  real key art will come from TMDB during the backend phase.
+- Real provider artwork on cards and detail pages, with generated typographic
+  fallbacks only when a provider has no image.
 - Effects canvas sits below sticky headers, drawers and dialogs; controls sit one
   level above it so a burst never covers a label.
 - `prefers-reduced-motion` is respected by both the Sakuga core and the page CSS.

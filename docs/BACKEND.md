@@ -13,24 +13,45 @@ private-group backend without changing the UI components.
 - Those mutations are stored in `localStorage` under
   `cineversex:demo-state:v4` and survive a reload **on the same browser only**.
 - `Export as JSON` in Settings downloads the current demo state as a real file.
+- The 20 seeded titles are enriched from TMDB, TVDB and OMDb by
+  `scripts/sync-metadata.mjs`. Real posters, backdrops, logos, ratings, cast,
+  seasons and TVDB episodes are committed in
+  `lib/fixtures/metadata.generated.json` (public URLs only; no keys).
+- Discover has a live TMDB search panel. A live result opens a server-rendered
+  preview; adding it to the watchlist imports the full record into local demo
+  state so it appears in the watchlist and library.
 - Server-only metadata configuration reads `TMDB_API_KEY` (or
   `TMDB_ACCESS_TOKEN`), `TVDB_API_KEY` and `OMDB_API_KEY` in
   `lib/server/metadata.ts`. No request is made from the browser and no key is
   exposed.
 - The verified metadata endpoints are `GET /api/metadata/status`,
   `GET /api/metadata/search` and `GET /api/metadata/title/:kind/:id`. TMDB
-  search/detail, TVDB series search and OMDb ratings all return live data.
+  search/detail, TVDB series search and episodes, and OMDb ratings all return
+  live data.
 
 ## What is not real yet
 
 - Accounts, sessions, invitations and roles.
-- Any persistence shared between Lucifer, Arpan and Kingsuk.
-- The UI is still fixture-driven: live TMDB/TVDB results are available from the
-  server endpoints but are not yet merged into Discover, the library or the
-  title pages.
+- Any persistence shared between Lucifer, Arpan and Kingsuk. A newly imported
+  live title exists only in the current browser's demo state.
 - Avatar upload to object storage.
 - Web Push subscriptions and scheduled notifications.
 - Realtime activity updates.
+
+## Metadata sync and caching
+
+```sh
+node --env-file=.env.local scripts/sync-metadata.mjs
+```
+
+The script resolves each seeded title against a fixed TMDB id, fetches TMDB
+details/images, TVDB series and episode records for series, and OMDb ratings by
+IMDb id. It writes the public metadata file and never writes credentials.
+Server routes keep an in-memory TTL cache (5 minutes for search, 30 minutes for
+details, 6 hours for OMDb) and return `503` when a provider is not configured,
+`404` for an unknown title and `502` for an upstream failure. The seeded shelf
+continues to render from the committed file if a provider is unavailable; live
+search shows an inline error.
 
 ## Cloudflare Free-first architecture
 

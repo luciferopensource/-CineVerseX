@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, Clapperboard, Film, Tv } from "lucide-react";
 import { formatDate, plural } from "@/lib/format";
@@ -33,13 +34,24 @@ export function TitleHero({
 }) {
   const meta =
     title.kind === "movie"
-      ? `${title.year} · ${title.certification} · ${title.runtime} min`
-      : `${title.year}${title.endYear ? `–${title.endYear}` : "–present"} · ${title.certification} · ${plural(title.seasons?.length ?? 0, "season")}`;
+      ? `${title.year} · ${title.certification || "NR"} · ${title.runtime ?? "—"} min`
+      : `${title.year}${title.endYear ? `–${title.endYear}` : "–present"} · ${title.certification || "NR"} · ${plural(title.seasons?.length ?? 0, "season")}`;
 
   return (
     <section className="relative overflow-hidden rounded-[24px] border border-line bg-panel">
       <div className="absolute inset-0" aria-hidden="true">
-        <MotifMark artwork={title.artwork} className="scale-110 opacity-50" />
+        {title.backdropUrl ? (
+          <Image
+            src={title.backdropUrl}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 900px"
+            className="object-cover opacity-55"
+          />
+        ) : (
+          <MotifMark artwork={title.artwork} className="scale-110 opacity-50" />
+        )}
         <div
           className="absolute inset-0"
           style={{
@@ -66,7 +78,23 @@ export function TitleHero({
           </div>
 
           <h1 className="display mt-3 max-w-[720px] text-[42px] leading-[0.9] text-balance md:text-[58px] lg:text-[66px]">
-            {title.title}
+            {title.logoUrl ? (
+              <>
+                <span className="sr-only">{title.title}</span>
+                <span className="relative block h-[62px] w-[min(320px,82%)] md:h-[88px]">
+                  <Image
+                    src={title.logoUrl}
+                    alt=""
+                    fill
+                    sizes="320px"
+                    unoptimized
+                    className="object-contain object-left drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]"
+                  />
+                </span>
+              </>
+            ) : (
+              title.title
+            )}
           </h1>
 
           <p className="editorial mt-2 max-w-xl text-[16px] leading-snug text-muted md:text-[18px]">
@@ -78,7 +106,7 @@ export function TitleHero({
               variant="full"
               imdb={title.imdb}
               tmdb={title.tmdb}
-              cvx={group.avg || undefined}
+              cvx={group.avg}
               count={group.count}
             />
           </div>
@@ -169,12 +197,17 @@ export function CastAndCrew({ title }: { title: Title }) {
 export function TitleDetails({ title }: { title: Title }) {
   const episodeCount = title.seasons?.reduce((sum, season) => sum + season.episodes.length, 0) ?? 0;
   const rows: [string, string][] = [
-    ["Original title", title.title],
+    ["Original title", title.originalTitle ?? title.title],
     ["Release", title.endYear ? `${title.year}–${title.endYear}` : `${title.year}`],
-    ["Certification", title.certification],
+    ["Certification", title.certification || "NR"],
     ["Language", title.language],
     ["Country", title.country],
-    title.kind === "movie" ? ["Runtime", `${title.runtime} min`] : ["Episodes", `${episodeCount}`],
+    title.kind === "movie" ? ["Runtime", `${title.runtime ?? "—"} min`] : ["Episodes", `${episodeCount}`],
+    ["IMDb votes", title.imdbVotes || "N/A"],
+    ["TMDB votes", title.tmdbVotes || "N/A"],
+    ["TMDB id", title.tmdbId ? `#${title.tmdbId}` : "N/A"],
+    ["TVDB id", title.tvdbId ? `#${title.tvdbId}` : "N/A"],
+    ["IMDb id", title.imdbId ?? "N/A"],
     ["Added by", memberById[title.addedBy].name],
     ["Added on", formatDate(title.addedAt)],
   ];
@@ -189,7 +222,8 @@ export function TitleDetails({ title }: { title: Title }) {
       ))}
       <div className="px-4 py-2.5">
         <p className="text-[9.5px] leading-relaxed text-faint">
-          Metadata is a development fixture. Production reads TMDB and OMDb server-side.
+          Metadata, artwork and ratings are synced from TMDB, TVDB and OMDb. Group scores come
+          from this browser&apos;s demo state.
         </p>
       </div>
     </dl>

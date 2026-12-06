@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import type { Artwork, Title } from "@/lib/types";
@@ -282,6 +283,25 @@ export function PosterArt({
   showMeta?: boolean;
 }) {
   const { artwork } = title;
+
+  if (title.posterUrl) {
+    return (
+      <div className={cn("poster h-full w-full", className)}>
+        <Image
+          src={title.posterUrl}
+          alt={`${title.title} poster`}
+          fill
+          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 24vw, 220px"
+          className="object-cover"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 rounded-[inherit]"
+          style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)" }}
+        />
+      </div>
+    );
+  }
+
   const light = luminance(artwork.bg) > 132;
   const length = title.title.length;
   const size = length > 30 ? 9 : length > 22 ? 11 : length > 14 ? 13 : 15.5;

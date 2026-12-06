@@ -1,6 +1,6 @@
 import type { Season, Title } from "@/lib/types";
 
-/** Development fixtures — see the note in movies.ts. Episode data is sample data. */
+/** Editorial seeds for series. Provider fields are overlaid from metadata.generated.json. */
 const eps = (number: number, year: number, rows: [string, number, string][]): Season => ({
   number,
   year,

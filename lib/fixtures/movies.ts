@@ -1,12 +1,12 @@
 import type { Title } from "@/lib/types";
 
 /**
- * Development fixtures.
+ * Editorial seeds for the shared shelf.
  *
- * These records exist to demonstrate the interface. They are hand-written
- * samples, not a synced catalogue: ratings, vote counts and artwork are
- * illustrative. The production path is TMDB (metadata) + OMDb (IMDb ratings)
- * behind server-only routes — see docs/BACKEND.md.
+ * Provider-owned fields (poster, backdrop, logo, ratings, cast, episodes) are
+ * overlaid from `metadata.generated.json`; the values below are fallbacks used
+ * only when a sync record is missing. Group fields (addedBy, addedAt, motif)
+ * stay editorial.
  */
 export const movies: Title[] = [
   {

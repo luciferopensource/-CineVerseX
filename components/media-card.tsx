@@ -56,10 +56,14 @@ export function MediaCard({
         </Link>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2">
-          <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 px-2 py-1 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-[2px]">
-            {title.kind === "movie" ? <Film className="size-2.5" /> : <Tv className="size-2.5" />}
-            {title.kind === "movie" ? "Film" : "Series"}
-          </span>
+          {showStatus && personal.status !== "none" ? (
+            <StatusPill status={personal.status} className="border-white/15 bg-black/55 backdrop-blur-[2px]" />
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 px-2 py-1 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-[2px]">
+              {title.kind === "movie" ? <Film className="size-2.5" /> : <Tv className="size-2.5" />}
+              {title.kind === "movie" ? "Film" : "Series"}
+            </span>
+          )}
           {personal.rating > 0 && (
             <span className="rounded-full border border-white/15 bg-black/55 px-2 py-1 text-[9px] font-semibold tabular text-white backdrop-blur-[2px]">
               ★ {personal.rating}
@@ -67,12 +71,9 @@ export function MediaCard({
           )}
         </div>
 
-        {showStatus && personal.status !== "none" && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-gradient-to-t from-black/80 via-black/25 to-transparent p-2.5 pt-8">
-            <StatusPill status={personal.status} />
-            {progress && progress.watched > 0 && (
-              <Meter value={progress.watched} max={progress.total} tone="accent" className="h-1" />
-            )}
+        {progress && progress.watched > 0 && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-2 pt-6">
+            <Meter value={progress.watched} max={progress.total} tone="accent" className="h-1" />
           </div>
         )}
       </div>
@@ -96,7 +97,7 @@ export function MediaCard({
         <RatingTriplet
           imdb={title.imdb}
           tmdb={title.tmdb}
-          cvx={group.avg || undefined}
+          cvx={group.avg}
           count={group.count}
           className="mt-1.5 gap-x-2.5"
         />

@@ -45,7 +45,7 @@ export function hoursLabel(minutes: number): string {
 }
 
 export function ratingLabel(value: number): string {
-  return value > 0 ? value.toFixed(1) : "—";
+  return value > 0 ? value.toFixed(1) : "N/A";
 }
 
 export function initials(name: string): string {

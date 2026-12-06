@@ -16,7 +16,8 @@ export function WatchlistView() {
   const toast = useToast();
   const [kind, setKind] = useState("all");
 
-  const queue = titles
+  const allTitles = [...titles, ...Object.values(state.importedTitles ?? {})];
+  const queue = allTitles
     .filter((title) => memberTitleState(state, currentMemberId, title.id).status === "watchlist")
     .sort((a, b) => b.year - a.year);
   const filtered = kind === "all" ? queue : queue.filter((title) => title.kind === kind);

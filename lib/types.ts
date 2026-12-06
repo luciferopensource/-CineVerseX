@@ -42,6 +42,7 @@ export interface Episode {
 export interface Season {
   number: number;
   year: number;
+  posterUrl?: string | null;
   episodes: Episode[];
 }
 
@@ -49,6 +50,7 @@ export interface Title {
   id: string;
   kind: MediaKind;
   title: string;
+  originalTitle?: string;
   year: number;
   endYear?: number;
   runtime?: number;
@@ -70,6 +72,51 @@ export interface Title {
   addedBy: MemberId;
   addedAt: string;
   trending?: boolean;
+  /** Provider artwork and identifiers. Present when metadata came from a live API. */
+  posterUrl?: string | null;
+  backdropUrl?: string | null;
+  logoUrl?: string | null;
+  tmdbId?: number | null;
+  tvdbId?: number | null;
+  imdbId?: string | null;
+  metadataSource?: "tmdb" | "tvdb" | "fixture";
+  metadataUpdatedAt?: string | null;
+}
+
+export interface GeneratedTitleMetadata {
+  tmdbId?: number | null;
+  tvdbId?: number | null;
+  imdbId?: string | null;
+  title?: string;
+  originalTitle?: string;
+  year?: number;
+  endYear?: number | null;
+  runtime?: number | null;
+  certification?: string | null;
+  genres?: string[];
+  language?: string;
+  country?: string;
+  director?: string | null;
+  creators?: string[];
+  cast?: string[];
+  tagline?: string;
+  overview?: string;
+  imdb?: number | null;
+  imdbVotes?: string | null;
+  tmdb?: number | null;
+  tmdbVotes?: string | null;
+  posterUrl?: string | null;
+  backdropUrl?: string | null;
+  logoUrl?: string | null;
+  seasons?: Season[];
+  metadataSource?: "tmdb" | "tvdb";
+  metadataUpdatedAt?: string;
+}
+
+export interface GeneratedMetadata {
+  generatedAt: string;
+  providers: string[];
+  titles: Record<string, GeneratedTitleMetadata>;
 }
 
 export interface Member {
@@ -209,6 +256,7 @@ export interface DemoState {
   version: number;
   members: Record<MemberId, Record<string, MemberTitleState>>;
   episodes: Record<MemberId, Record<string, string[]>>;
+  importedTitles: Record<string, Title>;
   reviews: Review[];
   activity: ActivityEvent[];
   polls: Poll[];

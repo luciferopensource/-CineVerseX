@@ -24,6 +24,7 @@ interface DemoContextValue {
   state: DemoState;
   hydrated: boolean;
   currentMemberId: MemberId;
+  importTitle: (title: Title) => void;
   setWatched: (titleId: string, watched: boolean) => void;
   toggleWatchlist: (titleId: string) => void;
   setRating: (titleId: string, rating: number) => void;
@@ -52,6 +53,10 @@ function allEpisodeKeys(title: Title): string[] {
       season.episodes.map((episode) => `${season.number}:${episode.number}`),
     ) ?? []
   );
+}
+
+function resolveTitle(state: DemoState, titleId: string): Title | undefined {
+  return titleById[titleId] ?? state.importedTitles?.[titleId];
 }
 
 function makeEvent(
@@ -113,8 +118,8 @@ function today(): string {
  * so progress and status cannot contradict each other. Titles already in
  * progress keep their "watching" status.
  */
-function scoreTitle(state: DemoState, titleId: string, value: number): DemoState {
-  const title = titleById[titleId];
+function scoreTitle(state: DemoState, title: Title, value: number): DemoState {
+  const titleId = title.id;
   const record = state.members[currentMemberIdSeed]?.[titleId];
   const keepStatus = record?.status === "watched" || record?.status === "watching";
   const status: MemberTitleState["status"] = keepStatus ? record.status : "watched";
@@ -143,7 +148,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           // Hydrating persisted demo state after mount is deliberate: reading it during
           // render would make the server HTML and the first client render disagree.
           // eslint-disable-next-line react-hooks/set-state-in-effect
-          setState(parsed);
+          setState({
+            ...createInitialState(),
+            ...parsed,
+            importedTitles: parsed.importedTitles ?? {},
+          });
         }
       }
     } catch {
@@ -165,10 +174,20 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.accent = state.settings.accent;
   }, [state.settings.accent]);
 
-  const setWatched = useCallback((titleId: string, watched: boolean) => {
-    const title = titleById[titleId];
-    if (!title) return;
+  const importTitle = useCallback((title: Title) => {
     setState((prev) => {
+      if (prev.importedTitles?.[title.id]) return prev;
+      return {
+        ...prev,
+        importedTitles: { ...(prev.importedTitles ?? {}), [title.id]: title },
+      };
+    });
+  }, []);
+
+  const setWatched = useCallback((titleId: string, watched: boolean) => {
+    setState((prev) => {
+      const title = resolveTitle(prev, titleId);
+      if (!title) return prev;
       const next = patchMemberState(prev, titleId, {
         status: watched ? "watched" : "none",
         watchedAt: watched ? today() : undefined,
@@ -191,9 +210,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleWatchlist = useCallback((titleId: string) => {
-    const title = titleById[titleId];
-    if (!title) return;
     setState((prev) => {
+      const title = resolveTitle(prev, titleId);
+      if (!title) return prev;
       const record = prev.members[currentMemberIdSeed]?.[titleId];
       const onWatchlist = record?.status === "watchlist";
       const next = patchMemberState(prev, titleId, {
@@ -208,11 +227,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setRating = useCallback((titleId: string, rating: number) => {
-    const title = titleById[titleId];
-    if (!title) return;
     const value = Math.max(0, Math.min(5, Math.round(rating)));
     setState((prev) => {
-      const next = scoreTitle(prev, titleId, value);
+      const title = resolveTitle(prev, titleId);
+      if (!title) return prev;
+      const next = scoreTitle(prev, title, value);
       return withEvent(
         next,
         makeEvent(
@@ -233,10 +252,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleEpisode = useCallback((titleId: string, season: number, episode: number) => {
-    const title = titleById[titleId];
-    if (!title) return;
     const key = `${season}:${episode}`;
     setState((prev) => {
+      const title = resolveTitle(prev, titleId);
+      if (!title) return prev;
       const seen = new Set(prev.episodes[currentMemberIdSeed]?.[titleId] ?? []);
       const wasSeen = seen.has(key);
       if (wasSeen) seen.delete(key);
@@ -271,10 +290,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setSeasonWatched = useCallback((titleId: string, seasonNumber: number, watched: boolean) => {
-    const title = titleById[titleId];
-    const season = title?.seasons?.find((entry) => entry.number === seasonNumber);
-    if (!title || !season) return;
     setState((prev) => {
+      const title = resolveTitle(prev, titleId);
+      const season = title?.seasons?.find((entry) => entry.number === seasonNumber);
+      if (!title || !season) return prev;
       const current = new Set(prev.episodes[currentMemberIdSeed]?.[titleId] ?? []);
       for (const episode of season.episodes) {
         const key = `${season.number}:${episode.number}`;
@@ -294,23 +313,23 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   const addReview = useCallback(
     (input: { titleId: string; rating: number; body: string }) => {
-      const title = titleById[input.titleId];
-      if (!title) return;
-      const review = {
-        id: `rv-${Date.now()}`,
-        memberId: currentMemberIdSeed,
-        titleId: input.titleId,
-        rating: input.rating,
-        body: input.body.trim(),
-        createdAt: new Date().toISOString(),
-        likes: 0,
-      };
       setState((prev) => {
+        const title = resolveTitle(prev, input.titleId);
+        if (!title) return prev;
+        const review = {
+          id: `rv-${Date.now()}`,
+          memberId: currentMemberIdSeed,
+          titleId: input.titleId,
+          rating: input.rating,
+          body: input.body.trim(),
+          createdAt: new Date().toISOString(),
+          likes: 0,
+        };
         const next = {
           ...prev,
           reviews: [review, ...prev.reviews],
         };
-        const rated = scoreTitle(next, input.titleId, Math.max(1, Math.min(5, input.rating)));
+        const rated = scoreTitle(next, title, Math.max(1, Math.min(5, input.rating)));
         return withEvent(
           rated,
           makeEvent(currentMemberIdSeed, "reviewed", `reviewed ${title.title}`, input.titleId),
@@ -387,19 +406,20 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   const addRecommendation = useCallback(
     (input: { to: MemberId; titleId: string; note: string }) => {
-      const title = titleById[input.titleId];
-      if (!title || input.to === currentMemberIdSeed) return;
-      const recommendation = {
-        id: `rec-${Date.now()}`,
-        from: currentMemberIdSeed,
-        to: input.to,
-        titleId: input.titleId,
-        note: input.note.trim(),
-        createdAt: new Date().toISOString(),
-        status: "pending" as const,
-      };
-      setState((prev) =>
-        withEvent(
+      if (input.to === currentMemberIdSeed) return;
+      setState((prev) => {
+        const title = resolveTitle(prev, input.titleId);
+        if (!title) return prev;
+        const recommendation = {
+          id: `rec-${Date.now()}`,
+          from: currentMemberIdSeed,
+          to: input.to,
+          titleId: input.titleId,
+          note: input.note.trim(),
+          createdAt: new Date().toISOString(),
+          status: "pending" as const,
+        };
+        return withEvent(
           { ...prev, recommendations: [recommendation, ...prev.recommendations] },
           makeEvent(
             currentMemberIdSeed,
@@ -407,8 +427,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
             `recommended ${title.title} to ${input.to === "arpan" ? "Arpan" : "Kingsuk"}`,
             input.titleId,
           ),
-        ),
-      );
+        );
+      });
     },
     [],
   );
@@ -424,7 +444,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         ),
       };
       if (status !== "accepted") return next;
-      const title = titleById[recommendation.titleId];
+      const title = resolveTitle(next, recommendation.titleId);
       if (!title) return next;
       return patchMemberState(next, recommendation.titleId, { status: "watchlist" });
     });
@@ -481,6 +501,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       state,
       hydrated,
       currentMemberId: currentMemberIdSeed,
+      importTitle,
       setWatched,
       toggleWatchlist,
       setRating,
@@ -503,6 +524,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     [
       state,
       hydrated,
+      importTitle,
       setWatched,
       toggleWatchlist,
       setRating,

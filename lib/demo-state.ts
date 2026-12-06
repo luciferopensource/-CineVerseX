@@ -12,6 +12,7 @@ export function createInitialState(): DemoState {
     version: DEMO_VERSION,
     members: memberStates,
     episodes: episodeStates,
+    importedTitles: {},
     reviews,
     activity,
     polls,

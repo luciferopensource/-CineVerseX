@@ -17,7 +17,7 @@ import {
 import { Stars } from "@/components/ui-kit";
 
 export function TitleActions({ title }: { title: Title }) {
-  const { state, currentMemberId, setWatched, toggleWatchlist, setRating } = useDemo();
+  const { state, currentMemberId, importTitle, setWatched, toggleWatchlist, setRating } = useDemo();
   const toast = useToast();
   const button = useRef<SakugaButtonHandle>(null);
   const personal = memberTitleState(state, currentMemberId, title.id);
@@ -28,6 +28,7 @@ export function TitleActions({ title }: { title: Title }) {
 
   function handleWatchlist() {
     if (watched || inProgress) return;
+    importTitle(title);
     toggleWatchlist(title.id);
     if (!onWatchlist) {
       button.current?.done();
@@ -38,11 +39,13 @@ export function TitleActions({ title }: { title: Title }) {
   }
 
   function handleWatched(checked: boolean) {
+    importTitle(title);
     setWatched(title.id, checked);
     toast(checked ? `${title.title} marked as watched.` : `${title.title} moved off the watched shelf.`);
   }
 
   function handleRating(value: number) {
+    importTitle(title);
     setRating(title.id, value);
     toast(
       value > 0

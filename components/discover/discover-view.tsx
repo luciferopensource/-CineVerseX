@@ -10,6 +10,7 @@ import type { MediaKind } from "@/lib/types";
 import { useDemo } from "@/components/demo-provider";
 import { FilterPanel } from "@/components/library/filter-panel";
 import { MediaGrid } from "@/components/media-grid";
+import { LiveSearchPanel } from "@/components/discover/live-search";
 import { SakugaInput, SakugaRadio } from "@/components/sakuga/controls";
 import { EmptyState, PageHeader, SectionHeader } from "@/components/ui-kit";
 
@@ -38,6 +39,13 @@ export function DiscoverView() {
   }, []);
 
   const affinity = genreAffinity(state, currentMemberId).slice(0, 2).map((entry) => entry.genre);
+  const knownTmdbIds = useMemo(
+    () =>
+      [...titles, ...Object.values(state.importedTitles ?? {})]
+        .map((title) => title.tmdbId)
+        .filter((id): id is number => typeof id === "number"),
+    [state.importedTitles],
+  );
 
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -160,37 +168,41 @@ export function DiscoverView() {
 
         <div className="min-w-0">
           {active ? (
-            results.length ? (
-              <>
-                <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
-                  <p className="text-[10.5px] text-faint">
-                    <span className="text-muted">{results.length}</span> matches
-                    {kind !== "all" && <span> · {kind === "movie" ? "films" : "series"}</span>}
-                    {selectedGenres.length > 0 && <span> · {selectedGenres.join(", ")}</span>}
-                  </p>
-                  <span className="text-[10px] text-faint">IMDb ≥ {minImdb.toFixed(1)}</span>
-                </div>
-                <MediaGrid items={results} />
-              </>
-            ) : (
-              <EmptyState
-                icon={<Search className="size-4" />}
-                title="No matches in this universe"
-                description="Try a shorter search, a different genre, or lower the rating floor."
-                action={
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery("");
-                      reset();
-                    }}
-                    className="text-[11.5px] font-medium text-accent"
-                  >
-                    Clear everything
-                  </button>
-                }
-              />
-            )
+            <>
+              {results.length ? (
+                <>
+                  <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
+                    <p className="text-[10.5px] text-faint">
+                      <span className="text-muted">{results.length}</span> matches
+                      {kind !== "all" && <span> · {kind === "movie" ? "films" : "series"}</span>}
+                      {selectedGenres.length > 0 && <span> · {selectedGenres.join(", ")}</span>}
+                    </p>
+                    <span className="text-[10px] text-faint">IMDb ≥ {minImdb.toFixed(1)}</span>
+                  </div>
+                  <MediaGrid items={results} />
+                </>
+              ) : query.trim().length < 2 ? (
+                <EmptyState
+                  icon={<Search className="size-4" />}
+                  title="No matches in this universe"
+                  description="Try a shorter search, a different genre, or lower the rating floor."
+                  action={
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        reset();
+                      }}
+                      className="text-[11.5px] font-medium text-accent"
+                    >
+                      Clear everything
+                    </button>
+                  }
+                />
+              ) : null}
+
+              <LiveSearchPanel query={query} kind={kind} excludeTmdbIds={knownTmdbIds} />
+            </>
           ) : (
             <div className="space-y-10">
               <section>

@@ -11,6 +11,8 @@
  * - OMDb API key (IMDb ratings)
  */
 
+import type { Season } from "@/lib/types";
+
 if (typeof window !== "undefined") {
   throw new Error("lib/server/metadata.ts must only be imported from server code.");
 }
@@ -66,7 +68,11 @@ export interface TmdbTitleDetail extends TmdbSearchResult {
   director: string | null;
   creators: string[];
   cast: string[];
+  language: string;
+  country: string;
   imdbId: string | null;
+  tvdbId: number | null;
+  logoUrl: string | null;
   status: string | null;
   tagline: string;
   numberOfSeasons: number | null;
@@ -151,6 +157,7 @@ async function cachedJson<T>(
   url: string,
   init: RequestInit | undefined,
   ttlMs: number,
+  attempt = 1,
 ): Promise<T> {
   const key = `${provider}:${url}`;
   const cached = responseCache.get(key);
@@ -168,6 +175,11 @@ async function cachedJson<T>(
     });
   } catch {
     throw new MetadataError(provider, `${provider} request failed.`);
+  }
+
+  if (response.status === 429 && attempt < 3) {
+    await new Promise((resolve) => setTimeout(resolve, 700 * attempt));
+    return cachedJson<T>(provider, url, init, ttlMs, attempt + 1);
   }
 
   if (!response.ok) {
@@ -234,7 +246,7 @@ interface TmdbDetailResponse {
     cast?: { name: string }[];
     crew?: { job?: string; name: string }[];
   };
-  external_ids?: { imdb_id?: string | null };
+  external_ids?: { imdb_id?: string | null; tvdb_id?: number | string | null };
   imdb_id?: string | null;
   release_dates?: {
     results?: { iso_3166_1: string; release_dates?: { certification?: string }[] }[];
@@ -246,6 +258,20 @@ interface TmdbDetailResponse {
   number_of_episodes?: number;
   status?: string;
   tagline?: string;
+  spoken_languages?: { english_name?: string; name?: string }[];
+  production_countries?: { name?: string }[];
+  origin_country?: string[];
+}
+
+interface TmdbImagesResponse {
+  logos?: { file_path?: string | null; iso_639_1?: string | null; vote_average?: number }[];
+}
+
+function pickLogoPath(images: TmdbImagesResponse): string | null {
+  const logos = (images.logos ?? []).filter((logo) => logo.file_path);
+  const english = logos.filter((logo) => logo.iso_639_1 === "en");
+  const pool = english.length ? english : logos;
+  return pool.sort((a, b) => (b.vote_average ?? 0) - (a.vote_average ?? 0))[0]?.file_path ?? null;
 }
 
 function tmdbUrl(path: string, params: Record<string, string>): { url: string; headers?: HeadersInit } {
@@ -325,6 +351,16 @@ export async function getTmdbTitle(tmdbId: number, kind: MetadataKind): Promise<
   });
 
   const data = await cachedJson<TmdbDetailResponse>("tmdb", url, { headers }, DETAIL_TTL_MS);
+  const imageRequest = tmdbUrl(
+    kind === "movie" ? `/movie/${tmdbId}/images` : `/tv/${tmdbId}/images`,
+    { include_image_language: "en,null" },
+  );
+  const images = await cachedJson<TmdbImagesResponse>(
+    "tmdb",
+    imageRequest.url,
+    { headers: imageRequest.headers },
+    DETAIL_TTL_MS,
+  );
   const certificationValues =
     kind === "movie"
       ? data.release_dates?.results?.flatMap((entry) =>
@@ -361,7 +397,16 @@ export async function getTmdbTitle(tmdbId: number, kind: MetadataKind): Promise<
     director,
     creators: data.created_by?.map((person) => person.name) ?? [],
     cast: data.credits?.cast?.slice(0, 10).map((person) => person.name) ?? [],
+    language:
+      data.spoken_languages?.[0]?.english_name ??
+      data.spoken_languages?.[0]?.name ??
+      "",
+    country:
+      (data.production_countries ?? []).map((country) => country.name).filter(Boolean).join(", ") ||
+      (data.origin_country ?? []).join(", "),
     imdbId: data.external_ids?.imdb_id ?? data.imdb_id ?? null,
+    tvdbId: data.external_ids?.tvdb_id ? Number(data.external_ids.tvdb_id) : null,
+    logoUrl: tmdbImage(pickLogoPath(images), "w500"),
     status: data.status ?? null,
     tagline: data.tagline ?? "",
     numberOfSeasons: data.number_of_seasons ?? null,
@@ -496,4 +541,121 @@ export async function searchTvdb(query: string, limit = 12): Promise<TvdbSearchR
       imageUrl: item.image_url ?? null,
     }))
     .filter((item) => Number.isInteger(item.tvdbId) && item.tvdbId > 0);
+}
+
+interface TvdbExtendedResponse {
+  data?: {
+    name?: string;
+    year?: string;
+    overview?: string;
+    averageRuntime?: number;
+    artworks?: { type?: number; image?: string; score?: number; language?: string }[];
+    seasons?: {
+      number?: number;
+      image?: string | null;
+      type?: { name?: string; type?: string };
+    }[];
+  };
+}
+
+interface TvdbEpisodesResponse {
+  data?: {
+    episodes?: {
+      name?: string;
+      aired?: string;
+      runtime?: number;
+      number?: number;
+      seasonNumber?: number;
+    }[];
+  };
+  links?: { next?: string | null };
+}
+
+export interface TvdbSeriesDetail {
+  provider: "tvdb";
+  tvdbId: number;
+  title: string;
+  year: number | null;
+  overview: string;
+  posterUrl: string | null;
+  backdropUrl: string | null;
+  averageRuntime: number | null;
+  seasons: Season[];
+}
+
+export async function getTvdbSeries(
+  tvdbId: number,
+  fallbackYear = new Date().getFullYear(),
+): Promise<TvdbSeriesDetail> {
+  if (!Number.isInteger(tvdbId) || tvdbId <= 0) {
+    throw new MetadataError("tvdb", "Invalid TVDB id.", 400);
+  }
+
+  const extended = await tvdbGet<TvdbExtendedResponse>(
+    `/series/${tvdbId}/extended`,
+    DETAIL_TTL_MS,
+  );
+  const series = extended.data ?? {};
+  const artworks = series.artworks ?? [];
+  const posterUrl =
+    artworks
+      .filter((art) => art.type === 2 && art.image)
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0]?.image ?? null;
+  const backdropUrl =
+    artworks
+      .filter((art) => art.type === 3 && art.image)
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0]?.image ?? null;
+
+  const seasonPosters = new Map(
+    (series.seasons ?? [])
+      .filter((season) => Number(season.number) > 0 && season.image)
+      .filter((season) => season.type?.type === "official" || season.type?.name === "Aired Order")
+      .map((season) => [Number(season.number), season.image as string]),
+  );
+
+  const seasons = new Map<number, Season>();
+  for (let page = 0; page < 6; page += 1) {
+    const body = await tvdbGet<TvdbEpisodesResponse>(
+      `/series/${tvdbId}/episodes/default?page=${page}`,
+      DETAIL_TTL_MS,
+    );
+    for (const row of body.data?.episodes ?? []) {
+      const seasonNumber = Number(row.seasonNumber ?? 0);
+      const episodeNumber = Number(row.number ?? 0);
+      if (seasonNumber <= 0 || episodeNumber <= 0) continue;
+
+      const airDate = row.aired || `${fallbackYear}-01-01`;
+      const season = seasons.get(seasonNumber) ?? {
+        number: seasonNumber,
+        year: Number(airDate.slice(0, 4)) || fallbackYear,
+        posterUrl: seasonPosters.get(seasonNumber) ?? null,
+        episodes: [],
+      };
+      season.episodes.push({
+        number: episodeNumber,
+        title: row.name || `Episode ${episodeNumber}`,
+        runtime: Number(row.runtime ?? 0) || 0,
+        airDate,
+      });
+      seasons.set(seasonNumber, season);
+    }
+    if (!body.links?.next) break;
+  }
+
+  return {
+    provider: "tvdb",
+    tvdbId,
+    title: series.name ?? "Untitled",
+    year: series.year ? Number(series.year) || null : null,
+    overview: series.overview ?? "",
+    posterUrl,
+    backdropUrl,
+    averageRuntime: series.averageRuntime ?? null,
+    seasons: [...seasons.values()]
+      .sort((a, b) => a.number - b.number)
+      .map((season) => ({
+        ...season,
+        episodes: season.episodes.sort((a, b) => a.number - b.number),
+      })),
+  };
 }

@@ -74,7 +74,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <div className="w-full max-w-[400px]">{children}</div>
         </div>
         <footer className="px-5 pb-5 text-[9.5px] leading-relaxed text-faint md:px-9">
-          Preview build · no credentials are checked · TMDB and OMDb keys stay server-side
+          Preview build · no credentials are checked · provider keys stay server-side
         </footer>
       </main>
     </div>
