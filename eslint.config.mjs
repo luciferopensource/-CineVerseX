@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Original Sakuga components are third-party, byte-identical files.
+    "public/sakuga-vfx/**",
+    ".hermes/**",
   ]),
 ]);
 
