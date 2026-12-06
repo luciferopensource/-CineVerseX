@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { findTitle, seriesOnly } from "@/lib/fixtures";
+import { findTitle } from "@/lib/fixtures";
 import { getLiveTitle } from "@/lib/server/live-title";
 import type { Title } from "@/lib/types";
 import { SeriesDetailView } from "@/components/titles/detail-views";
-
-export function generateStaticParams() {
-  return seriesOnly.map((title) => ({ id: title.id }));
-}
 
 async function resolveSeries(id: string): Promise<Title | null> {
   const local = findTitle(id);

@@ -678,7 +678,7 @@ sakuga-progress::part(label) {
   margin-top: 14px;
 }
 
-.***::part(toast) {
+.sk-toast-fixed::part(toast) {
   width: min(300px, calc(100vw - 32px));
   font-size: 13px;
   line-height: 1.35;

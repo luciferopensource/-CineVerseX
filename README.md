@@ -60,6 +60,31 @@ accepts the pre-filled invitation code `CINE-2026-FRIEND`.
 - Nothing user-specific is sent to a server. Provider keys are read only by
   `lib/server/metadata.ts`, which refuses to load in the browser.
 
+## Deploy to Cloudflare
+
+The OpenNext configuration is committed; do not let Cloudflare regenerate it
+from `package.json`.
+
+- `wrangler.jsonc` pins the Worker name to `cneversex` and sets
+  `WORKER_SELF_REFERENCE.service` to the same name. If you rename the Worker in
+  the Cloudflare dashboard, update **both** entries together or deploy fails
+  with `code: 10143`.
+- `npm run cf:build` builds the Worker; `npm run preview` runs it locally in
+  workerd; `npm run deploy` builds and deploys.
+- Cache Components and `partialPrefetching` are deliberately **off** in
+  `next.config.ts`. OpenNext Cloudflare 1.20 warns about them and returns 500
+  for page renders; plain Next.js caching keeps every route working in workerd.
+- Set runtime secrets once per Worker. They are not deployed from `.env.local`:
+
+```sh
+npx wrangler secret put TMDB_API_KEY
+npx wrangler secret put TVDB_API_KEY
+npx wrangler secret put OMDB_API_KEY
+```
+
+`IMAGES` must be enabled on the Worker for the Next image optimizer; the
+binding is already declared in `wrangler.jsonc`.
+
 ## Metadata providers
 
 The server reads these from `.env.local` (gitignored; never commit it):

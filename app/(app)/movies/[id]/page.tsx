@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { findTitle, moviesOnly } from "@/lib/fixtures";
+import { findTitle } from "@/lib/fixtures";
 import { getLiveTitle } from "@/lib/server/live-title";
 import type { Title } from "@/lib/types";
 import { MovieDetailView } from "@/components/titles/detail-views";
-
-export function generateStaticParams() {
-  return moviesOnly.map((title) => ({ id: title.id }));
-}
 
 async function resolveMovie(id: string): Promise<Title | null> {
   const local = findTitle(id);
