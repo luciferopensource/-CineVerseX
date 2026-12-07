@@ -40,13 +40,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               OMDb data are used under their respective terms.
             </span>
             <span className="flex flex-wrap gap-x-3 gap-y-1">
-              <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer" className="hover:text-faint">
+              <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" className="hover:text-faint">
                 TMDB
               </a>
-              <a href="https://thetvdb.com/" target="_blank" rel="noreferrer" className="hover:text-faint">
+              <a href="https://thetvdb.com/" target="_blank" rel="noopener noreferrer" className="hover:text-faint">
                 TheTVDB
               </a>
-              <a href="https://www.omdbapi.com/" target="_blank" rel="noreferrer" className="hover:text-faint">
+              <a href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer" className="hover:text-faint">
                 OMDb
               </a>
             </span>

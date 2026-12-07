@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { CalendarDays, Clock } from "lucide-react";
+import { CalendarDays, Clock, ExternalLink } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import type { Title } from "@/lib/types";
 import { useDemo } from "@/components/demo-provider";
@@ -51,6 +51,16 @@ export function EpisodeTracker({ title }: { title: Title }) {
             <h3 className="mt-1.5 text-[17px] font-medium tracking-[-0.02em]">
               Season {season.number} <span className="text-faint">· {season.year}</span>
             </h3>
+            {title.tmdbId ? (
+              <a
+                href={`https://www.themoviedb.org/tv/${title.tmdbId}/season/${season.number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1 text-[9px] text-faint hover:text-accent"
+              >
+                Season details on TMDB <ExternalLink className="size-2.5" />
+              </a>
+            ) : null}
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -103,7 +113,21 @@ export function EpisodeTracker({ title }: { title: Title }) {
                 {String(episode.number).padStart(2, "0")}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[12px] font-medium">{episode.title}</p>
+                <p className="truncate text-[12px] font-medium">
+                  {title.tmdbId ? (
+                    <a
+                      href={`https://www.themoviedb.org/tv/${title.tmdbId}/season/${season.number}/episode/${episode.number}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-accent"
+                    >
+                      {episode.title}
+                      <ExternalLink className="ml-1 inline size-2.5 align-[-1px]" />
+                    </a>
+                  ) : (
+                    episode.title
+                  )}
+                </p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[9.5px] text-faint">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="size-2.5" />

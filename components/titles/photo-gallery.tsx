@@ -167,6 +167,8 @@ export function PhotoGallery({ gallery }: { gallery: ProviderGallery | null }) {
           </button>
           <p className="absolute bottom-4 text-[10px] text-white/50">
             {(active ?? 0) + 1} / {images.length} · {current.type}
+            {current.language ? ` · ${current.language}` : ""}
+            {current.width && current.height ? ` · ${current.width}×${current.height}` : ""}
           </p>
         </div>
       ) : null}

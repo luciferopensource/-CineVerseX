@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Users } from "lucide-react";
+import { ArrowUpRight, UserRound, Users } from "lucide-react";
 import type { Title } from "@/lib/types";
-import type { ProviderCredits, ProviderCrewMember } from "@/lib/server/providers";
+import type { ProviderCastMember, ProviderCredits, ProviderCrewMember } from "@/lib/server/providers";
 import { SakugaButton, SakugaSecondaryButton } from "@/components/sakuga/controls";
 import { EmptyState } from "@/components/ui-kit";
 
@@ -21,6 +21,8 @@ const PREVIEW_JOBS = new Set([
   "Editor",
 ]);
 
+const WRITING_JOBS = new Set(["Writer", "Screenplay", "Story", "Teleplay"]);
+
 function initials(name: string): string {
   return name
     .split(/\s+/)
@@ -28,6 +30,14 @@ function initials(name: string): string {
     .join("")
     .slice(0, 2)
     .toUpperCase();
+}
+
+function profileUrl(personId: number): string {
+  return `https://www.themoviedb.org/person/${personId}`;
+}
+
+function localProfileUrl(personId: number): string {
+  return `/people/${personId}`;
 }
 
 function Profile({
@@ -56,12 +66,128 @@ function Profile({
   );
 }
 
-function PersonLink({ id, name }: { id: number; name: string }) {
+function ExternalPersonLink({
+  id,
+  name,
+  className,
+}: {
+  id: number;
+  name: string;
+  className?: string;
+}) {
   return (
-    <Link href={`/people/${id}`} className="inline-flex items-center gap-1 hover:text-accent">
+    <a
+      href={profileUrl(id)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-1 transition-colors hover:text-accent ${className ?? ""}`}
+      title={`Open ${name} on TMDB`}
+    >
       {name}
-      <ArrowUpRight className="size-2.5" />
+      <ArrowUpRight className="size-2.5 shrink-0" aria-hidden="true" />
+    </a>
+  );
+}
+
+function LocalPersonLink({ id, name }: { id: number; name: string }) {
+  return (
+    <Link
+      href={localProfileUrl(id)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open CineVerseX profile for ${name}`}
+      className="inline-flex shrink-0 items-center gap-1 rounded border border-line px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.08em] text-faint transition-colors hover:text-accent"
+    >
+      <UserRound className="size-2.5" aria-hidden="true" />
+      CVX
     </Link>
+  );
+}
+
+function MainCredits({ cast, crew }: { cast: ProviderCastMember[]; crew: ProviderCrewMember[] }) {
+  const director = crew.find((person) => person.job === "Director") ?? null;
+  const writers = useMemo(() => {
+    const seen = new Set<number>();
+    return crew
+      .filter((person) => WRITING_JOBS.has(person.job))
+      .filter((person) => {
+        if (seen.has(person.id)) return false;
+        seen.add(person.id);
+        return true;
+      })
+      .slice(0, 3);
+  }, [crew]);
+  const stars = cast.slice(0, 5);
+
+  if (!director && !writers.length && !stars.length) return null;
+
+  return (
+    <section>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="eyebrow">Main credits</p>
+          <p className="mt-1 text-[11px] text-faint">
+            Principal names and portraits from TMDB credits.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {director ? (
+          <article className="rounded-xl border border-line bg-panel p-3">
+            <p className="text-[9px] uppercase tracking-[0.14em] text-faint">Director</p>
+            <div className="mt-2.5 flex items-center gap-3">
+              <Profile name={director.name} url={director.profileUrl} size="size-11" />
+              <div className="min-w-0">
+                <p className="truncate text-[12px] font-medium">
+                  <ExternalPersonLink id={director.id} name={director.name} />
+                </p>
+                <p className="mt-0.5 text-[9.5px] text-faint">Directing</p>
+                <div className="mt-1"><LocalPersonLink id={director.id} name={director.name} /></div>
+              </div>
+            </div>
+          </article>
+        ) : null}
+
+        {writers.length ? (
+          <article className="rounded-xl border border-line bg-panel p-3">
+            <p className="text-[9px] uppercase tracking-[0.14em] text-faint">
+              Writer{writers.length === 1 ? "" : "s"}
+            </p>
+            <div className="mt-2 space-y-2">
+              {writers.map((writer) => (
+                <div key={writer.id} className="flex items-center gap-2.5">
+                  <Profile name={writer.name} url={writer.profileUrl} size="size-8" />
+                  <div className="min-w-0">
+                    <p className="truncate text-[11px] font-medium">
+                      <ExternalPersonLink id={writer.id} name={writer.name} />
+                    </p>
+                    <p className="text-[9px] text-faint">{writer.job}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+        ) : null}
+
+        {stars.length ? (
+          <article className="rounded-xl border border-line bg-panel p-3 sm:col-span-2 lg:col-span-1">
+            <p className="text-[9px] uppercase tracking-[0.14em] text-faint">Stars</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+              {stars.map((star) => (
+                <div key={star.id} className="min-w-[92px]">
+                  <Profile name={star.name} url={star.profileUrl} size="size-9" />
+                  <p className="mt-1.5 line-clamp-1 text-[10px] font-medium">
+                    <ExternalPersonLink id={star.id} name={star.name} />
+                  </p>
+                  <p className="line-clamp-1 text-[8.5px] text-faint">{star.character ?? "Cast"}</p>
+                </div>
+              ))}
+            </div>
+          </article>
+        ) : null}
+      </div>
+    </section>
   );
 }
 
@@ -91,14 +217,17 @@ function CrewGroups({ crew }: { crew: ProviderCrewMember[] }) {
                   {people.map((person) => (
                     <div key={`${person.id}-${person.job}`} className="flex items-center gap-2.5">
                       <Profile name={person.name} url={person.profileUrl} size="size-7" />
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="truncate text-[11px] font-medium">
-                          <PersonLink id={person.id} name={person.name} />
+                          <ExternalPersonLink id={person.id} name={person.name} />
                         </p>
                         {person.episodeCount ? (
-                          <p className="text-[9px] text-faint">{person.episodeCount} episodes</p>
+                          <p className="text-[9px] text-faint">
+                            {person.episodeCount} episode{person.episodeCount === 1 ? "" : "s"}
+                          </p>
                         ) : null}
                       </div>
+                      <LocalPersonLink id={person.id} name={person.name} />
                     </div>
                   ))}
                 </div>
@@ -153,6 +282,8 @@ export function CastCrewPanel({
 
   return (
     <div className="space-y-8">
+      <MainCredits cast={cast} crew={crew} />
+
       <section>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -169,22 +300,30 @@ export function CastCrewPanel({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {visibleCast.map((person) => (
-            <article
-              key={person.id}
-              className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3"
-            >
-              <Profile name={person.name} url={person.profileUrl} size="size-14" />
-              <div className="min-w-0">
-                <p className="truncate text-[11.5px] font-medium">
-                  <PersonLink id={person.id} name={person.name} />
-                </p>
-                <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-muted">
-                  {person.character ? `as ${person.character}` : "Role not listed"}
-                </p>
-                <p className="mt-1 text-[9px] text-faint">
-                  Billing {person.order + 1}
-                  {person.episodeCount ? ` · ${person.episodeCount} episodes` : ""}
-                </p>
+            <article key={person.id} className="relative rounded-xl border border-line bg-panel p-3 pr-14">
+              <a
+                href={profileUrl(person.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3"
+                aria-label={`Open ${person.name} on TMDB`}
+              >
+                <Profile name={person.name} url={person.profileUrl} size="size-14" />
+                <span className="min-w-0">
+                  <span className="block truncate text-[11.5px] font-medium transition-colors hover:text-accent">
+                    {person.name}
+                  </span>
+                  <span className="mt-0.5 line-clamp-2 block text-[10px] leading-snug text-muted">
+                    {person.character ? `as ${person.character}` : "Role not listed"}
+                  </span>
+                  <span className="mt-1 block text-[9px] text-faint">
+                    Billing {person.order + 1}
+                    {person.episodeCount ? ` · ${person.episodeCount} episodes` : ""}
+                  </span>
+                </span>
+              </a>
+              <div className="absolute right-2 top-2">
+                <LocalPersonLink id={person.id} name={person.name} />
               </div>
             </article>
           ))}

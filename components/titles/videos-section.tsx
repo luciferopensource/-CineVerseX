@@ -15,6 +15,7 @@ function youtubeThumbnail(video: ProviderVideo): string | null {
 
 export function VideosSection({ videos }: { videos: ProviderVideo[] }) {
   const [playing, setPlaying] = useState<ProviderVideo | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     if (!playing) return;
@@ -48,7 +49,7 @@ export function VideosSection({ videos }: { videos: ProviderVideo[] }) {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {videos.map((video) => {
+        {(showAll ? videos : videos.slice(0, 8)).map((video) => {
           const thumbnail = youtubeThumbnail(video);
           const embeddable = video.site.toLowerCase() === "youtube";
           return (
@@ -96,6 +97,18 @@ export function VideosSection({ videos }: { videos: ProviderVideo[] }) {
         })}
       </div>
 
+      {videos.length > 8 ? (
+        <div className="flex justify-center border-t border-line pt-4">
+          <button
+            type="button"
+            onClick={() => setShowAll((value) => !value)}
+            className="rounded-full border border-line px-3 py-1.5 text-[10px] font-medium text-muted transition-colors hover:text-accent"
+          >
+            {showAll ? "Show fewer videos" : `See all ${videos.length} videos`}
+          </button>
+        </div>
+      ) : null}
+
       {playing ? (
         <div
           className="fixed inset-0 z-[80] grid place-items-center bg-black/80 p-4 backdrop-blur-sm"
@@ -130,7 +143,7 @@ export function VideosSection({ videos }: { videos: ProviderVideo[] }) {
               <a
                 href={`https://www.youtube.com/watch?v=${playing.key}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:text-white"
               >
                 Player blocked? Open on YouTube

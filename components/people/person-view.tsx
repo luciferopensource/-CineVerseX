@@ -83,7 +83,7 @@ export function PersonView({ person }: { person: ProviderPersonDetail }) {
               <a
                 href={`https://www.themoviedb.org/person/${person.id}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[9.5px] text-faint hover:text-accent"
               >
                 TMDB profile <ArrowUpRight className="size-3" />
@@ -92,7 +92,7 @@ export function PersonView({ person }: { person: ProviderPersonDetail }) {
                 <a
                   href={`https://www.imdb.com/name/${person.imdbId}/`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[9.5px] text-faint hover:text-accent"
                 >
                   IMDb profile <ArrowUpRight className="size-3" />
@@ -147,6 +147,8 @@ export function PersonView({ person }: { person: ProviderPersonDetail }) {
                     <Link
                       key={`${credit.kind}-${credit.id}`}
                       href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group overflow-hidden rounded-xl border border-line bg-panel transition-colors hover:border-line-strong"
                     >
                       <span className="relative block aspect-[2/3] overflow-hidden bg-panel-2">

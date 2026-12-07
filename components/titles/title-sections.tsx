@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarDays, Clapperboard, Film, Tv } from "lucide-react";
+import { ArrowLeft, CalendarDays, Clapperboard, Film, Play, Tv } from "lucide-react";
 import { compactNumber, formatDate, languageLabel, plural } from "@/lib/format";
 import { memberById, titles } from "@/lib/fixtures";
 import type { ProviderCredits } from "@/lib/server/providers";
+import type { TitleExperience } from "@/lib/server/title-experience";
 import { CastCrewPanel } from "./cast-crew";
 import type { Title } from "@/lib/types";
 import { MediaGrid } from "@/components/media-grid";
@@ -30,9 +31,11 @@ export function BackLink({ kind }: { kind: "movie" | "series" }) {
 export function TitleHero({
   title,
   group,
+  experience,
 }: {
   title: Title;
   group: { avg: number; count: number };
+  experience?: TitleExperience;
 }) {
   const meta =
     title.kind === "movie"
@@ -77,7 +80,16 @@ export function TitleHero({
               {title.kind === "movie" ? "Film" : "TV series"}
             </span>
             <span className="text-[10.5px] text-faint">{meta}</span>
+            {title.releaseDate ? (
+              <span className="text-[10.5px] text-faint/80">{formatDate(title.releaseDate)}</span>
+            ) : null}
           </div>
+
+          {title.originalTitle ? (
+            <p className="mt-2 text-[10.5px] text-faint">
+              Original title: <span className="text-muted">{title.originalTitle}</span>
+            </p>
+          ) : null}
 
           <h1 className="display mt-3 max-w-[720px] text-[42px] leading-[0.9] text-balance md:text-[58px] lg:text-[66px]">
             {title.logoUrl ? (
@@ -104,7 +116,7 @@ export function TitleHero({
           </p>
 
           <div className="mt-5">
-            <TitleScoreboard title={title} group={group} />
+            <TitleScoreboard title={title} group={group} metascore={experience?.omdb?.metascore ?? null} />
           </div>
 
           <div className="mt-4">
@@ -124,6 +136,54 @@ export function TitleHero({
             </span>
           </div>
         </div>
+
+        {experience && (experience.videos.length || experience.gallery?.images.length) ? (
+          <aside className="hidden w-[210px] shrink-0 flex-col gap-2.5 lg:flex">
+            <p className="eyebrow">Trailer &amp; stills</p>
+            {experience.videos[0]?.site.toLowerCase() === "youtube" ? (
+              <a
+                href={`https://www.youtube.com/watch?v=${experience.videos[0].key}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block aspect-video overflow-hidden rounded-lg border border-line bg-panel-2"
+              >
+                <Image
+                  src={`https://i.ytimg.com/vi/${experience.videos[0].key}/hqdefault.jpg`}
+                  alt=""
+                  fill
+                  sizes="210px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <span className="absolute inset-0 bg-black/25" />
+                <span className="absolute left-1/2 top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/55 text-white">
+                  <Play className="ml-0.5 size-4 fill-current" />
+                </span>
+                <span className="absolute inset-x-2 bottom-2 line-clamp-2 text-[9px] font-medium leading-snug text-white">
+                  {experience.videos[0].name}
+                </span>
+              </a>
+            ) : null}
+            {experience.gallery?.images.length ? (
+              <div className="grid grid-cols-3 gap-1.5">
+                {experience.gallery.images.slice(0, 3).map((image) => (
+                  <a
+                    key={image.id}
+                    href={image.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative aspect-[2/3] overflow-hidden rounded border border-line bg-panel-2"
+                    aria-label={`Open ${image.type} image`}
+                  >
+                    <Image src={image.url} alt="" fill sizes="70px" className="object-cover" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
+            <p className="text-[9px] leading-relaxed text-faint">
+              {experience.videos.length} videos · {experience.gallery?.images.length ?? 0} gallery images
+            </p>
+          </aside>
+        ) : null}
       </div>
     </section>
   );
@@ -139,20 +199,32 @@ export function CastAndCrew({
   return <CastCrewPanel title={title} credits={credits ?? null} />;
 }
 
-export function TitleDetails({ title }: { title: Title }) {
+export function TitleDetails({ title, experience }: { title: Title; experience?: TitleExperience }) {
   const episodeCount = title.seasons?.reduce((sum, season) => sum + season.episodes.length, 0) ?? 0;
+  const tmdb = experience?.tmdb;
   const rows: [string, string][] = [
     ["Original title", title.originalTitle ?? title.title],
     ["Release", title.releaseDate ? formatDate(title.releaseDate) : `${title.year}`],
     ["Certification", title.certification || "NR"],
     ["Original language", languageLabel(title.originalLanguage || title.language)],
+    ["Spoken languages", tmdb?.spokenLanguages.join(", ") || "N/A"],
     ["Country", title.country],
+    ["Production countries", tmdb?.productionCountries.join(", ") || "N/A"],
     ["Production companies", title.productionCompanies?.join(", ") || "N/A"],
+    ["Status", tmdb?.status ?? "N/A"],
+    ["Type", title.kind === "movie" ? "Movie" : "TV series"],
     title.kind === "movie" ? ["Runtime", `${title.runtime ?? "—"} min`] : ["Episodes", `${episodeCount}`],
     title.kind === "movie"
       ? ["Director", title.director ?? "N/A"]
       : ["Created by", title.creators?.join(", ") || "N/A"],
     ["Writers", title.writers?.join(", ") || "N/A"],
+    ...(title.kind === "series"
+      ? ([
+          ["First air date", tmdb?.firstAirDate ? formatDate(tmdb.firstAirDate) : "N/A"],
+          ["Last air date", tmdb?.lastAirDate ? formatDate(tmdb.lastAirDate) : "N/A"],
+          ["Networks", tmdb?.networks.join(", ") || "N/A"],
+        ] as [string, string][])
+      : []),
     ["IMDb votes", title.imdbVotes ? compactNumber(title.imdbVotes) : "N/A"],
     ["TMDB votes", compactNumber(title.tmdbVoteCount ?? title.tmdbVotes)],
     ["TMDB popularity", title.popularity ? title.popularity.toFixed(1) : "N/A"],
@@ -172,6 +244,38 @@ export function TitleDetails({ title }: { title: Title }) {
         </div>
       ))}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-4 py-3">
+        {title.imdbId ? (
+          <a
+            href={`https://www.imdb.com/title/${title.imdbId}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[9.5px] text-faint hover:text-accent"
+          >
+            IMDb {title.imdbId}
+          </a>
+        ) : null}
+        {title.tmdbId ? (
+          <a
+            href={`https://www.themoviedb.org/${title.kind === "movie" ? "movie" : "tv"}/${title.tmdbId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[9.5px] text-faint hover:text-accent"
+          >
+            TMDB #{title.tmdbId}
+          </a>
+        ) : null}
+        {title.tvdbId ? (
+          <a
+            href={`https://thetvdb.com/dereferrer/series/${title.tvdbId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[9.5px] text-faint hover:text-accent"
+          >
+            TVDB #{title.tvdbId}
+          </a>
+        ) : null}
+      </div>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-4 py-3">
         {[
           ["IMDb", imdbTitleUrl(title.imdbId)],
           ["TMDB", tmdbTitleUrl(title)],
@@ -183,7 +287,7 @@ export function TitleDetails({ title }: { title: Title }) {
               key={label}
               href={href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[9.5px] font-medium text-faint transition-colors hover:text-accent"
             >
               {label}
@@ -222,7 +326,7 @@ export function SimilarTitles({ title }: { title: Title }) {
         href={title.kind === "movie" ? "/movies" : "/series"}
         linkLabel="Open the shelf"
       />
-      <MediaGrid items={similar} density={4} />
+      <MediaGrid items={similar} density={4} newTab />
     </section>
   );
 }

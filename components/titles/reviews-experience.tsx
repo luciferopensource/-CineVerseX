@@ -7,6 +7,7 @@ import type { ProviderPublicReviewsPage } from "@/lib/server/providers";
 import { useDemo } from "@/components/demo-provider";
 import { SakugaTabs } from "@/components/sakuga/controls";
 import { FriendsReviews } from "./friends-reviews";
+import { ProviderTabs } from "./provider-tabs";
 import { PublicReviews } from "./public-reviews";
 
 export function ReviewsExperience({
@@ -23,6 +24,10 @@ export function ReviewsExperience({
 
   return (
     <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+        <span className="eyebrow">User reviews</span>
+        <ProviderTabs title={title} reviews />
+      </div>
       <SakugaTabs
         label="Review source"
         selected={tab}
@@ -43,7 +48,9 @@ export function ReviewsExperience({
 
       <p className="text-[9.5px] leading-relaxed text-faint">
         Public reviews are TMDB Community Reviews. Friends&apos; reviews are written by CineVerseX
-        members and never merged into the public list or rating average.
+        members and never merged into the public list or rating average. The IMDb Reviews and TMDB
+        Reviews tabs above open the real provider pages in a new tab; no IMDb review feed is copied
+        into CineVerseX.
       </p>
     </div>
   );

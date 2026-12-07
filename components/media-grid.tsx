@@ -17,18 +17,20 @@ export function MediaGrid({
   className,
   density,
   showStatus = true,
+  newTab = false,
 }: {
   items: Title[];
   className?: string;
   density?: number;
   showStatus?: boolean;
+  newTab?: boolean;
 }) {
   const { state } = useDemo();
   const columns = density ?? state.settings.density ?? 5;
   return (
     <div className={cn("grid gap-x-4 gap-y-7 sm:gap-x-5", densityClasses[columns] ?? densityClasses[5], className)}>
       {items.map((title) => (
-        <MediaCard key={title.id} title={title} showStatus={showStatus} />
+        <MediaCard key={title.id} title={title} showStatus={showStatus} newTab={newTab} />
       ))}
     </div>
   );

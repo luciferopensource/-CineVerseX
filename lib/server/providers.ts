@@ -55,6 +55,37 @@ export interface ProviderGallery {
   counts: { posters: number; backdrops: number; logos: number };
 }
 
+export interface ProviderCertification {
+  region: string;
+  certification: string;
+  releaseDate: string | null;
+  type: string | null;
+  note: string | null;
+  source: "TMDB";
+}
+
+export interface ProviderCompany {
+  id: number;
+  name: string;
+  logoUrl: string | null;
+  originCountry: string | null;
+}
+
+export interface ProviderRelatedTitle {
+  tmdbId: number;
+  kind: MetadataKind;
+  title: string;
+  year: string | null;
+  posterUrl: string | null;
+  rating: number;
+  source: "TMDB Recommendations" | "TMDB Similar";
+}
+
+export interface ProviderKeyword {
+  id: number;
+  name: string;
+}
+
 export interface ProviderPublicReview {
   id: string;
   author: string;

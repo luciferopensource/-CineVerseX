@@ -32,11 +32,21 @@ private-group backend without changing the UI components.
 - Title detail pages load cast and crew (movie credits or TV aggregate
   credits), TMDB public reviews, videos and image galleries. Person pages at
   `/people/[id]` load TMDB biography and combined credits.
+- Detail extras also include OMDb `Metascore`, `Awards` and `BoxOffice` values,
+  TMDB budget/revenue, regional certifications, recommendations, keywords and
+  network/status data for series. Missing values are shown as unavailable, not
+  fabricated.
 - Friends' reviews and TMDB public reviews are rendered as independent lists,
   with independent counts and source labels. Public reviews are paginated;
   friends' reviews remain in the local demo store.
+- Parents Guide regional certificates come from TMDB. The CineVerseX community
+  content guide, contributions and recently viewed titles are browser-local
+  demo features and are explicitly separated from provider data.
 - Every provider request is server-side and individually cached. A credits,
   video, gallery or reviews failure degrades only that section.
+- External IMDb and TMDB tabs are server-side URL builders, not iframes or
+  scraped content. They open official provider pages in a new tab and are
+  shown in both the title-section header and the User Reviews header.
 
 ## What is not real yet
 
@@ -51,9 +61,15 @@ private-group backend without changing the UI components.
   licensed and is neither scraped nor fabricated.
 - TVDB people/character credits are not merged into the cast list. TMDB is the
   primary credits source; TVDB supplies series artwork and episode records.
-  Season-level guest credits are not displayed because the aggregate provider
-  payload does not label them reliably.
-- Member trivia notes are browser-local and explicitly labelled unverified.
+  Season-level guest credits and episode ratings are not displayed because the
+  configured aggregate payload does not label them reliably.
+- Member trivia notes, community content-guide notes, contribution suggestions
+  and recently viewed history are browser-local and explicitly labelled
+  unverified/demo. They never overwrite provider metadata.
+- Critic review articles, IMDb public reviews, IMDb Parents Guide, IMDb
+  Trivia/Goofs/Quotes, IMDb Meters and Box Office Mojo datasets are separately
+  licensed and are not connected. The UI links out to legitimate provider pages
+  where a valid ID exists.
 
 ## Metadata sync and caching
 

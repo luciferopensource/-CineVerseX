@@ -70,7 +70,7 @@ function PublicReviewCard({ review }: { review: ProviderPublicReview }) {
           <a
             href={review.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-[10px] text-faint transition-colors hover:text-accent"
           >
             Original on TMDB

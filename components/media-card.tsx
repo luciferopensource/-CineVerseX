@@ -32,11 +32,13 @@ export function MediaCard({
   className,
   showStatus = true,
   action,
+  newTab = false,
 }: {
   title: Title;
   className?: string;
   showStatus?: boolean;
   action?: ReactNode;
+  newTab?: boolean;
 }) {
   const { state, currentMemberId } = useDemo();
   const personal = memberTitleState(state, currentMemberId, title.id);
@@ -51,7 +53,13 @@ export function MediaCard({
   return (
     <article className={cn("media-card group min-w-0", className)}>
       <div className="relative overflow-hidden rounded-[13px] border border-line bg-panel">
-        <Link href={href} className="block aspect-[2/3] overflow-hidden" aria-label={`${title.title} details`}>
+        <Link
+          href={href}
+          target={newTab ? "_blank" : undefined}
+          rel={newTab ? "noopener noreferrer" : undefined}
+          className="block aspect-[2/3] overflow-hidden"
+          aria-label={`${title.title} details`}
+        >
           {state.settings.artwork ? <PosterArt title={title} /> : <PlainPoster title={title} />}
         </Link>
 
@@ -79,7 +87,11 @@ export function MediaCard({
       </div>
 
       <div className="mt-2.5 px-0.5">
-        <Link href={href}>
+        <Link
+          href={href}
+          target={newTab ? "_blank" : undefined}
+          rel={newTab ? "noopener noreferrer" : undefined}
+        >
           <h3 className="truncate text-[12.5px] font-medium tracking-[-0.01em] transition-colors group-hover:text-accent">
             {title.title}
           </h3>

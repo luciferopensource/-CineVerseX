@@ -117,22 +117,43 @@ Movie and series detail pages are built from live provider data with a
 - **Header ratings** keep IMDb (OMDb), TMDB and CineVerseX separate. Vote
   counts are provider votes, never written-review totals. TMDB popularity is
   labelled as TMDB popularity; no IMDb rank is invented.
+- **Hero** carries the original title, full release date, title logo, provider
+  ratings and a desktop trailer/stills preview. A missing logo falls back to
+  typography rather than a generated official logo.
 - **Cast & Crew** uses TMDB movie credits or TV aggregate credits, with
-  profile photographs, character names, billing order, episode counts and a
-  full group-by-department crew view. Cast and crew names link to
-  `/people/[id]`, which loads TMDB biography, dates, place of birth, external
-  IDs and combined credits.
+  profile photographs, character names, billing order, episode counts, a
+  principal-credits block and a group-by-department crew view. Person names
+  open the TMDB profile in a new tab; a separate `CVX` control opens the local
+  biography page.
+- **Person pages** at `/people/[id]` load TMDB biography, dates, place of
+  birth, external IDs and combined credits.
+- **External provider tabs** sit beside the title section strip and inside User
+  Reviews. They open the official IMDb title/reviews page and TMDB
+  title/reviews page in a new tab; they are links, not local tab state.
 - **Reviews** are two independent sources. Friends' reviews come from the
   private demo store with owner-only edit/delete, spoiler hiding and helpful
   reactions. Public reviews come from TMDB and are labelled
-  `TMDB Community Review`, with pagination, source links and an empty state.
-  IMDb public reviews are not scraped or fabricated.
-- **Videos** loads TMDB trailers, teasers, clips and featurettes. YouTube
-  embeds open in a dialog with an explicit "open on YouTube" fallback.
+  `TMDB Community Review`, with pagination, source links, an IMDb destination
+  link and an empty state. IMDb public reviews are not scraped or fabricated.
+- **Awards, critic score and box office** use the actual OMDb `Awards`,
+  `Metascore` and `BoxOffice` fields plus TMDB `budget` and `revenue`. These are
+  kept separate and labelled; no domestic/worldwide meaning is invented. TV
+  pages replace theatrical box office with network, status and air-date data.
+- **Parents Guide** shows the actual TMDB regional certification list with an
+  India-default selector. It never applies a universal conversion. A separately
+  labelled CineVerseX community guide stores member severity notes locally;
+  IMDb Parents Guide data is not scraped.
+- **Videos** loads TMDB trailers, teasers, clips and featurettes with a
+  See All control and a YouTube modal.
 - **Photos** shows real TMDB posters, backdrops and logos with type filters,
-  actual provider counts and a keyboard-accessible lightbox.
-- **Trivia & FAQ** contains no invented facts. It explains the data policy and
-  lets members add clearly labelled, browser-local unverified notes.
+  actual provider counts, language/dimension labels and a keyboard-accessible
+  lightbox.
+- **Extras** cover Did You Know (with honest empty states for unlicensed
+  trivia/goofs/quotes/connections), sourced FAQ answers, technical specs,
+  contribution review and recently viewed titles.
+- **Ratings and external profiles** link out with
+  `target="_blank" rel="noopener noreferrer"`; local watch/rating/review/tab
+  controls remain same-page actions.
 - Provider payloads are fetched server-side and cached in memory; a failed
   credits, video, image or review request does not take down the detail page.
 - TMDB's required attribution notice is in the global footer; TVDB and OMDb are
