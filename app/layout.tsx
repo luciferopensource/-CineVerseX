@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Bebas_Neue, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import { DemoProvider } from "@/components/demo-provider";
 import { SakugaScripts } from "@/components/sakuga/scripts";
 import { ToastProvider } from "@/components/sakuga/toast";
 
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s · CineVerseX",
   },
   description:
-    "A private film and television library for Lucifer, Arpan and Kingsuk. Track what you watch, rate what you love, and settle movie night with a vote.",
+    "A private film and television library for your group. Track what you watch, rate what you love, and settle movie night with a vote.",
   applicationName: "CineVerseX",
   keywords: ["movie tracker", "TV tracker", "private film club", "watchlist"],
 };
@@ -53,9 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} ${instrumentSerif.variable} h-full`}
     >
       <body className="min-h-full">
-        <DemoProvider>
-          <ToastProvider>{children}</ToastProvider>
-        </DemoProvider>
+        <ToastProvider>{children}</ToastProvider>
         <SakugaScripts />
       </body>
     </html>

@@ -87,7 +87,7 @@ export function CollectionsView() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="eyebrow">New collection</p>
-              <p className="mt-1 text-[11px] text-faint">Shared with Lucifer, Arpan and Kingsuk.</p>
+              <p className="mt-1 text-[11px] text-faint">Shared with the group.</p>
             </div>
             <button
               type="button"
@@ -247,7 +247,7 @@ export function CollectionsView() {
       </div>
 
       <p className="mt-4 text-[10px] text-faint">
-        Collections you create in this preview live in this browser only.
+        Collections are stored in Cloudflare D1 and shared with the group.
       </p>
     </div>
   );

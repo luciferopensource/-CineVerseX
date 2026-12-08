@@ -155,7 +155,7 @@ export function EpisodeTracker({ title }: { title: Title }) {
       </div>
 
       <p className="mt-3 text-[9.5px] leading-relaxed text-faint">
-        Episode progress is individual. Your ticks only change your own count, not Arpan&apos;s or Kingsuk&apos;s.
+        Episode progress is individual. Your ticks only change your own count, not another member&apos;s.
       </p>
     </div>
   );

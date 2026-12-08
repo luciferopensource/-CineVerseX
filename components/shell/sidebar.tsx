@@ -100,7 +100,7 @@ export function Sidebar() {
           <Settings className="size-3.5 text-faint" />
         </Link>
         <p className="mt-2 px-2 pb-1 text-[9px] leading-relaxed text-faint/80">
-          Preview build · stored only in this browser
+          Private group · synced to Cloudflare D1
         </p>
       </div>
     </aside>

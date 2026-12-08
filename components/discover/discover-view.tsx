@@ -41,10 +41,10 @@ export function DiscoverView() {
   const affinity = genreAffinity(state, currentMemberId).slice(0, 2).map((entry) => entry.genre);
   const knownTmdbIds = useMemo(
     () =>
-      [...titles, ...Object.values(state.importedTitles ?? {})]
+      titles
         .map((title) => title.tmdbId)
         .filter((id): id is number => typeof id === "number"),
-    [state.importedTitles],
+    [],
   );
 
   const results = useMemo(() => {

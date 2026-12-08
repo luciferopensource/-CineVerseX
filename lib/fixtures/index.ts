@@ -1,95 +1,85 @@
-import type { GeneratedMetadata, Title } from "@/lib/types";
-import { members, memberById, currentMemberId } from "./members";
-import { movies } from "./movies";
-import { series } from "./series";
-import metadata from "./metadata.generated.json";
-
-export { members, memberById, currentMemberId };
-
-const generated = metadata as GeneratedMetadata;
+import type { Member, Title } from "@/lib/types";
 
 /**
- * Overlay the last provider sync onto the hand-written fixture. The fixture
- * still owns the group fields (who added it, when, the editorial motif); every
- * provider-owned field comes from the generated record. Missing provider
- * ratings become 0, which the UI renders as N/A rather than inventing a score.
+ * Runtime catalogue bridge.
+ *
+ * The production catalogue comes from D1 through <DemoProvider>. These mutable
+ * arrays exist only so existing client components can keep their imports while
+ * the provider hydrates and refreshes the server snapshot. No title, member or
+ * review is seeded here.
  */
-function enrich(base: Title): Title {
-  const record = generated.titles[base.id];
-  if (!record) {
-    return {
-      ...base,
-      imdb: 0,
-      imdbVotes: "",
-      tmdb: 0,
-      tmdbVotes: "",
-      posterUrl: null,
-      backdropUrl: null,
-      logoUrl: null,
-      metadataSource: "fixture",
-    };
-  }
 
-  return {
-    ...base,
-    title: record.title ?? base.title,
-    originalTitle: record.originalTitle ?? base.originalTitle,
-    year: record.year ?? base.year,
-    endYear: record.endYear ?? base.endYear,
-    runtime: record.runtime ?? base.runtime,
-    certification: record.certification ?? base.certification,
-    genres: record.genres?.length ? record.genres : base.genres,
-    language: record.language || base.language,
-    country: record.country || base.country,
-    director: record.director ?? base.director,
-    creators: record.creators?.length ? record.creators : base.creators,
-    cast: record.cast?.length ? record.cast : base.cast,
-    tagline: record.tagline || base.tagline,
-    overview: record.overview || base.overview,
-    imdb: record.imdb ?? 0,
-    imdbVotes: record.imdbVotes ?? "",
-    tmdb: record.tmdb ?? 0,
-    tmdbVotes: record.tmdbVotes ?? "",
-    seasons: record.seasons !== undefined ? record.seasons : base.seasons,
-    posterUrl: record.posterUrl ?? null,
-    backdropUrl: record.backdropUrl ?? null,
-    logoUrl: record.logoUrl ?? null,
-    tmdbId: record.tmdbId ?? null,
-    tvdbId: record.tvdbId ?? null,
-    imdbId: record.imdbId ?? null,
-    releaseDate: record.releaseDate ?? null,
-    popularity: record.popularity ?? 0,
-    tmdbVoteCount: record.tmdbVoteCount ?? 0,
-    originalLanguage: record.originalLanguage ?? base.originalLanguage,
-    productionCompanies: record.productionCompanies ?? base.productionCompanies,
-    writers: record.writers ?? base.writers,
-    homepage: record.homepage ?? null,
-    metadataSource: record.metadataSource ?? "tmdb",
-    metadataUpdatedAt: record.metadataUpdatedAt ?? generated.generatedAt,
-  };
+export const members: Member[] = [];
+export let currentMemberId = "";
+
+const fallbackMember: Member = {
+  id: "",
+  name: "Member",
+  handle: "member",
+  role: "member",
+  joinedAt: new Date(0).toISOString(),
+  bio: "",
+  avatar: {
+    motif: "halo",
+    bg: "#201421",
+    fg: "#f4e7ef",
+    accent: "#ff5fa8",
+    align: "center",
+  },
+  favouriteGenres: [],
+};
+
+const memberMap: Record<string, Member> = {};
+
+export const memberById = new Proxy(memberMap, {
+  get(target, property) {
+    if (typeof property === "string") return target[property] ?? fallbackMember;
+    return Reflect.get(target, property);
+  },
+}) as Record<string, Member>;
+
+export const titles: Title[] = [];
+export const moviesOnly: Title[] = [];
+export const seriesOnly: Title[] = [];
+export const titleById: Record<string, Title> = {};
+export let allGenres: string[] = [];
+
+export function syncRuntimeCatalog(input: {
+  members: Member[];
+  titles: Title[];
+  currentMemberId: string;
+}) {
+  members.splice(0, members.length, ...input.members);
+  for (const key of Object.keys(memberMap)) delete memberMap[key];
+  for (const member of input.members) memberMap[member.id] = member;
+  currentMemberId = input.currentMemberId;
+
+  titles.splice(0, titles.length, ...input.titles);
+  moviesOnly.splice(
+    0,
+    moviesOnly.length,
+    ...input.titles.filter((title) => title.kind === "movie"),
+  );
+  seriesOnly.splice(
+    0,
+    seriesOnly.length,
+    ...input.titles.filter((title) => title.kind === "series"),
+  );
+  for (const key of Object.keys(titleById)) delete titleById[key];
+  for (const title of input.titles) titleById[title.id] = title;
+  allGenres = Array.from(new Set(input.titles.flatMap((title) => title.genres))).sort();
 }
-
-export const moviesOnly = movies.map(enrich);
-export const seriesOnly = series.map(enrich);
-export const titles: Title[] = [...moviesOnly, ...seriesOnly];
-
-export const titleById = Object.fromEntries(titles.map((t) => [t.id, t])) as Record<
-  string,
-  Title
->;
 
 export function findTitle(id: string): Title | undefined {
   return titleById[id];
 }
 
 export function titlesByIds(ids: string[]): Title[] {
-  return ids.map((id) => titleById[id]).filter((t): t is Title => Boolean(t));
+  return ids.map((id) => titleById[id]).filter((title): title is Title => Boolean(title));
 }
 
-export const allGenres = Array.from(new Set(titles.flatMap((t) => t.genres))).sort();
-
 export function totalEpisodes(title: Title): number {
-  return title.seasons?.reduce((sum, s) => sum + s.episodes.length, 0) ?? 0;
+  return title.seasons?.reduce((sum, season) => sum + season.episodes.length, 0) ?? 0;
 }
 
 export function episodeKey(season: number, episode: number): string {
@@ -98,15 +88,11 @@ export function episodeKey(season: number, episode: number): string {
 
 export function totalRuntime(title: Title): number {
   if (title.kind === "movie") return title.runtime ?? 0;
-  return title.seasons?.reduce(
-    (sum, s) => sum + s.episodes.reduce((inner, e) => inner + e.runtime, 0),
-    0,
-  ) ?? 0;
+  return (
+    title.seasons?.reduce(
+      (sum, season) =>
+        sum + season.episodes.reduce((inner, episode) => inner + episode.runtime, 0),
+      0,
+    ) ?? 0
+  );
 }
-
-export const inviteCodes = [
-  { code: "CINE-2026-LUCIFER", note: "Owner master invite", uses: 1, maxUses: 5, active: true },
-  { code: "CINE-2026-ARPAN", note: "Issued to Arpan", uses: 1, maxUses: 1, active: false },
-  { code: "CINE-2026-KINGSUK", note: "Issued to Kingsuk", uses: 1, maxUses: 1, active: false },
-  { code: "CINE-2026-FRIEND", note: "Open friend invite", uses: 0, maxUses: 1, active: true },
-];

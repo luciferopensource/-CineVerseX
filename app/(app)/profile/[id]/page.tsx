@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { memberById, members } from "@/lib/fixtures";
-import type { MemberId } from "@/lib/types";
+import { headers } from "next/headers";
+import { notFound, redirect } from "next/navigation";
+import { getMemberFromSession } from "@/lib/server/access";
+import { loadGroupMembers } from "@/lib/server/state";
 import { ProfileView } from "@/components/profile/profile-view";
 
-export function generateStaticParams() {
-  return members.map((member) => ({ id: member.id }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -14,7 +13,10 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const member = memberById[id as MemberId];
+  const current = await getMemberFromSession(await headers());
+  if (!current) return { title: "Profile" };
+  const members = await loadGroupMembers(current.groupId);
+  const member = members.find((entry) => entry.id === id);
   return {
     title: member ? `${member.name}'s profile` : "Profile",
     description: member?.bio,
@@ -23,7 +25,10 @@ export async function generateMetadata({
 
 export default async function MemberProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const member = memberById[id as MemberId];
+  const current = await getMemberFromSession(await headers());
+  if (!current) redirect("/login");
+  const members = await loadGroupMembers(current.groupId);
+  const member = members.find((entry) => entry.id === id);
   if (!member) notFound();
   return <ProfileView memberId={member.id} />;
 }

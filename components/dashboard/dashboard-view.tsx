@@ -23,7 +23,6 @@ import {
   groupTopRated,
   memberStats,
   memberTitleState,
-  tasteMatch,
 } from "@/lib/selectors";
 import type { ActivityEvent, Title } from "@/lib/types";
 import { useDemo } from "@/components/demo-provider";
@@ -35,9 +34,11 @@ import {
   EmptyState,
   MemberAvatar,
   Meter,
+  PageHeader,
   RatingTriplet,
   SectionHeader,
   SourceLegend,
+  StatCard,
 } from "@/components/ui-kit";
 import { MediaGrid } from "@/components/media-grid";
 
@@ -120,10 +121,11 @@ function ContinueCard({
 }
 
 export function DashboardView() {
-  const { state, currentMemberId } = useDemo();
+  const { state, currentMemberId, hydrated, members } = useDemo();
   const member = memberById[currentMemberId];
+  const groupMembers = members.length ? members : [member];
   const personal = memberStats(state, currentMemberId);
-  const groupAll = groupStats(state);
+  const groupAll = groupStats(state, members);
   const watching = continueWatching(state, currentMemberId).slice(0, 3);
   const poll = state.polls[0];
   const fresh = [...titles]
@@ -138,19 +140,87 @@ export function DashboardView() {
       ? `/movies/${top.title.id}`
       : `/series/${top.title.id}`
     : "#";
-  const matchWithArpan = tasteMatch(state, currentMemberId, "arpan");
-  const matchWithKingsuk = tasteMatch(state, currentMemberId, "kingsuk");
-  const averageMatch = Math.round((matchWithArpan + matchWithKingsuk) / 2);
   const pollOpen = poll ? new Date(poll.closesAt).getTime() > demoNow.getTime() : false;
+  const today = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date());
+
+  if (!hydrated) {
+    return (
+      <div className="space-y-4">
+        <div className="h-24 animate-pulse rounded-2xl border border-line bg-panel" />
+        <div className="grid gap-4 md:grid-cols-3">
+          {Array.from({ length: 3 }, (_, index) => (
+            <div key={index} className="h-36 animate-pulse rounded-2xl border border-line bg-panel" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (titles.length === 0) {
+    return (
+      <div>
+        <PageHeader
+          eyebrow="Dashboard"
+          title={
+            <>
+              The shelf is <span className="editorial text-accent">waiting.</span>
+            </>
+          }
+          description={`Welcome, ${member.name}. Nothing has been added to the shared library yet. Add the first film or series and the group can start rating, reviewing and arguing.`}
+        />
+        <div className="mt-7 grid gap-4 lg:grid-cols-2">
+          <Link
+            href="/discover?kind=movie"
+            className="card flex min-h-[180px] flex-col justify-between p-6 transition-colors hover:border-line-strong"
+          >
+            <div>
+              <p className="eyebrow">First film</p>
+              <h2 className="mt-3 text-[24px] font-medium tracking-[-0.04em]">Add a movie</h2>
+              <p className="mt-2 max-w-sm text-[11.5px] leading-relaxed text-muted">
+                Search TMDB, choose the exact release and add it to the shared library.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-medium text-accent">
+              <Plus className="size-3.5" /> Search films
+            </span>
+          </Link>
+          <Link
+            href="/discover?kind=series"
+            className="card flex min-h-[180px] flex-col justify-between p-6 transition-colors hover:border-line-strong"
+          >
+            <div>
+              <p className="eyebrow">First series</p>
+              <h2 className="mt-3 text-[24px] font-medium tracking-[-0.04em]">Add a series</h2>
+              <p className="mt-2 max-w-sm text-[11.5px] leading-relaxed text-muted">
+                Bring in a show and every member can track their own seasons and episodes.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-medium text-accent">
+              <Plus className="size-3.5" /> Search series
+            </span>
+          </Link>
+        </div>
+        <div className="mt-7 grid gap-3 sm:grid-cols-3">
+          <StatCard label="Films" value={0} />
+          <StatCard label="Series" value={0} />
+          <StatCard label="Reviews" value={0} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow">
-            Saturday, 5 December
+            {today}
             <span className="hidden sm:inline">
-              {" "}· {pollOpen ? "movie night poll is open" : "the week in review"}
+              {" "}· {pollOpen ? "movie night poll is open" : "the library in motion"}
             </span>
           </p>
           <h1 className="mt-3 text-[34px] font-semibold leading-[1.02] tracking-[-0.05em] md:text-[48px]">
@@ -158,8 +228,8 @@ export function DashboardView() {
           </h1>
           <p className="mt-2 max-w-xl text-[12.5px] leading-relaxed text-muted">
             {watching.length
-              ? `${watching.length} series are mid-season, ${groupAll.titles} titles sit in the shared library, and nobody has agreed on Friday yet.`
-              : "The library is quiet. Add something worth arguing about."}
+              ? `${watching.length} series are mid-season and ${groupAll.titles} titles sit in the shared library.`
+              : `${groupAll.titles} titles sit in the shared library. Add something worth arguing about.`}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -189,11 +259,12 @@ export function DashboardView() {
           <div className="relative max-w-[560px]">
             <p className="eyebrow">This week in the verse</p>
             <h2 className="mt-4 text-[26px] font-semibold leading-[1.06] tracking-[-0.045em] text-balance md:text-[32px]">
-              The canon is holding. <span className="text-muted">Barely.</span>
+              The canon is <span className="text-muted">taking shape.</span>
             </h2>
             <p className="mt-3 max-w-[470px] text-[12.5px] leading-relaxed text-muted">
-              Three finishes and one very long discussion about the ending of Dark. The
-              watchlist is growing faster than the watched pile, which is tradition now.
+              {groupAll.titles === 1
+                ? "One title is on the shared shelf. Rate it, review it, and let the group find its next obsession."
+                : `${plural(groupAll.titles, "title")} on the shared shelf and ${plural(groupAll.reviews, "member review")} on record. The next argument is one recommendation away.`}
             </p>
             <div className="mt-7 grid max-w-[440px] grid-cols-3 gap-4 border-t border-line pt-5">
               <div>
@@ -212,7 +283,7 @@ export function DashboardView() {
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] text-faint">
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-success" />
-                All three members active
+                {groupMembers.length} {groupMembers.length === 1 ? "member" : "members"} active
               </span>
               <span>{plural(groupAll.reviews, "review")} on record</span>
               <span>{minutesLabel(personal.minutes)} of screen time</span>
@@ -244,7 +315,7 @@ export function DashboardView() {
                 </p>
                 <RatingTriplet imdb={top.title.imdb} tmdb={top.title.tmdb} cvx={top.avg} count={top.count} className="mt-3" />
                 <p className="mt-3 text-[10.5px] leading-relaxed text-muted">
-                  {top.count} member{top.count === 1 ? "" : "s"} rated it · the group reaches for this one when someone asks for a safe bet.
+                  {top.count} member{top.count === 1 ? "" : "s"} rated it. The group score is calculated only from member ratings.
                 </p>
                 <Link
                   href={topHref}
@@ -290,7 +361,7 @@ export function DashboardView() {
         <div className="card p-5 md:p-6">
           <SectionHeader
             title="Group activity"
-            description="Everything the three of you have been up to."
+            description="Everything the group has been watching and arguing about."
             href="/friends"
             linkLabel="The group"
           />
@@ -341,7 +412,7 @@ export function DashboardView() {
               <h2 className="text-[13px] font-medium tracking-[-0.02em]">The group</h2>
               <span className="chip">
                 <span className="pill-dot" />
-                {averageMatch}% taste match
+                {groupMembers.length} {groupMembers.length === 1 ? "member" : "members"}
               </span>
             </div>
             <div className="mt-4">
@@ -364,7 +435,7 @@ export function DashboardView() {
       <div className="mt-8 flex flex-col gap-3 border-t border-line pt-5 md:flex-row md:items-center md:justify-between">
         <SourceLegend />
         <p className="text-[10px] text-faint">
-          Group numbers update as the demo library changes · {formatDate("2026-12-05")}
+          Group numbers update from Cloudflare D1 · {formatDate(new Date().toISOString())}
         </p>
       </div>
     </div>

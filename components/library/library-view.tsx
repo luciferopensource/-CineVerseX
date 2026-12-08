@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ListFilter, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { moviesOnly, seriesOnly } from "@/lib/fixtures";
 import type { MediaKind, Title } from "@/lib/types";
 import { useDemo } from "@/components/demo-provider";
 import { FilterPanel } from "@/components/library/filter-panel";
@@ -25,9 +24,7 @@ const sorts: { value: SortKey; label: string }[] = [
 export function LibraryView({ kind }: { kind: MediaKind }) {
   const { state } = useDemo();
   const base = useMemo(() => {
-    const seeded = kind === "movie" ? moviesOnly : seriesOnly;
-    const imported = Object.values(state.importedTitles ?? {}).filter((title) => title.kind === kind);
-    return [...seeded, ...imported];
+    return Object.values(state.importedTitles).filter((title) => title.kind === kind);
   }, [kind, state.importedTitles]);
   const genres = useMemo(
     () => Array.from(new Set(base.flatMap((title) => title.genres))).sort(),
@@ -190,7 +187,22 @@ export function LibraryView({ kind }: { kind: MediaKind }) {
             </label>
           </div>
 
-          {filtered.length === 0 ? (
+          {base.length === 0 ? (
+            <EmptyState
+              icon={<SlidersHorizontal className="size-4" />}
+              title={kind === "movie" ? "No movies added yet" : "No series added yet"}
+              description={
+                kind === "movie"
+                  ? "Search TMDB and add the first film. It becomes visible to every member of the group."
+                  : "Search TMDB and add the first series. Episodes and progress are tracked per member."
+              }
+              action={
+                <Link href="/discover" className="text-[11.5px] font-medium text-accent">
+                  {kind === "movie" ? "Add your first movie" : "Add your first series"}
+                </Link>
+              }
+            />
+          ) : filtered.length === 0 ? (
             <EmptyState
               icon={<SlidersHorizontal className="size-4" />}
               title="Nothing matches those filters"

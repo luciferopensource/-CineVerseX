@@ -199,7 +199,7 @@ export function RecommendationsView() {
                 description={
                   tab === "received"
                     ? "When a friend sends a title your way, it will be waiting here."
-                    : "Use the form to send something specific to Arpan or Kingsuk."
+                    : "Use the form to send something specific to a friend."
                 }
               />
             )}

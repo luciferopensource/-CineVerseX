@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChartColumn, Clock, Film, Star, Tv } from "lucide-react";
 import { formatDate, hoursLabel, plural, ratingLabel } from "@/lib/format";
-import { memberById, members, titleById } from "@/lib/fixtures";
+import { memberById, titleById } from "@/lib/fixtures";
 import {
   genreAffinity,
   groupStats,
@@ -51,10 +51,10 @@ function BarRow({
 }
 
 export function StatsView() {
-  const { state, currentMemberId } = useDemo();
+  const { state, currentMemberId, members } = useDemo();
   const [tab, setTab] = useState("me");
   const me = memberStats(state, currentMemberId);
-  const group = groupStats(state);
+  const group = groupStats(state, members);
   const genres = genreAffinity(state, currentMemberId);
   const distribution = ratingDistribution(state, currentMemberId);
   const monthly = monthlyWatches(state, currentMemberId);
@@ -85,7 +85,7 @@ export function StatsView() {
         actions={
           <div className="flex items-center gap-2 text-[10.5px] text-faint">
             <ChartColumn className="size-3.5" />
-            {formatDate("2026-12-05")}
+            {formatDate(new Date().toISOString())}
           </div>
         }
       />

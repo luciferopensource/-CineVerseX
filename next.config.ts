@@ -22,3 +22,11 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Enables the Cloudflare bindings (including D1 and R2) in `next dev`.
+// Production still uses the OpenNext Worker runtime.
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+if (process.env.NODE_ENV === "development") {
+  initOpenNextCloudflareForDev();
+}

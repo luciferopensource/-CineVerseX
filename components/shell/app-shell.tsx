@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               CineVerseX — One Library. Three Friends. Endless Stories.
             </span>
             <span className="text-faint/70">
-              Private preview · changes stay in this browser · metadata from TMDB, TVDB and OMDb
+              Private group · synced to D1 · metadata from TMDB, TVDB and OMDb
             </span>
           </div>
           <div className="mt-3 flex flex-col gap-1 border-t border-line/70 pt-3 text-[9px] leading-relaxed text-faint/60">

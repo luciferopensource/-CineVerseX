@@ -67,7 +67,7 @@ export function ReviewComposer({ title }: { title: Title }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[11.5px] font-medium">Your review</p>
-          <p className="mt-0.5 text-[10px] text-faint">Published to Lucifer, Arpan and Kingsuk.</p>
+          <p className="mt-0.5 text-[10px] text-faint">Published to the whole group.</p>
         </div>
         <SakugaRating
           value={rating}

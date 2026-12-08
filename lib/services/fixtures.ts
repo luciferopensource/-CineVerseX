@@ -9,9 +9,9 @@ import {
  * Read-only fixture implementation of the service contracts.
  *
  * It exists so the UI and the eventual API have the same vocabulary. The
- * interactive demo does not use these objects — it uses the local demo store
- * (`components/demo-provider.tsx`) — and every write throws, so no screen can
- * accidentally claim data was persisted.
+ * interactive product does not use these objects — it uses D1 through the
+ * authenticated API — and every write throws, so no screen can accidentally
+ * claim data was persisted.
  */
 export function createFixtureServices(): ServiceContainer {
   const notConfigured = (operation: string): never => {

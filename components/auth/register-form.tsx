@@ -2,10 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { avatarPresets } from "@/lib/avatars";
-import { inviteCodes } from "@/lib/fixtures";
 import { MotifMark } from "@/components/poster-art";
 import {
   SakugaButton,
@@ -16,39 +15,71 @@ import {
 } from "@/components/sakuga/controls";
 import { useToast } from "@/components/sakuga/toast";
 
-const demoCode = "CINE-2026-FRIEND";
-
-export function RegisterForm() {
+export function RegisterForm({ initialToken = "" }: { initialToken?: string }) {
   const router = useRouter();
   const toast = useToast();
   const button = useRef<SakugaButtonHandle>(null);
-  const [code, setCode] = useState(demoCode);
+  const [token, setToken] = useState(initialToken);
   const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
   const [avatar, setAvatar] = useState("halo");
   const [terms, setTerms] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const invite = inviteCodes.find((entry) => entry.code === code.trim().toUpperCase());
-    if (!invite || !invite.active) {
-      setError("That invitation code is not active. Use the preview code below or ask Lucifer for a new one.");
+    if (!token.trim()) {
+      setError("Enter the invitation token your owner shared with you.");
       return;
     }
-    if (name.trim().length < 2 || !email.includes("@") || password.length < 6) {
-      setError("Add a name, a valid email and a password of at least six characters.");
+    if (name.trim().length < 2 || !/^[a-z0-9_]{3,24}$/i.test(username.trim())) {
+      setError("Use a display name and a username of 3–24 letters, numbers or underscores.");
+      return;
+    }
+    if (!email.includes("@") || password.length < 8) {
+      setError("Use a valid email address and a password of at least eight characters.");
+      return;
+    }
+    if (password !== confirmation) {
+      setError("The password confirmation does not match.");
       return;
     }
     if (!terms) {
       setError("Accept the house rules to join the group.");
       return;
     }
+
     setError(null);
-    button.current?.done();
-    toast("Invite accepted. This preview continues as Lucifer.");
-    window.setTimeout(() => router.push("/dashboard"), 700);
+    setBusy(true);
+    try {
+      const response = await fetch("/api/register-invite", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          token: token.trim(),
+          displayName: name.trim(),
+          username: username.trim().toLowerCase(),
+          email: email.trim(),
+          password,
+          avatarPreset: avatar,
+        }),
+      });
+      const body = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(body.error ?? "The invitation could not be redeemed.");
+      button.current?.done();
+      toast("Invitation accepted. Welcome to CineVerseX.");
+      router.push("/dashboard");
+      router.refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "The invitation could not be redeemed.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -58,28 +89,29 @@ export function RegisterForm() {
         Take your seat in the <span className="editorial text-accent">verse.</span>
       </h1>
       <p className="mt-3 text-[13px] leading-relaxed text-muted">
-        Lucifer runs the group. Every new member joins with a code, gets a profile and appears in the activity feed from day one.
+        An invitation from the owner is the only way into this private group. Choose your own
+        name, username and password.
       </p>
 
       <form onSubmit={submit} className="mt-7 flex flex-col gap-4" noValidate>
         <div>
-          <span className="mb-2 block text-[11px] font-medium text-muted">Invitation code</span>
+          <span className="mb-2 block text-[11px] font-medium text-muted">Invitation token</span>
           <SakugaInput
-            value={code}
-            onValueChange={setCode}
-            label="Invitation code"
-            placeholder="CINE-2026-XXXX"
+            value={token}
+            onValueChange={setToken}
+            label="Invitation token"
+            placeholder="Paste your private invitation token"
             name="invite"
             className="sk-input"
           />
           <p className="mt-1.5 text-[10px] text-faint">
-            Preview code pre-filled: <span className="font-mono text-muted">{demoCode}</span>
+            The token is checked on the server. It is not shown in logs or stored in your browser.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <span className="mb-2 block text-[11px] font-medium text-muted">Name</span>
+            <span className="mb-2 block text-[11px] font-medium text-muted">Display name</span>
             <SakugaInput
               value={name}
               onValueChange={setName}
@@ -91,29 +123,67 @@ export function RegisterForm() {
             />
           </div>
           <div>
-            <span className="mb-2 block text-[11px] font-medium text-muted">Email</span>
+            <span className="mb-2 block text-[11px] font-medium text-muted">Username</span>
             <SakugaInput
-              value={email}
-              onValueChange={setEmail}
-              label="Email address"
-              placeholder="you@email.com"
-              type="email"
-              name="email"
-              autoComplete="email"
+              value={username}
+              onValueChange={setUsername}
+              label="Username"
+              placeholder="your_handle"
+              name="username"
+              autoComplete="username"
               className="sk-input"
             />
+            <p className="mt-1 text-[9.5px] text-faint">3–24 lowercase letters, numbers or underscores.</p>
           </div>
         </div>
 
         <div>
-          <span className="mb-2 block text-[11px] font-medium text-muted">Password</span>
+          <span className="mb-2 block text-[11px] font-medium text-muted">Email</span>
+          <SakugaInput
+            value={email}
+            onValueChange={setEmail}
+            label="Email address"
+            placeholder="you@example.com"
+            type="email"
+            name="email"
+            autoComplete="email"
+            className="sk-input"
+          />
+        </div>
+
+        <div>
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-[11px] font-medium text-muted">Password</span>
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              className="inline-flex items-center gap-1 text-[10.5px] text-faint transition-colors hover:text-ink"
+            >
+              {showPassword ? <EyeOff className="size-3" /> : <Eye className="size-3" />}
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
           <SakugaInput
             value={password}
             onValueChange={setPassword}
             label="Password"
-            placeholder="At least six characters"
-            type="password"
+            placeholder="At least eight characters"
+            type={showPassword ? "text" : "password"}
             name="password"
+            autoComplete="new-password"
+            className="sk-input"
+          />
+        </div>
+
+        <div>
+          <span className="mb-2 block text-[11px] font-medium text-muted">Confirm password</span>
+          <SakugaInput
+            value={confirmation}
+            onValueChange={setConfirmation}
+            label="Confirm password"
+            placeholder="Repeat your password"
+            type={showPassword ? "text" : "password"}
+            name="confirm-password"
             autoComplete="new-password"
             className="sk-input"
           />
@@ -144,7 +214,9 @@ export function RegisterForm() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[10px] text-faint">You can upload a photo later in Settings.</p>
+          <p className="mt-2 text-[10px] text-faint">
+            A custom photo can be uploaded later when Cloudflare R2 is enabled.
+          </p>
         </div>
 
         <div className="pt-1">
@@ -159,8 +231,8 @@ export function RegisterForm() {
           </p>
         )}
 
-        <SakugaButton ref={button} type="submit" className="sk-btn sk-btn--wide mt-1">
-          Redeem invite & join
+        <SakugaButton ref={button} type="submit" className="sk-btn sk-btn--wide mt-1" disabled={busy}>
+          {busy ? "Joining…" : "Redeem invite & join"}
         </SakugaButton>
         <SakugaSecondaryButton className="sk-btn sk-btn--wide" onPress={() => router.push("/login")}>
           Cancel and sign in

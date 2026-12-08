@@ -43,7 +43,7 @@ export function ReviewsView() {
             The argument, <span className="editorial text-accent">archived.</span>
           </>
         }
-        description="Every take the three of you have committed to. Ratings are personal; the group score is just the average of your stubbornness."
+        description="Every take the group has committed to. Ratings are personal; the group score is just the average of your stubbornness."
         actions={
           <Link
             href="/movies"

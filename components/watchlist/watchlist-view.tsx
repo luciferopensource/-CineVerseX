@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Bookmark, X } from "lucide-react";
-import { titles } from "@/lib/fixtures";
 import { memberTitleState } from "@/lib/selectors";
 import { useDemo } from "@/components/demo-provider";
 import { useToast } from "@/components/sakuga/toast";
@@ -16,7 +15,7 @@ export function WatchlistView() {
   const toast = useToast();
   const [kind, setKind] = useState("all");
 
-  const allTitles = [...titles, ...Object.values(state.importedTitles ?? {})];
+  const allTitles = Object.values(state.importedTitles);
   const queue = allTitles
     .filter((title) => memberTitleState(state, currentMemberId, title.id).status === "watchlist")
     .sort((a, b) => b.year - a.year);

@@ -1,43 +1,36 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
-import { findTitle, members } from "@/lib/fixtures";
 import { Brand } from "@/components/brand";
-import { PosterArt } from "@/components/poster-art";
-import { MemberAvatar } from "@/components/ui-kit";
+import { getMemberFromSession } from "@/lib/server/access";
 
-const collage = ["dune-part-two", "past-lives", "shogun"] as const;
+export const dynamic = "force-dynamic";
 
-export default function AuthLayout({ children }: { children: ReactNode }) {
-  const posters = collage.map((id) => findTitle(id)).filter((title) => title !== undefined);
+export default async function AuthLayout({ children }: { children: ReactNode }) {
+  if (await getMemberFromSession(await headers())) redirect("/dashboard");
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.06fr_1fr]">
       <aside className="relative hidden min-h-screen overflow-hidden border-r border-line bg-panel lg:block">
         <div className="absolute inset-0" aria-hidden="true">
-          <div className="absolute -left-10 top-[7%] aspect-[2/3] w-[46%] rotate-[-7deg] drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]">
-            {posters[0] && <PosterArt title={posters[0]} />}
-          </div>
-          <div className="absolute left-[31%] top-[22%] aspect-[2/3] w-[42%] rotate-[4deg] drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
-            {posters[1] && <PosterArt title={posters[1]} />}
-          </div>
-          <div className="absolute left-[12%] top-[46%] aspect-[2/3] w-[38%] rotate-[9deg] opacity-80 drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]">
-            {posters[2] && <PosterArt title={posters[2]} />}
-          </div>
+          <div className="absolute -left-20 top-[12%] size-[420px] rounded-full border border-accent/20" />
+          <div className="absolute left-[24%] top-[26%] size-[360px] rounded-full border border-line-strong/70" />
+          <div className="absolute left-[8%] top-[44%] size-[280px] rotate-12 rounded-[40px] border border-line-strong/60" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(10,9,16,0.98) 8%, rgba(10,9,16,0.7) 42%, rgba(10,9,16,0.2) 78%)",
+            }}
+          />
         </div>
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(10,9,16,0.97) 8%, rgba(10,9,16,0.72) 42%, rgba(10,9,16,0.12) 78%)",
-          }}
-          aria-hidden="true"
-        />
         <div className="absolute inset-x-0 bottom-0 p-10 xl:p-14">
-          <p className="eyebrow mb-4">Invitation only · 3 members</p>
+          <p className="eyebrow mb-4">Invitation only · private library</p>
           <h2 className="display max-w-[430px] text-[54px] leading-[0.88] xl:text-[64px]">
             One library.
             <br />
-            Three friends.
+            Your friends.
             <br />
             <span className="text-accent">Endless stories.</span>
           </h2>
@@ -47,14 +40,16 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </p>
           <div className="mt-7 flex items-center gap-3">
             <div className="flex -space-x-2">
-              {members.map((member) => (
-                <MemberAvatar key={member.id} member={member} size="sm" className="ring-2 ring-canvas" />
+              {["#ff5fa8", "#7ad7f0", "#e8c37a"].map((colour) => (
+                <span
+                  key={colour}
+                  className="size-8 rounded-full border-2 border-canvas"
+                  style={{ background: colour }}
+                />
               ))}
             </div>
-            <p className="text-[10.5px] leading-tight text-faint">
-              Lucifer · Arpan · Kingsuk
-              <br />
-              Keeping the canon since January 2026
+            <p className="max-w-[260px] text-[10.5px] leading-tight text-faint">
+              The first owner sets up the club. Friends join only with a private invitation.
             </p>
           </div>
         </div>
@@ -74,7 +69,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <div className="w-full max-w-[400px]">{children}</div>
         </div>
         <footer className="px-5 pb-5 text-[9.5px] leading-relaxed text-faint md:px-9">
-          Preview build · no credentials are checked · provider keys stay server-side
+          Private film club · provider keys stay server-side
         </footer>
       </main>
     </div>

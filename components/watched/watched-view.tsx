@@ -5,7 +5,6 @@ import Link from "next/link";
 import { CircleCheck, Download, Star } from "lucide-react";
 import type { Title } from "@/lib/types";
 import { formatMonth, hoursLabel, plural } from "@/lib/format";
-import { titles } from "@/lib/fixtures";
 import { memberStats, memberTitleState, watchedEpisodesFor } from "@/lib/selectors";
 import { useDemo } from "@/components/demo-provider";
 import { MediaRow } from "@/components/media-row";
@@ -15,6 +14,7 @@ import { EmptyState, PageHeader, StatCard } from "@/components/ui-kit";
 export function WatchedView() {
   const { state, currentMemberId } = useDemo();
   const [kind, setKind] = useState("all");
+  const titles = Object.values(state.importedTitles);
   const stats = memberStats(state, currentMemberId);
 
   const items = titles
@@ -149,7 +149,7 @@ export function WatchedView() {
       )}
 
       <p className="mt-9 border-t border-line pt-4 text-[10px] text-faint">
-        {hoursLabel(stats.minutes)} hours of finished films and episodes, from the demo library.
+        {hoursLabel(stats.minutes)} hours of finished films and episodes, from your library.
       </p>
     </div>
   );

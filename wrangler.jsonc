@@ -4,6 +4,9 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "vars": {
+    "NODE_ENV": "production"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -12,6 +15,14 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       "service": "cneversex"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cineversex-db",
+      "database_id": "94221420-e3a1-4589-87fa-1f734a16e1a3",
+      "migrations_dir": "migrations"
     }
   ],
   "images": {

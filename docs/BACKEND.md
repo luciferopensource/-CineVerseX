@@ -1,342 +1,225 @@
-# CineVerseX — backend contract and Cloudflare plan
+# CineVerseX — backend contract
 
-The frontend in this repository is complete and interactive. It runs against a
-clearly labelled **local demo store**; no screen claims that data was saved to a
-server. This document is the contract for turning that store into the real
-private-group backend without changing the UI components.
+This document describes the Stage 3 backend actually implemented in this
+repository. The browser UI reads and writes CineVerseX data through the Worker
+API; Cloudflare D1 is authoritative. Provider metadata remains live and
+server-side.
 
-## What is real today
+## Runtime architecture
 
-- All 19 routes, navigation, responsive layouts and the Sakuga control layer.
-- Watch state, ratings, episode ticks, reviews, poll votes, recommendations,
-  collections, notification read state, settings and avatar previews.
-- Those mutations are stored in `localStorage` under
-  `cineversex:demo-state:v4` and survive a reload **on the same browser only**.
-- `Export as JSON` in Settings downloads the current demo state as a real file.
-- The 20 seeded titles are enriched from TMDB, TVDB and OMDb by
-  `scripts/sync-metadata.mjs`. Real posters, backdrops, logos, ratings, cast,
-  seasons and TVDB episodes are committed in
-  `lib/fixtures/metadata.generated.json` (public URLs only; no keys).
-- Discover has a live TMDB search panel. A live result opens a server-rendered
-  preview; adding it to the watchlist imports the full record into local demo
-  state so it appears in the watchlist and library.
-- Server-only metadata configuration reads `TMDB_API_KEY` (or
-  `TMDB_ACCESS_TOKEN`), `TVDB_API_KEY` and `OMDB_API_KEY` in
-  `lib/server/metadata.ts`. No request is made from the browser and no key is
-  exposed.
-- The verified metadata endpoints are `GET /api/metadata/status`,
-  `GET /api/metadata/search`, `GET /api/metadata/title/:kind/:id` and
-  `GET /api/metadata/reviews?kind=movie|series&id=:tmdbId&page=:page`.
-  TMDB search/detail/credits/videos/images/reviews, TVDB series search and
-  episodes, and OMDb ratings all return live data.
-- Title detail pages load cast and crew (movie credits or TV aggregate
-  credits), TMDB public reviews, videos and image galleries. Person pages at
-  `/people/[id]` load TMDB biography and combined credits.
-- Detail extras also include OMDb `Metascore`, `Awards` and `BoxOffice` values,
-  TMDB budget/revenue, regional certifications, recommendations, keywords and
-  network/status data for series. Missing values are shown as unavailable, not
-  fabricated.
-- Friends' reviews and TMDB public reviews are rendered as independent lists,
-  with independent counts and source labels. Public reviews are paginated;
-  friends' reviews remain in the local demo store.
-- Parents Guide regional certificates come from TMDB. The CineVerseX community
-  content guide, contributions and recently viewed titles are browser-local
-  demo features and are explicitly separated from provider data.
-- Every provider request is server-side and individually cached. A credits,
-  video, gallery or reviews failure degrades only that section.
-- External IMDb and TMDB tabs are server-side URL builders, not iframes or
-  scraped content. They open official provider pages in a new tab and are
-  shown in both the title-section header and the User Reviews header.
-
-## What is not real yet
-
-- Accounts, sessions, invitations and roles.
-- Any persistence shared between Lucifer, Arpan and Kingsuk. A newly imported
-  live title exists only in the current browser's demo state.
-- Avatar upload to object storage.
-- Web Push subscriptions and scheduled notifications.
-- Realtime activity updates.
-- IMDb public user reviews, IMDb Meter rank and popularity movement. OMDb
-  supplies the IMDb rating and vote count only; IMDb review data is separately
-  licensed and is neither scraped nor fabricated.
-- TVDB people/character credits are not merged into the cast list. TMDB is the
-  primary credits source; TVDB supplies series artwork and episode records.
-  Season-level guest credits and episode ratings are not displayed because the
-  configured aggregate payload does not label them reliably.
-- Member trivia notes, community content-guide notes, contribution suggestions
-  and recently viewed history are browser-local and explicitly labelled
-  unverified/demo. They never overwrite provider metadata.
-- Critic review articles, IMDb public reviews, IMDb Parents Guide, IMDb
-  Trivia/Goofs/Quotes, IMDb Meters and Box Office Mojo datasets are separately
-  licensed and are not connected. The UI links out to legitimate provider pages
-  where a valid ID exists.
-
-## Metadata sync and caching
-
-```sh
-node --env-file=.env.local scripts/sync-metadata.mjs
+```
+Browser (Sakuga UI, fetch only)
+        │  HttpOnly session cookie
+        ▼
+Next.js 16 App Router on Cloudflare Workers (OpenNext)
+        │  ├── Better Auth handler  (/api/auth/*)
+        │  ├── authenticated API     (/api/state, /api/actions, /api/titles, …)
+        │  ├── provider services     (TMDB / TVDB / OMDb, server-only)
+        │  └── D1 binding `DB`
+        ▼
+Cloudflare D1 `cineversex-db`     Cloudflare R2 (not configured yet)
 ```
 
-The script resolves each seeded title against a fixed TMDB id, fetches TMDB
-details/images, TVDB series and episode records for series, and OMDb ratings by
-IMDb id. It writes the public metadata file and never writes credentials.
-Server routes keep an in-memory TTL cache (5 minutes for search, 30 minutes for
-details, credits, videos, images and reviews, and 6 hours for OMDb) and return
-`503` when a provider is not configured, `404` for an unknown title, `400` for
-an invalid id and `502` for an upstream failure. The seeded shelf continues to
-render from the committed file if a provider is unavailable; live search shows
-an inline error and detail sections degrade independently.
+- Adapter: **OpenNext Cloudflare** for the existing Next.js App Router. The
+  Worker entry is `.open-next/worker.js`, configured in `wrangler.jsonc`.
+- `NODE_ENV=production` is set as a Worker var. Without it Next loads its
+  development console extension inside workerd and auth POSTs fail with
+  `Dynamic require of "fs" is not supported`. This was reproduced and fixed in
+  the workerd preview.
+- The browser never imports D1, Drizzle or provider modules. No provider key is
+  in `.next/static` or `lib/fixtures`.
 
-## Cloudflare Free-first architecture
+## Database
 
-Keep this plan unless there is an explicit product decision to change it.
+- Name: `cineversex-db`
+- Actual ID: `94221420-e3a1-4589-87fa-1f734a16e1a3`
+- Binding: `DB`
+- Region: APAC
+- Migrations: `migrations/0000_nebulous_swordsman.sql`,
+  `migrations/0001_rare_victor_mancha.sql`
+- Local: applied; remote: applied to the new, empty database on
+  2026-12-07. All application tables verified at 0 rows after migration.
+- Schema source: `lib/server/db/schema.ts` (Drizzle SQLite). Apply with
+  `npx wrangler d1 migrations apply cineversex-db --local|--remote`.
 
-| Concern | Service | Notes |
-| --- | --- | --- |
-| App hosting | Cloudflare Workers (OpenNext) | Next.js App Router deployment, one Worker per environment. |
-| Relational data | D1 | Single private group, small row counts. Free tier is sufficient. |
-| Session store | Workers KV (or D1) | HttpOnly, Secure, SameSite=Lax signed session cookie. |
-| Avatars | R2 | Signed PUT from a Worker route; 2 MB limit; content-type allowlist. |
-| Metadata jobs | Cron Triggers | Refresh TMDB weekly; OMDb ratings daily for titles in the library. |
-| Push | Web Push + D1 | Service worker subscription stored per member; VAPID keys server-side. |
-| Rate limiting | Workers Rate Limiting API | Auth, invite redemption, metadata refresh. |
+### Tables
 
-Do **not** introduce Firebase, MongoDB, Supabase, a paid queue, or a paid
-database for this three-person product without approval.
+| Table | Purpose |
+| --- | --- |
+| `user`, `session`, `account`, `verification` | Better Auth core schema, generated by the Better Auth CLI. |
+| `profiles` | One row per auth user: username (unique), display name, bio, avatar preset, joined timestamp. |
+| `groups` | Exactly one private group (`CineVerseX Film Club`); slug is unique. |
+| `group_members` | User ↔ group, role (`owner`/`member`), status, joined date; unique `(group_id, user_id)`. |
+| `bootstrap_state` | Bootstrap-complete marker. |
+| `invitations` | Token **hash**, creator, expiry, max uses, redeemed count, revocation. |
+| `invitation_redemptions` | One row per actual redemption. |
+| `titles` | Shared catalogue: media type, title, overview, artwork paths, dates, runtime, provider identifiers, `added_by_user_id`. |
+| `external_ids` | Unique `(provider, provider_media_type, external_id)` and per-title provider identity. |
+| `user_title_status` | Per-user status, watchlist, favourite, personal rating, dates; unique `(user_id, title_id)`. |
+| `episodes`, `seasons` | Provider-backed shared season/episode metadata. |
+| `user_episode_progress` | Per-user watched episodes; unique `(user_id, episode_id)`. |
+| `reviews` | Member reviews with rating, headline, body, spoiler, timestamps; unique `(user_id, title_id)`. |
+| `review_reactions` | Helpful reactions; unique `(review_id, user_id)`. |
+| `collections`, `collection_titles` | Collections owned by a member and scoped to the group. |
+| `recommendations` | Sender/recipient title recommendation with status. |
+| `polls`, `poll_options`, `poll_votes` | Movie-night polls; one vote per user per poll where configured. |
+| `notifications` | Recipient, kind, title/body/link, read state. |
+| `activity_events` | Shared group activity. |
+| `contributions` | Member correction / content-guide submissions, separated from provider metadata. |
+| `content_advisories` | Community content notes, kept separate from provider metadata. |
+| `app_settings` | Server-backed settings (notification preferences). |
+| `push_subscriptions` | Reserved for Web Push; no delivery is implemented yet. |
 
-## Planned HTTP surface
+Watched status is never a column on `titles`. Episode progress is never shared.
+Ratings and reviews are per user. External TMDB reviews are never inserted into
+`reviews`.
 
-These routes do not exist yet. They are the intended shape of the Worker API;
-every one is authenticated except `POST /auth/sign-in` and
-`POST /auth/redeem-invite`.
+## Authentication
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| POST | `/api/auth/sign-in` | Email + password, sets session cookie. |
-| POST | `/api/auth/redeem-invite` | Validates a single-use code, creates the member. |
-| POST | `/api/auth/sign-out` | Clears the session. |
-| GET | `/api/me` | Session, profile, role and group. |
-| PATCH | `/api/me/profile` | Display name, bio, avatar reference. |
-| GET | `/api/members` | The three group members. |
-| GET | `/api/titles` | Library list with filters. |
-| GET | `/api/titles/:id` | Title, seasons, episodes, aggregate ratings. |
-| GET | `/api/titles/search?q=` | Catalogue search. |
-| GET | `/api/library/:memberId` | Statuses, ratings, episode ticks. |
-| PUT | `/api/library/watch` | Set watched / unwatched. |
-| PUT | `/api/library/rating` | Set a 1–5 personal rating. |
-| PUT | `/api/library/watchlist` | Add or remove from the queue. |
-| PUT | `/api/library/episode` | Toggle one episode. |
-| GET/POST | `/api/reviews` | List and create reviews. |
-| GET/POST | `/api/recommendations` | Direct member-to-member recommendations. |
-| POST | `/api/recommendations/:id/respond` | Accept or dismiss. |
-| GET | `/api/notifications` | Feed for the current member. |
-| POST | `/api/notifications/read` | Mark one or all read. |
-| POST | `/api/push/subscribe` | Store a Web Push subscription. |
-| GET/POST | `/api/polls` | Poll list and creation. |
-| POST | `/api/polls/:id/vote` | One vote per member; server-enforced. |
-| GET/POST | `/api/collections` | Shared collections. |
-| PATCH/DELETE | `/api/collections/:id` | Update or remove a collection. |
-| GET | `/api/admin/invites` | Owner-only invitation list. |
-| POST | `/api/admin/invites` | Owner-only invitation creation. |
-| PATCH | `/api/admin/members/:id` | Owner-only role and removal. |
-| POST | `/api/metadata/refresh` | Cron-authenticated TMDB/OMDb refresh. |
+- Library: Better Auth 1.7.30, email + password.
+- Adapter: Drizzle SQLite adapter pointed at the D1 binding (`lib/server/auth.ts`).
+  The auth instance is built per request because `getCloudflareContext()` is
+  request-scoped.
+- Session cookie is HttpOnly. The client never receives a session token through
+  JavaScript or a response body.
+- `baseURL`: `BETTER_AUTH_URL` in production. Locally, `allowedHosts` accepts
+  `localhost:*` / `127.0.0.1:*` with automatic protocol selection.
+- Server helpers in `lib/server/access.ts`:
+  - `getMemberFromSession(request)` — verifies the Better Auth session, loads
+    profile + group membership, rejects missing/suspended accounts.
+  - `getMember()` — same for server components.
+  - `requireMember()` / `requireOwner()` — API/server-action guards.
+- Every protected query is scoped by `group_id`; a guessed title ID belonging to
+  another group returns 404. The client's `userId` is never trusted.
 
-## D1 schema sketch
+### Owner bootstrap
 
-```sql
-create table groups (
-  id text primary key,
-  name text not null default 'CineVerseX',
-  invite_only integer not null default 1,
-  created_at text not null
-);
+1. `GET /api/setup/status` reports only `{complete}`.
+2. `POST /api/setup/owner` requires `CINEX_BOOTSTRAP_SECRET`, validates all
+   fields server-side, and inserts `bootstrap_state` with a unique primary key.
+   A concurrent request loses the insert and cannot create a second owner.
+3. The route creates the Better Auth user through `auth.api.signUpEmail`, the
+   profile, the single group and the owner membership in one `db.batch`.
+4. On success the session cookie is set and the setup route becomes
+   permanently unavailable (the page redirects to `/login`).
 
-create table members (
-  id text primary key,
-  group_id text not null references groups(id),
-  email text not null unique,
-  password_hash text not null,
-  name text not null,
-  role text not null check (role in ('owner', 'member')),
-  avatar_key text,
-  bio text,
-  joined_at text not null
-);
+### Invitations
 
-create table invites (
-  code_hash text primary key,
-  group_id text not null references groups(id),
-  created_by text not null references members(id),
-  email text,
-  expires_at text,
-  consumed_by text references members(id),
-  consumed_at text
-);
+- Owner-only routes: `GET/POST /api/invites`, `POST /api/invites/[id]/revoke`.
+- Tokens use `crypto.randomUUID()`; only SHA-256 hashes are stored.
+- Redemption is a conditional `UPDATE invitations SET redeemed_count =
+  redeemed_count + 1 … WHERE id = ? AND revoked_at IS NULL AND
+  redeemed_count < max_uses AND expires_at > now`, followed by an
+  `invitation_redemptions` insert and membership creation.
+- Invited accounts are always `member`. A role sent by the browser is ignored.
+- Expired, revoked and reused tokens return 400/410; the invite code is never
+  logged.
 
-create table titles (
-  id text primary key,
-  tmdb_id integer unique,
-  kind text not null check (kind in ('movie', 'series')),
-  title text not null,
-  year integer,
-  overview text,
-  imdb_rating real,
-  tmdb_rating real,
-  imdb_votes integer,
-  payload json,
-  refreshed_at text
-);
+## HTTP surface
 
-create table seasons (
-  title_id text not null references titles(id),
-  number integer not null,
-  year integer,
-  primary key (title_id, number)
-);
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| `*` | `/api/auth/[...all]` | varies | Better Auth handler (sign-in, sign-out, session). |
+| `GET` | `/api/setup/status` | public | Bootstrap completion flag only. |
+| `POST` | `/api/setup/owner` | bootstrap secret | Create first owner + group. |
+| `GET` | `/api/state` | member | Full member-scoped state snapshot + members. |
+| `POST` | `/api/actions` | member | All mutations listed below; returns `{ok, state}`. |
+| `POST` | `/api/titles` | member | Import a live TMDB title into the shared library. |
+| `GET/POST` | `/api/invites` | owner | List / create invitations. |
+| `POST` | `/api/invites/[id]/revoke` | owner | Revoke an unused invitation. |
+| `GET` | `/api/invites/validate` | public | Minimal validity check for registration UI. |
+| `POST` | `/api/register` | invite token | Create a member account and session. |
+| `GET` | `/api/metadata/status` | public | Which providers are configured (no keys). |
+| `GET` | `/api/metadata/search` | public | TMDB / TVDB search. |
+| `GET` | `/api/metadata/title/[...]` | public | Live title detail + provider ratings. |
+| `GET` | `/api/metadata/reviews` | public | Paginated TMDB community reviews. |
 
-create table episodes (
-  title_id text not null references titles(id),
-  season integer not null,
-  number integer not null,
-  name text not null,
-  runtime integer,
-  air_date text,
-  primary key (title_id, season, number)
-);
+`POST /api/actions` supports: `watched`, `watchlist`, `rating`, `favourite`,
+`episode`, `review.create`, `review.update`, `review.delete`, `review.react`,
+`poll.create`, `poll.vote`, `poll.close`, `collection.create`,
+`collection.delete`, `recommendation.create`, `recommendation.respond`,
+`contribution.create`, `notifications.read`, `settings.update`,
+`profile.update`, `profile.email`, `avatar.preset`.
 
-create table member_titles (
-  member_id text not null references members(id),
-  title_id text not null references titles(id),
-  status text not null check (status in ('watched', 'watching', 'watchlist', 'none')),
-  rating integer check (rating between 1 and 5),
-  favourite integer not null default 0,
-  watched_at text,
-  primary key (member_id, title_id)
-);
+Every action validates the session, active membership and title ownership
+before writing. It returns the fresh `loadStateForMember` snapshot.
 
-create table member_episodes (
-  member_id text not null references members(id),
-  title_id text not null references titles(id),
-  season integer not null,
-  episode integer not null,
-  watched_at text not null,
-  primary key (member_id, title_id, season, episode)
-);
+## Provider behaviour
 
-create table reviews (
-  id text primary key,
-  member_id text not null references members(id),
-  title_id text not null references titles(id),
-  rating integer not null,
-  body text not null,
-  spoiler integer not null default 0,
-  created_at text not null
-);
+- TMDB fetches search, details, credits, aggregate credits, images, videos,
+  recommendations, keywords and public reviews server-side.
+- TVDB supplies series metadata, seasons/episodes and artwork.
+- OMDb supplies IMDb ID, IMDb rating, vote count, Metascore, Awards and
+  BoxOffice. The app parses comma-separated `imdbVotes`, compacts large counts
+  (1.2K / 1.2M), and never labels TMDB popularity as IMDb popularity.
+- Missing provider fields degrade individually; no invented values. IMDb public
+  reviews, IMDb Meters, Parents Guide, Trivia and Box Office Mojo are not
+  scraped or fabricated.
+- In-memory TTLs: 5 min search, 30 min detail/credits/videos/images/reviews,
+  6 h OMDb. D1 is never an unbounded provider cache.
 
-create table recommendations (
-  id text primary key,
-  from_member text not null references members(id),
-  to_member text not null references members(id),
-  title_id text not null references titles(id),
-  note text,
-  status text not null default 'pending',
-  created_at text not null
-);
+## R2 avatars
 
-create table polls (
-  id text primary key,
-  question text not null,
-  created_by text not null references members(id),
-  closes_at text not null,
-  created_at text not null
-);
+Not configured. `AVATARS` is not declared in `wrangler.jsonc`; no upload route
+exists. Preset avatars (`avatar_preset`) work today. A custom upload must not
+report success until R2 is bound, validated and tested; the UI currently does
+not expose a fake upload.
 
-create table poll_options (
-  id text primary key,
-  poll_id text not null references polls(id),
-  title_id text not null references titles(id)
-);
-
-create table poll_votes (
-  poll_id text not null references polls(id),
-  member_id text not null references members(id),
-  option_id text not null references poll_options(id),
-  primary key (poll_id, member_id)
-);
-
-create table collections (
-  id text primary key,
-  name text not null,
-  description text,
-  owner_id text not null references members(id),
-  created_at text not null
-);
-
-create table collection_titles (
-  collection_id text not null references collections(id),
-  title_id text not null references titles(id),
-  position integer not null,
-  primary key (collection_id, title_id)
-);
-
-create table notifications (
-  id text primary key,
-  member_id text not null references members(id),
-  kind text not null,
-  title text not null,
-  body text,
-  href text,
-  read integer not null default 0,
-  created_at text not null
-);
-
-create table push_subscriptions (
-  id text primary key,
-  member_id text not null references members(id),
-  endpoint text not null unique,
-  keys json not null,
-  created_at text not null
-);
-```
-
-## Environment variables (server only)
+## Environment variables
 
 | Name | Where | Purpose |
 | --- | --- | --- |
-| `TMDB_ACCESS_TOKEN` | Worker secret | TMDB v4 bearer token. |
-| `OMDB_API_KEY` | Worker secret | OMDb ratings lookup. |
-| `SESSION_SECRET` | Worker secret | Signed cookie / session token. |
-| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Worker secret | Web Push. Only the public key may reach the client. |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Worker secret | Avatar uploads. |
+| `TMDB_API_KEY` | `.env.local` / `.dev.vars` / Worker secret | TMDB v3 key. |
+| `TMDB_ACCESS_TOKEN` | optional | TMDB v4 read token instead of the v3 key. |
+| `TVDB_API_KEY` | same | TheTVDB key. |
+| `OMDB_API_KEY` | same | OMDb key. |
+| `BETTER_AUTH_SECRET` | secret | Session signing. |
+| `BETTER_AUTH_URL` | secret/var | Public HTTPS origin in production. |
+| `CINEX_BOOTSTRAP_SECRET` | secret | One-time first-owner bootstrap. |
 
-Never prefix a metadata key with `NEXT_PUBLIC_`. The browser bundle must not
-contain any of these values.
+`.env.example` contains names only. `.env.local` and `.dev.vars` are ignored.
+Never prefix a secret with `NEXT_PUBLIC_`.
 
-## Security decisions already reflected in the UI
+## Security rules enforced today
 
-- One group, invitation-only; no public discovery or share pages.
-- Roles: `owner` (Lucifer) sees Administration; members do not.
-- Personal ratings and watch state are individual; the CineVerseX score is a
-  derived average, never a shared mutable field.
-- Episode ticks are member-scoped in the data model.
-- Invitations are single-use and hashed at rest; the code shown in the demo is
-  a fixture, not a secret.
-- Votes are one per member per poll, enforced by the primary key.
+- No unauthenticated access to `/dashboard`, library, reviews, admin or any app
+  API other than setup/status, invitation validation, registration and
+  metadata.
+- Members cannot read/modify another member's watch status, ratings, episode
+  progress, notifications or private collections; ownership is derived from the
+  session, not a request body.
+- Owner-only invitation creation/revocation and admin access are checked by
+  `requireOwner` server-side.
+- Invited users cannot self-promote; role is hard-coded to `member`.
+- Titles are group-scoped; cross-group IDs 404.
+- Invitation tokens are hashed; sessions are HttpOnly.
+- Remote data is never cleared by ordinary development; local and remote D1
+  are separate.
 
-## Replacing the demo store
+## Known limitations
 
-1. Implement `lib/services/types.ts` against `fetch` calls to the Worker.
-2. Add a `ServiceProvider` alongside (not inside) `DemoProvider`.
-3. Switch the three data hooks (`useDemo` reads, mutations) to the service
-   methods, keeping optimistic updates and the same toast copy.
-4. Delete `lib/fixtures` from runtime imports once the D1 catalogue is seeded.
-5. Keep the Sakuga wrappers untouched; they are presentation only.
+- R2 uploads are pending (no bucket/binding in this environment).
+- Web Push and email verification/password reset are not enabled; no fake UI
+  promises are shown.
+- Some older client views still combine D1 state with metadata-only fixture
+  arrays for non-library presentation; all mutations and the shared catalogue
+  use D1. Those arrays are empty in production runtime.
+- The title detail page's provider review pagination is TMDB only; IMDb public
+  reviews remain unlicensed/not scraped.
+- Remote Worker secrets and the first-owner bootstrap on production are pending
+  until deployment is approved.
 
-## Known gaps in this preview
+## Backup and migration safety
 
-- Registration accepts the fixture code and does not create a real account.
-- `Browser push` can request OS permission and send a test notification, but
-  there is no subscription server.
-- Export is local JSON; import is not implemented.
-- Removing members, transferring ownership and editing group config are
-  deliberately disabled until the backend exists.
+```sh
+# Local
+npx wrangler d1 migrations apply cineversex-db --local
+# Remote (inspect output; never run on an unverified account)
+npx wrangler d1 migrations apply cineversex-db --remote
+npx wrangler d1 export cineversex-db --remote --output backups/cineversex-$(date +%F).sql
+```
+
+A restore must target a separate database first; never overwrite production
+during a test. Rollback of code does not roll back the schema: migrations should
+be backward-compatible (add nullable columns first, deploy code, backfill, drop
+only after approval and backup).

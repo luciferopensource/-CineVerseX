@@ -115,7 +115,7 @@ export function Contributions({ slug }: { slug: string }) {
           <div>
             <p className="eyebrow">Contribute a correction</p>
             <p className="mt-1 text-[10.5px] leading-relaxed text-faint">
-              Suggestions are stored separately and never overwrite provider metadata. Lucifer can
+              Suggestions are stored separately and never overwrite provider metadata. The owner can
               review them as owner.
             </p>
           </div>

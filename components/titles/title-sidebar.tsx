@@ -48,7 +48,7 @@ export function TitleSidebar({ title, className }: { title: Title; className?: s
           Recommend it
         </p>
         <p className="mt-2 text-[10.5px] leading-relaxed text-faint">
-          Send this title to Arpan or Kingsuk with a note about why it is worth their evening.
+          Send this title to a friend with a note about why it is worth their evening.
         </p>
         <Link
           href={`/recommendations?title=${title.id}`}

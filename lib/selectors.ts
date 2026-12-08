@@ -1,7 +1,8 @@
-import { members, titleById, titles } from "@/lib/fixtures";
+import { titleById } from "@/lib/fixtures";
 import { demoNow } from "@/lib/demo-state";
 import type {
   DemoState,
+  Member,
   MemberId,
   MemberTitleState,
   Poll,
@@ -11,7 +12,7 @@ import type {
 const emptyState: MemberTitleState = { status: "none", rating: 0 };
 
 function libraryTitles(state: DemoState): Title[] {
-  return [...titles, ...Object.values(state.importedTitles ?? {})];
+  return Object.values(state.importedTitles);
 }
 
 export function memberTitleState(
@@ -23,8 +24,8 @@ export function memberTitleState(
 }
 
 export function groupRatings(state: DemoState, titleId: string): { avg: number; count: number } {
-  const ratings = members
-    .map((m) => memberTitleState(state, m.id, titleId).rating)
+  const ratings = Object.keys(state.members)
+    .map((id) => memberTitleState(state, id, titleId).rating)
     .filter((r) => r > 0);
   if (!ratings.length) return { avg: 0, count: 0 };
   return {
@@ -36,8 +37,7 @@ export function groupRatings(state: DemoState, titleId: string): { avg: number; 
 export function pollCounts(poll: Poll): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const option of poll.options) counts[option.id] = 0;
-  for (const member of members) {
-    const vote = poll.votes[member.id];
+  for (const vote of Object.values(poll.votes)) {
     if (vote && counts[vote] !== undefined) counts[vote] += 1;
   }
   return counts;
@@ -120,8 +120,8 @@ export function memberStats(state: DemoState, memberId: MemberId) {
   };
 }
 
-export function groupStats(state: DemoState) {
-  const perMember = members.map((member) => ({
+export function groupStats(state: DemoState, memberList: Member[] = []) {
+  const perMember = memberList.map((member) => ({
     member,
     ...memberStats(state, member.id),
   }));

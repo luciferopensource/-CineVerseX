@@ -28,8 +28,8 @@ export function liveTitleId(tmdbId: number): string {
 
 /**
  * Resolves an arbitrary TMDB title into the same model the UI already uses.
- * This is the read path for a title that is not in the seeded library yet; the
- * client can then import the returned record into its local demo state.
+ * This is the read path for a title that is not in the shared library yet; the
+ * client can then import the returned record into D1 through `/api/titles`.
  */
 export async function getLiveTitle(kind: MetadataKind, tmdbId: number): Promise<Title | null> {
   const detail = await getTmdbTitle(tmdbId, kind);

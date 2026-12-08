@@ -1,14 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Check, Copy, Crown, KeyRound, UserPlus } from "lucide-react";
+import { Crown, KeyRound, UserPlus } from "lucide-react";
 import { formatDate, hoursLabel, plural } from "@/lib/format";
-import { inviteCodes, members } from "@/lib/fixtures";
 import { memberStats, tasteMatch } from "@/lib/selectors";
 import { useDemo } from "@/components/demo-provider";
-import { useToast } from "@/components/sakuga/toast";
-import { SakugaButton } from "@/components/sakuga/controls";
+import { InvitePanel } from "@/components/admin/invite-panel";
 import {
   MemberAvatar,
   PageHeader,
@@ -16,23 +13,11 @@ import {
   Stars,
 } from "@/components/ui-kit";
 
-const inviteCode = inviteCodes.find((entry) => entry.code === "CINE-2026-FRIEND")?.code ?? "CINE-2026-FRIEND";
-
 export function FriendsView() {
-  const { state, currentMemberId } = useDemo();
-  const toast = useToast();
-  const [copied, setCopied] = useState(false);
+  const { state, currentMemberId, members } = useDemo();
+  const member = members.find((entry) => entry.id === currentMemberId);
 
-  async function copyCode() {
-    try {
-      await navigator.clipboard.writeText(inviteCode);
-      setCopied(true);
-      toast("Invite code copied to the clipboard.");
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast("Could not copy automatically — select the code instead.");
-    }
-  }
+  if (!member) return null;
 
   return (
     <div>
@@ -40,7 +25,7 @@ export function FriendsView() {
         eyebrow="Friends"
         title={
           <>
-            Three seats, one <span className="editorial text-accent">group.</span>
+            One group, one <span className="editorial text-accent">shelf.</span>
           </>
         }
         description="The whole point of CineVerseX is that it is small. Everyone sees the same library, keeps their own ratings, and joins on the day they accept an invite."
@@ -127,34 +112,23 @@ export function FriendsView() {
       </div>
 
       <section id="invite" className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <div className="card p-5">
-          <div className="flex items-center gap-2">
-            <KeyRound className="size-4 text-accent" />
-            <p className="eyebrow">Invite-only registration</p>
+        {member.role === "owner" ? (
+          <div className="card p-5">
+            <InvitePanel />
           </div>
-          <h2 className="mt-2 text-[19px] font-medium tracking-[-0.03em]">Bring in the next member</h2>
-          <p className="mt-2 max-w-md text-[11.5px] leading-relaxed text-muted">
-            Send this code to the person you want in. They will set a name, an email and an
-            avatar on the registration page; the joining date is recorded automatically.
-          </p>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <code className="rounded-lg border border-line-strong bg-panel-2 px-3 py-2 font-mono text-[12px] tracking-wider text-ink">
-              {inviteCode}
-            </code>
-            <button
-              type="button"
-              onClick={copyCode}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-[10.5px] font-medium text-muted transition-colors hover:text-ink"
-            >
-              {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
-              {copied ? "Copied" : "Copy code"}
-            </button>
+        ) : (
+          <div className="card p-5">
+            <div className="flex items-center gap-2">
+              <KeyRound className="size-4 text-accent" />
+              <p className="eyebrow">Invitation-only registration</p>
+            </div>
+            <h2 className="mt-2 text-[19px] font-medium tracking-[-0.03em]">The owner holds the invites</h2>
+            <p className="mt-2 max-w-md text-[11.5px] leading-relaxed text-muted">
+              New members join through a private link created by the owner. Ask them for an
+              invitation; anyone else is kept outside the group.
+            </p>
           </div>
-          <p className="mt-3 text-[9.5px] text-faint">
-            Preview code · registration does not create a real account.
-          </p>
-        </div>
+        )}
 
         <div className="card p-5">
           <SectionHeader title="Group notes" className="mb-3" />
@@ -175,15 +149,6 @@ export function FriendsView() {
           </ul>
         </div>
       </section>
-
-      <SakugaButton
-        className="sk-btn mt-6"
-        onPress={() => {
-          void copyCode();
-        }}
-      >
-        Invite a friend
-      </SakugaButton>
     </div>
   );
 }

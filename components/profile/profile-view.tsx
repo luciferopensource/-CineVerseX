@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, CalendarDays, Crown, MessageSquare, Settings, Sparkles } from "lucide-react";
 import { formatDate, hoursLabel, ratingLabel } from "@/lib/format";
-import { memberById, titles } from "@/lib/fixtures";
 import {
   genreAffinity,
   memberStats,
@@ -39,15 +38,23 @@ function PosterTile({ title }: { title: Title }) {
 }
 
 export function ProfileView({ memberId }: { memberId: MemberId }) {
-  const { state, currentMemberId } = useDemo();
+  const { state, currentMemberId, members } = useDemo();
   const [tab, setTab] = useState("overview");
-  const member = memberById[memberId];
+  const member = members.find((entry) => entry.id === memberId);
+  if (!member) {
+    return (
+      <div className="card p-8 text-center">
+        <p className="text-[13px] font-medium">Member not found</p>
+        <p className="mt-1 text-[11px] text-faint">That profile is not part of this group.</p>
+      </div>
+    );
+  }
   const isSelf = memberId === currentMemberId;
   const displayName = isSelf && state.profile.displayName.trim() ? state.profile.displayName : member.name;
   const bio = isSelf && state.profile.bio.trim() ? state.profile.bio : member.bio;
   const stats = memberStats(state, memberId);
 
-  const entries = titles.map((title) => ({
+  const entries = Object.values(state.importedTitles).map((title) => ({
     title,
     record: memberTitleState(state, memberId, title.id),
   }));
@@ -127,7 +134,7 @@ export function ProfileView({ memberId }: { memberId: MemberId }) {
               </>
             ) : (
               <Link
-                href={`/recommendations?title=${favourites[0]?.title.id ?? "dune-part-two"}`}
+                href={`/recommendations?title=${favourites[0]?.title.id ?? entries[0]?.title.id ?? ""}`}
                 className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-[10.5px] font-medium text-muted hover:text-ink"
               >
                 <Sparkles className="size-3.5" />

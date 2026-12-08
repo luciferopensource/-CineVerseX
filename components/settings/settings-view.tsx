@@ -64,13 +64,9 @@ export function SettingsView() {
   const [name, setName] = useState(state.profile.displayName);
   const [email, setEmail] = useState(state.profile.email);
   const [bio, setBio] = useState(state.profile.bio);
-  const [uploading, setUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
   const [exporting, setExporting] = useState(false);
   const [exportProgress, setExportProgress] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const [pushPermission, setPushPermission] = useState("default");
-  const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     /* Hydrate the editable draft from persisted demo state after mount. */
@@ -85,7 +81,6 @@ export function SettingsView() {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     /* eslint-disable react-hooks/set-state-in-effect */
     setReduceMotion(query.matches);
-    if ("Notification" in window) setPushPermission(Notification.permission);
     /* eslint-enable react-hooks/set-state-in-effect */
     const onChange = () => setReduceMotion(query.matches);
     query.addEventListener("change", onChange);
@@ -95,7 +90,6 @@ export function SettingsView() {
   function saveProfile() {
     updateProfile({
       displayName: name.trim() || member.name,
-      email: email.trim(),
       bio: bio.trim(),
     });
     saveButton.current?.done();
@@ -107,31 +101,8 @@ export function SettingsView() {
     toast("Built-in avatar selected.");
   }
 
-  function uploadAvatar(file: File | undefined) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      toast("Choose an image file.");
-      return;
-    }
-    if (file.size > 2_000_000) {
-      toast("Keep the image under 2 MB.");
-      return;
-    }
-    setUploading(true);
-    setUploadProgress(0.02);
-    const reader = new FileReader();
-    reader.onprogress = (event) => {
-      if (event.lengthComputable) setUploadProgress(Math.min(0.95, event.loaded / event.total));
-    };
-    reader.onload = () => {
-      updateProfile({ avatarDataUrl: String(reader.result) });
-      setUploadProgress(1);
-    };
-    reader.onerror = () => {
-      setUploading(false);
-      toast("That image could not be read.");
-    };
-    reader.readAsDataURL(file);
+  function uploadAvatar() {
+    toast("Custom uploads are pending until Cloudflare R2 is enabled. Preset avatars work now.");
   }
 
   async function toggleBrowserPush(next: boolean) {
@@ -140,31 +111,12 @@ export function SettingsView() {
       toast("Browser notifications turned off in the app.");
       return;
     }
-    if (typeof window === "undefined" || !("Notification" in window)) {
-      toast("This browser does not support notifications.");
-      return;
-    }
-    const permission = await Notification.requestPermission();
-    setPushPermission(permission);
-    if (permission === "granted") {
-      updateNotificationPrefs({ browserPush: true });
-      toast("Browser notifications enabled.");
-    } else {
-      updateNotificationPrefs({ browserPush: false });
-      toast("Notification permission was not granted.");
-    }
+    updateNotificationPrefs({ browserPush: false });
+    toast("Server-side Web Push is not configured yet. In-app notifications are still recorded in D1.");
   }
 
   function sendTestNotification() {
-    if (!("Notification" in window) || Notification.permission !== "granted") {
-      toast("Enable browser notifications first.");
-      return;
-    }
-    new Notification("CineVerseX", {
-      body: "Movie night poll closes Friday at 8pm.",
-      tag: "cineverse-test",
-    });
-    toast("Test notification sent.");
+    toast("Test push is pending until VAPID keys and a push service worker are configured.");
   }
 
   async function exportLibrary() {
@@ -174,7 +126,7 @@ export function SettingsView() {
     const payload = {
       app: "CineVerseX",
       exportedAt: new Date().toISOString(),
-      note: "Development preview export. Data is a local demo fixture.",
+      note: "Server-backed CineVerseX state exported for this member.",
       profile: state.profile,
       settings: state.settings,
       members: state.members,
@@ -219,7 +171,7 @@ export function SettingsView() {
         actions={
           <span className="chip">
             <span className="pill-dot" />
-            Preview session · local only
+            Better Auth session · server-backed
           </span>
         }
       />
@@ -243,7 +195,7 @@ export function SettingsView() {
           {tab === "account" && (
             <>
               <div className="card p-5">
-                <SectionHeader title="Profile image" description="Built-in avatars or a photo from your device." className="mb-4" />
+                <SectionHeader title="Profile image" description="Built-in avatars are stored in your profile. Custom uploads require Cloudflare R2." className="mb-4" />
                 <div className="flex flex-wrap items-center gap-5">
                   <MemberAvatar
                     member={member}
@@ -255,45 +207,16 @@ export function SettingsView() {
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => fileInput.current?.click()}
+                        onClick={uploadAvatar}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-[10.5px] font-medium text-muted hover:text-ink"
                       >
                         <Upload className="size-3.5" />
                         Upload image
                       </button>
-                      {state.profile.avatarDataUrl && (
-                        <button
-                          type="button"
-                          onClick={() => updateProfile({ avatarDataUrl: null })}
-                          className="text-[10px] text-faint hover:text-danger"
-                        >
-                          Remove photo
-                        </button>
-                      )}
                     </div>
-                    <input
-                      ref={fileInput}
-                      type="file"
-                      accept="image/*"
-                      className="sr-only"
-                      aria-label="Upload profile image"
-                      onChange={(event) => uploadAvatar(event.target.files?.[0])}
-                    />
                     <p className="mt-2 text-[9.5px] text-faint">
-                      PNG or JPEG, under 2 MB. Stored in this browser only.
+                      R2 is not enabled yet, so custom uploads are disabled. Choose a built-in avatar below.
                     </p>
-                    {uploading && (
-                      <div className="mt-3">
-                        <SakugaProgress
-                          value={uploadProgress}
-                          label="Saving profile image"
-                          onDone={() => {
-                            setUploading(false);
-                            toast("Profile image updated.");
-                          }}
-                        />
-                      </div>
-                    )}
                   </div>
                 </div>
 
@@ -344,8 +267,10 @@ export function SettingsView() {
                       onValueChange={setEmail}
                       label="Email address"
                       type="email"
+                      disabled
                       className="sk-input"
                     />
+                    <p className="mt-1 text-[9.5px] text-faint">Email changes require a separate owner-approved recovery flow.</p>
                   </div>
                   <label className="block">
                     <span className="mb-2 block text-[10.5px] font-medium text-muted">Bio</span>
@@ -403,7 +328,7 @@ export function SettingsView() {
               />
               <PrefRow
                 title="Group activity"
-                description="Watched titles, ratings and library additions from Arpan and Kingsuk."
+                description="Watched titles, ratings and library additions from other group members."
                 checked={state.settings.notificationPrefs.activity}
                 onChange={(value) => updateNotificationPrefs({ activity: value })}
               />
@@ -431,8 +356,8 @@ export function SettingsView() {
                   <div>
                     <p className="text-[12px] font-medium">Browser push</p>
                     <p className="mt-0.5 max-w-md text-[10.5px] leading-relaxed text-faint">
-                      Uses the browser Notification API. This preview can request permission and
-                      send a test; real server push waits for the Cloudflare phase.
+                      Uses in-app notifications stored in D1. Server-side Web Push is pending until VAPID
+                      keys and a push service worker are configured.
                     </p>
                   </div>
                   <SakugaToggle
@@ -451,7 +376,7 @@ export function SettingsView() {
                     Send a test notification
                   </button>
                   <span className="text-[9.5px] text-faint">
-                    Current permission: {pushPermission}
+                    Push pending · in-app notifications are live
                   </span>
                 </div>
               </div>
@@ -549,7 +474,7 @@ export function SettingsView() {
               <div className="card p-5">
                 <SectionHeader
                   title="Export the library"
-                  description="A real JSON file containing your demo profile, ratings, reviews and collections."
+                  description="A real JSON file containing your profile, ratings, reviews and collections."
                   className="mb-4"
                 />
                 <SakugaButton className="sk-btn" onPress={() => void exportLibrary()}>
@@ -564,24 +489,22 @@ export function SettingsView() {
                   </div>
                 )}
                 <p className="mt-3 text-[9.5px] text-faint">
-                  {titleCount()} catalogue records and your demo state, written in this browser.
+                  {titleCount()} catalogue records and your current server snapshot, written in this browser.
                 </p>
               </div>
 
               <div className="card p-5">
-                <SectionHeader title="Reset preview" description="Clears this browser's demo state and restores the starting fixtures." className="mb-4" />
+                <SectionHeader title="Refresh from D1" description="Reloads the current server snapshot. It does not delete any data." className="mb-4" />
                 <SakugaSecondaryButton
                   className="sk-btn"
                   onPress={() => {
-                    if (window.confirm("Reset all demo changes in this browser?")) {
-                      resetDemo();
-                      toast("Preview reset to the starting fixtures.");
-                    }
+                    resetDemo();
+                    toast("Refreshing from Cloudflare D1.");
                   }}
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <RotateCcw className="size-3.5" />
-                    Reset demo data
+                    Refresh library
                   </span>
                 </SakugaSecondaryButton>
               </div>
@@ -590,12 +513,12 @@ export function SettingsView() {
                 <SectionHeader title="Backend status" description="What is real and what still needs the Cloudflare layer." className="mb-3" />
                 <ul className="divide-y divide-line">
                   {[
-                    ["Accounts and invitations", "Cloudflare Worker + D1", "Pending"],
-                    ["TMDB metadata sync", "Server route, key in env", "Pending"],
-                    ["OMDb / IMDb ratings", "Server route, key in env", "Pending"],
+                    ["Accounts and invitations", "Better Auth + D1", "Connected"],
+                    ["TMDB metadata sync", "Server route, key in env", "Connected"],
+                    ["OMDb / IMDb ratings", "Server route, key in env", "Connected"],
                     ["Avatar storage", "R2 bucket + signed upload", "Pending"],
                     ["Web push subscriptions", "Service worker + D1", "Pending"],
-                    ["Activity and polls", "D1 tables + realtime", "Pending"],
+                    ["Activity and polls", "D1 tables + realtime", "Connected"],
                   ].map(([label, note, status]) => (
                     <li key={label} className="flex items-center justify-between gap-3 py-2.5">
                       <div>

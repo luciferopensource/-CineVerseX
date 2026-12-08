@@ -1,6 +1,6 @@
 export type MediaKind = "movie" | "series";
 
-export type MemberId = "lucifer" | "arpan" | "kingsuk";
+export type MemberId = string;
 
 export type MemberRole = "owner" | "member";
 
